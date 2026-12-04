@@ -5,17 +5,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>富岳三十六景 · 葛饰北斋全46景线上特展 | FUGAKU SANJŪROKKEI</title>
-  <meta name="description" content="葛饰北斋《富岳三十六景》全套46幅（表富士36景+里富士10景）高清线上数字美术馆，含构图解析、环山方位图与和风环境声景。" />
+  <meta name="description" content="葛饰北斋《富岳三十六景》全套46幅（表富士36景+里富士10景）人文线上数字美术馆：含步入画中微镜头导览、和色光谱寻画、四匠浮世物语、环山方位图与和风环境声景。" />
+
+  <!-- 社交分享卡片（Open Graph / Twitter Card） -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="富岳三十六景 · 葛饰北斋全46景线上数字美术馆" />
+  <meta property="og:description" content="一碗荞麦面的浮世之美：含步入画中镜头漫游、和色光谱寻画、北斋几何构图解析与和风潮声声景。" />
+  <meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Tsunami_by_hokusai_19th_century.jpg?width=1200" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- 浏览器标签页朱砂富士印章 Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='6' fill='%23b83b2a'/%3E%3Crect x='8' y='8' width='48' height='48' rx='3' fill='none' stroke='%23faf6ee' stroke-width='2'/%3E%3Cpolygon points='32,17 50,47 14,47' fill='%23faf6ee'/%3E%3Cpolygon points='32,17 40,30 35,28 32,32 29,28 24,30' fill='%23163854'/%3E%3C/svg%3E" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+SC:wght@300;400;600;700&family=Shippori+Mincho:wght@400;600;700&display=swap" rel="stylesheet" />
+
   <style>
     :root {
       --bg-paper: #f4efe6;
       --bg-surface: #faf6ee;
       --bg-card: #fffdf9;
       --ink-primary: #1d1c1a;
-      --ink-secondary: #5a554c;
+      --ink-secondary: #585249;
       --ink-muted: #8a8275;
       --prussian: #163854;
       --prussian-deep: #0e2438;
@@ -56,20 +68,20 @@
       background-color: var(--bg-paper);
       color: var(--ink-primary);
       font-family: var(--font-serif);
-      line-height: 1.75;
+      line-height: 1.78;
       overflow-x: hidden;
       transition: background-color 0.5s ease, color 0.5s ease;
     }
 
-    /* 和纸微颗粒质感 */
+    /* 楮皮和纸微纤维质感 */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 9999;
-      opacity: 0.036;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     a { color: inherit; text-decoration: none; }
@@ -84,12 +96,22 @@
     }
     .seal-solid { background: var(--vermilion); color: #faf6ee; border-color: var(--vermilion); }
 
+    /* 浮世绘「见当（Kentō）」套印校准刻痕装饰 */
+    .kento-box { position: relative; }
+    .kento-mark {
+      position: absolute; pointer-events: none; z-index: 4;
+      color: color-mix(in srgb, var(--vermilion) 58%, var(--ochre));
+      opacity: 0.72;
+    }
+    .kento-corner { bottom: -10px; right: -10px; width: 16px; height: 16px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; }
+    .kento-line { bottom: -10px; left: 26%; width: 22px; height: 2px; background: currentColor; }
+
     /* ================= 顶部导航与声景控制器 ================= */
     .site-header {
       position: fixed; top: 0; left: 0; right: 0; height: var(--nav-height); z-index: 120;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 clamp(1rem, 3.8vw, 3.2rem);
-      background: color-mix(in srgb, var(--bg-paper) 86%, transparent);
+      padding: 0 clamp(1rem, 3.6vw, 3.2rem);
+      background: color-mix(in srgb, var(--bg-paper) 88%, transparent);
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-hairline);
     }
@@ -106,8 +128,8 @@
     }
 
     .nav-links {
-      display: flex; align-items: center; gap: 1.8rem;
-      font-size: 0.86rem; letter-spacing: 0.12em; color: var(--ink-secondary);
+      display: flex; align-items: center; gap: 1.65rem;
+      font-size: 0.85rem; letter-spacing: 0.12em; color: var(--ink-secondary);
     }
     .nav-links a { position: relative; padding: 4px 0; transition: color 0.25s; }
     .nav-links a::after {
@@ -117,7 +139,7 @@
     .nav-links a:hover { color: var(--ink-primary); }
     .nav-links a:hover::after { width: 100%; }
 
-    .header-actions { display: flex; align-items: center; gap: 0.65rem; position: relative; }
+    .header-actions { display: flex; align-items: center; gap: 0.6rem; position: relative; }
 
     .pill-btn {
       display: inline-flex; align-items: center; gap: 0.45rem;
@@ -129,27 +151,18 @@
       background: var(--prussian); border-color: var(--prussian); color: #faf6ee;
     }
 
-    /* 声波律动指示条 */
     .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; width: 12px; }
-    .eq-bars i {
-      display: block; width: 2.5px; height: 4px; background: currentColor; border-radius: 1px;
-      transition: height 0.2s;
-    }
+    .eq-bars i { display: block; width: 2.5px; height: 4px; background: currentColor; border-radius: 1px; }
     .pill-btn.playing .eq-bars i:nth-child(1) { animation: eqPulse 0.9s ease-in-out infinite; }
     .pill-btn.playing .eq-bars i:nth-child(2) { animation: eqPulse 0.7s ease-in-out 0.2s infinite; }
     .pill-btn.playing .eq-bars i:nth-child(3) { animation: eqPulse 1.05s ease-in-out 0.35s infinite; }
-    @keyframes eqPulse {
-      0%, 100% { height: 3px; }
-      50% { height: 12px; }
-    }
+    @keyframes eqPulse { 0%, 100% { height: 3px; } 50% { height: 12px; } }
 
-    /* 环境音效浮层面板 */
     .audio-popover {
       position: absolute; top: calc(100% + 12px); right: 0; width: 300px;
       background: var(--bg-card); border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-lift); padding: 1.15rem; z-index: 200;
-      opacity: 0; transform: translateY(-8px); pointer-events: none;
-      transition: var(--transition);
+      opacity: 0; transform: translateY(-8px); pointer-events: none; transition: var(--transition);
     }
     .audio-popover.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
     .audio-pop-head {
@@ -158,30 +171,20 @@
     }
     .audio-pop-head strong { font-size: 0.9rem; letter-spacing: 0.1em; }
     .audio-pop-head span { font-size: 0.72rem; color: var(--ink-muted); }
-
     .scene-list { display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 0.9rem; }
     .scene-btn {
       display: flex; align-items: center; justify-content: space-between;
       padding: 0.55rem 0.75rem; border: 1px solid var(--border-hairline);
-      background: var(--bg-surface); font-size: 0.82rem; text-align: left;
-      transition: 0.25s;
+      background: var(--bg-surface); font-size: 0.82rem; text-align: left; transition: 0.25s;
     }
     .scene-btn:hover { border-color: var(--prussian); }
-    .scene-btn.active {
-      background: var(--prussian); border-color: var(--prussian); color: #faf6ee;
-    }
+    .scene-btn.active { background: var(--prussian); border-color: var(--prussian); color: #faf6ee; }
     .scene-btn small { font-size: 0.72rem; opacity: 0.76; }
-
-    .audio-vol-row {
-      display: flex; align-items: center; gap: 0.65rem;
-      font-size: 0.76rem; color: var(--ink-secondary); margin-bottom: 0.75rem;
-    }
+    .audio-vol-row { display: flex; align-items: center; gap: 0.65rem; font-size: 0.76rem; color: var(--ink-secondary); margin-bottom: 0.75rem; }
     .audio-vol-row input[type="range"] { flex: 1; accent-color: var(--prussian); cursor: pointer; }
-
     .audio-auto-row {
       display: flex; align-items: center; justify-content: space-between;
-      font-size: 0.76rem; color: var(--ink-secondary);
-      padding-top: 0.65rem; border-top: 1px solid var(--border-hairline);
+      font-size: 0.76rem; color: var(--ink-secondary); padding-top: 0.65rem; border-top: 1px solid var(--border-hairline);
     }
     .audio-auto-row label { display: flex; align-items: center; gap: 0.45rem; cursor: pointer; }
 
@@ -192,7 +195,7 @@
       display: grid; grid-template-columns: minmax(260px, 1fr) minmax(300px, 1.35fr) auto;
       gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; max-width: 1440px; margin: 0 auto;
     }
-    .hero-meta-col { display: flex; flex-direction: column; gap: 1.4rem; animation: fadeUp 0.85s ease both; }
+    .hero-meta-col { display: flex; flex-direction: column; gap: 1.35rem; animation: fadeUp 0.85s ease both; }
     .exhibition-tag {
       display: inline-flex; align-items: center; gap: 0.6rem;
       font-size: 0.78rem; letter-spacing: 0.22em; color: var(--vermilion);
@@ -206,25 +209,25 @@
     .hero-desc { color: var(--ink-secondary); font-size: 0.95rem; max-width: 34em; }
 
     .hero-stats {
-      display: flex; gap: 1.8rem; padding: 1.1rem 0;
+      display: flex; gap: 1.8rem; padding: 1.05rem 0;
       border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline);
     }
     .stat-item strong {
       display: block; font-family: var(--font-display); font-size: 1.65rem;
       font-weight: 600; color: var(--prussian); line-height: 1.1;
     }
-    .stat-item span { font-size: 0.75rem; color: var(--ink-muted); letter-spacing: 0.08em; }
+    .stat-item span { font-size: 0.74rem; color: var(--ink-muted); letter-spacing: 0.08em; }
 
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: center; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; }
     .btn-primary {
-      display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.82rem 1.7rem;
+      display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.82rem 1.65rem;
       background: var(--prussian); color: #faf6ee; font-size: 0.86rem; letter-spacing: 0.14em;
       border: 1px solid var(--prussian); transition: var(--transition);
     }
     .btn-primary:hover { background: var(--vermilion); border-color: var(--vermilion); transform: translateY(-2px); }
     .btn-outline {
-      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.82rem 1.35rem;
-      border: 1px solid var(--border-strong); font-size: 0.85rem; letter-spacing: 0.1em;
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.82rem 1.3rem;
+      border: 1px solid var(--border-strong); font-size: 0.84rem; letter-spacing: 0.1em;
       color: var(--ink-primary); transition: var(--transition);
     }
     .btn-outline:hover { border-color: var(--prussian); color: var(--prussian); transform: translateY(-2px); }
@@ -256,16 +259,24 @@
     .vertical-title { writing-mode: vertical-rl; font-size: clamp(1.9rem, 2.8vw, 2.7rem); font-weight: 600; letter-spacing: 0.34em; line-height: 1.2; }
     .vertical-sub { writing-mode: vertical-rl; font-size: 0.8rem; letter-spacing: 0.26em; color: var(--ink-muted); }
 
-    /* ================= 通用区块 ================= */
-    .section { max-width: 1380px; margin: 0 auto; padding: clamp(3.2rem, 6.5vw, 6rem) clamp(1.2rem, 4.2vw, 3.2rem); }
-    .section-divider {
-      display: flex; align-items: center; justify-content: center; gap: 1.2rem;
-      opacity: 0.55; max-width: 1380px; margin: 0 auto; padding: 0 2rem;
+    /* ================= 绘霞隔断与咏富士俳句幕间 ================= */
+    .haiku-interlude {
+      max-width: 1120px; margin: 0.8rem auto; padding: 2.2rem clamp(1.2rem, 4vw, 3rem);
+      text-align: center; position: relative;
     }
-    .section-divider::before, .section-divider::after { content: ""; flex: 1; height: 1px; background: var(--border-hairline); }
+    .ekasumi-svg { width: min(460px, 82%); height: 26px; margin: 0 auto 1.1rem; color: var(--ochre); opacity: 0.62; }
+    .haiku-jp {
+      font-family: "Shippori Mincho", var(--font-serif); font-size: clamp(1.08rem, 1.8vw, 1.32rem);
+      letter-spacing: 0.26em; color: var(--ink-primary); margin-bottom: 0.45rem;
+    }
+    .haiku-cn { font-size: 0.92rem; letter-spacing: 0.16em; color: var(--ink-secondary); margin-bottom: 0.35rem; }
+    .haiku-author { font-size: 0.76rem; letter-spacing: 0.14em; color: var(--ink-muted); }
+
+    /* ================= 通用区块 ================= */
+    .section { max-width: 1380px; margin: 0 auto; padding: clamp(3rem, 6vw, 5.5rem) clamp(1.2rem, 4.2vw, 3.2rem); }
     .section-header {
       display: flex; justify-content: space-between; align-items: flex-end;
-      gap: 2rem; margin-bottom: 2.4rem; flex-wrap: wrap;
+      gap: 2rem; margin-bottom: 2.3rem; flex-wrap: wrap;
     }
     .section-kicker {
       font-family: var(--font-display); font-size: 0.84rem; letter-spacing: 0.22em;
@@ -274,16 +285,71 @@
     .section-title { font-size: clamp(1.6rem, 2.7vw, 2.3rem); font-weight: 600; letter-spacing: 0.12em; line-height: 1.3; }
     .section-intro { max-width: 35rem; color: var(--ink-secondary); font-size: 0.93rem; }
 
-    /* ================= 策展前言 & 颜料 ================= */
-    .preface-grid { display: grid; grid-template-columns: 1.1fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
-    .preface-essay { background: var(--bg-surface); padding: clamp(1.5rem, 3vw, 2.4rem); border: 1px solid var(--border-hairline); }
+    /* ================= 人文新章：一碗荞麦面的浮世 & 四匠协力 ================= */
+    .humanism-hero-band {
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(1.8rem, 4.5vw, 3.5rem);
+      margin-bottom: 2.2rem; align-items: stretch;
+    }
+    .soba-story {
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      padding: clamp(1.6rem, 3vw, 2.5rem); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .soba-kicker {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.78rem; letter-spacing: 0.18em; color: var(--vermilion); margin-bottom: 0.9rem;
+    }
+    .soba-story h3 { font-size: 1.35rem; letter-spacing: 0.1em; margin-bottom: 0.9rem; font-weight: 600; }
+    .soba-story p { font-size: 0.93rem; color: var(--ink-secondary); text-align: justify; margin-bottom: 0.95rem; }
+    .soba-price-note {
+      display: flex; align-items: center; gap: 1.1rem; padding: 0.95rem 1.15rem; margin-top: 0.4rem;
+      background: var(--bg-card); border: 1px dashed var(--border-strong);
+    }
+    .soba-price-badge {
+      flex-shrink: 0; width: 58px; height: 58px; border-radius: 50%;
+      border: 1.5px solid var(--vermilion); color: var(--vermilion);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-weight: 700; line-height: 1.15; font-size: 0.85rem;
+    }
+    .soba-price-badge small { font-size: 0.64rem; font-weight: 400; }
+    .soba-price-note div { font-size: 0.83rem; color: var(--ink-secondary); line-height: 1.6; }
+
+    .craftsmen-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.95rem;
+    }
+    .craft-card {
+      background: var(--bg-card); border: 1px solid var(--border-hairline);
+      padding: 1.25rem; display: flex; flex-direction: column; gap: 0.45rem;
+      transition: var(--transition); position: relative;
+    }
+    .craft-card:hover { border-color: var(--prussian); transform: translateY(-3px); box-shadow: var(--shadow-soft); }
+    .craft-step {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.74rem; color: var(--vermilion); letter-spacing: 0.16em;
+    }
+    .craft-card h4 { font-size: 1.06rem; letter-spacing: 0.1em; color: var(--ink-primary); }
+    .craft-card p { font-size: 0.83rem; color: var(--ink-secondary); line-height: 1.65; }
+
+    .resonance-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+    }
+    .resonance-card {
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      border-top: 2px solid var(--prussian); padding: 1.25rem 1.35rem;
+    }
+    .resonance-card span { font-size: 0.74rem; letter-spacing: 0.14em; color: var(--ochre); display: block; margin-bottom: 0.35rem; }
+    .resonance-card h4 { font-size: 1rem; letter-spacing: 0.08em; margin-bottom: 0.45rem; }
+    .resonance-card p { font-size: 0.84rem; color: var(--ink-secondary); line-height: 1.65; }
+
+    /* ================= 颜料物语 ================= */
+    .preface-grid { display: grid; grid-template-columns: 1.05fr 1.25fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+    .preface-essay { background: var(--bg-surface); padding: clamp(1.5rem, 3vw, 2.3rem); border: 1px solid var(--border-hairline); }
     .preface-essay p { color: var(--ink-secondary); margin-bottom: 1rem; font-size: 0.94rem; text-align: justify; }
     .preface-essay p:last-of-type { margin-bottom: 0; }
     .essay-dropcap::first-letter { float: left; font-size: 2.9rem; line-height: 0.9; padding: 0.15rem 0.6rem 0 0; color: var(--prussian); font-weight: 600; }
 
     .pigments-panel h3 { font-size: 1.12rem; letter-spacing: 0.14em; margin-bottom: 0.45rem; }
-    .pigments-panel > p { font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 1.25rem; }
-    .pigment-swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.65rem; margin-bottom: 1.2rem; }
+    .pigments-panel > p { font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 1.2rem; }
+    .pigment-swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.65rem; margin-bottom: 1.15rem; }
     .pigment-btn {
       display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
       padding: 0.72rem 0.4rem; border: 1px solid var(--border-hairline); background: var(--bg-card); transition: var(--transition);
@@ -302,10 +368,37 @@
     .pigment-works { font-size: 0.79rem; color: var(--ink-muted); }
     .pigment-works button { color: var(--prussian); text-decoration: underline; text-underline-offset: 3px; margin-right: 0.65rem; font-size: 0.8rem; }
 
+    /* ================= 和色光谱寻画条（Google Art Palette 灵感） ================= */
+    .color-ribbon-wrap {
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      padding: 1rem 1.25rem; margin-bottom: 1.35rem;
+    }
+    .color-ribbon-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 0.7rem; gap: 1rem; flex-wrap: wrap;
+    }
+    .color-ribbon-head strong { font-size: 0.86rem; letter-spacing: 0.14em; color: var(--ink-primary); }
+    .color-ribbon-note { font-size: 0.78rem; color: var(--ink-muted); letter-spacing: 0.06em; }
+
+    .color-ribbon {
+      display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.45rem;
+    }
+    .wairo-btn {
+      display: flex; align-items: center; justify-content: center; gap: 0.42rem;
+      padding: 0.48rem 0.35rem; border: 1px solid var(--border-hairline);
+      background: var(--bg-card); font-size: 0.76rem; letter-spacing: 0.06em;
+      color: var(--ink-secondary); transition: var(--transition);
+    }
+    .wairo-btn i { width: 13px; height: 13px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(0, 0, 0, 0.14); }
+    .wairo-btn:hover { border-color: var(--prussian); transform: translateY(-2px); }
+    .wairo-btn.active {
+      border-color: var(--ink-primary); background: var(--ink-primary); color: var(--bg-paper); font-weight: 600;
+    }
+
     /* ================= 全46景主题展厅 ================= */
     .gallery-status-bar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.9rem;
-      margin-bottom: 1.1rem; font-size: 0.82rem; color: var(--ink-secondary);
+      margin-bottom: 1.05rem; font-size: 0.82rem; color: var(--ink-secondary);
     }
     .progress-pill {
       display: inline-flex; align-items: center; gap: 0.6rem;
@@ -314,9 +407,9 @@
     .progress-bar-track { width: 96px; height: 5px; background: var(--border-hairline); overflow: hidden; }
     .progress-bar-fill { height: 100%; background: var(--vermilion); width: 0%; transition: width 0.4s ease; }
 
-    .edition-pills { display: inline-flex; gap: 0.45rem; }
+    .edition-pills { display: inline-flex; gap: 0.45rem; flex-wrap: wrap; }
     .edition-pill {
-      padding: 0.32rem 0.8rem; font-size: 0.78rem; letter-spacing: 0.08em;
+      padding: 0.34rem 0.82rem; font-size: 0.78rem; letter-spacing: 0.08em;
       border: 1px solid var(--border-hairline); background: var(--bg-surface); color: var(--ink-secondary); transition: 0.25s;
     }
     .edition-pill.active { background: var(--vermilion); border-color: var(--vermilion); color: #faf6ee; }
@@ -379,6 +472,14 @@
     .art-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
     .art-card:hover .art-thumb img { transform: scale(1.05); }
 
+    .tour-pill-tag {
+      position: absolute; bottom: 8px; left: 8px; z-index: 3;
+      background: rgba(14, 36, 56, 0.84); color: #f6e7c5;
+      border: 1px solid rgba(207, 168, 106, 0.55);
+      padding: 2px 7px; font-size: 0.68rem; letter-spacing: 0.08em;
+      backdrop-filter: blur(4px);
+    }
+
     .art-cartouche {
       position: absolute; top: 9px; right: 9px; background: rgba(250, 246, 238, 0.93); color: #1d1c1a;
       border: 1px solid rgba(184, 59, 42, 0.55); padding: 6px 4px; writing-mode: vertical-rl;
@@ -409,7 +510,7 @@
     .mini-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.12); }
     .inspect-link { color: var(--prussian); letter-spacing: 0.08em; font-weight: 600; }
 
-    /* ================= 交互式环山方位图（46坐标） ================= */
+    /* ================= 环山方位图 ================= */
     .map-shell {
       display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.8rem;
       background: var(--bg-surface); border: 1px solid var(--border-hairline);
@@ -426,7 +527,6 @@
     .map-pin:hover .pin-label, .map-pin.active .pin-label { opacity: 1; }
     .map-pin .pin-ring { opacity: 0; transition: opacity 0.2s; }
     .map-pin.active .pin-ring, .map-pin:hover .pin-ring { opacity: 0.35; }
-
     .map-legend {
       position: absolute; bottom: 10px; left: 12px; display: flex; gap: 1rem;
       font-size: 0.72rem; color: var(--ink-secondary); background: color-mix(in srgb, var(--bg-card) 86%, transparent);
@@ -434,7 +534,6 @@
     }
     .map-legend span { display: inline-flex; align-items: center; gap: 5px; }
     .map-legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-
     .map-preview-card { background: var(--bg-card); border: 1px solid var(--border-hairline); padding: 1.25rem; }
     .map-preview-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 0.9rem; border: 1px solid var(--border-hairline); }
     .map-dir-tag { display: inline-block; font-size: 0.75rem; letter-spacing: 0.12em; color: var(--vermilion); margin-bottom: 0.3rem; }
@@ -448,7 +547,7 @@
     .portrait-card figcaption { font-size: 0.78rem; color: var(--ink-muted); letter-spacing: 0.08em; }
     .hokusai-quote {
       font-size: clamp(1rem, 1.45vw, 1.18rem); line-height: 1.88; padding: 1.3rem 1.7rem;
-      border-left: 3px solid var(--vermilion); background: var(--bg-surface); margin-bottom: 1.8rem;
+      border-left: 3px solid var(--vermilion); background: var(--bg-surface); margin-bottom: 1.7rem;
     }
     .hokusai-quote cite { display: block; margin-top: 0.65rem; font-style: normal; font-size: 0.8rem; color: var(--ink-muted); letter-spacing: 0.08em; }
     .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.9rem; }
@@ -458,53 +557,121 @@
     .timeline-name { font-size: 0.96rem; font-weight: 600; letter-spacing: 0.1em; margin: 0.18rem 0 0.4rem; }
     .timeline-node p { font-size: 0.8rem; color: var(--ink-secondary); line-height: 1.58; }
 
-    /* ================= 高精鉴赏室灯箱 ================= */
+    /* ================= 高精鉴赏室（含「步入画中」微镜头导览） ================= */
     .lightbox {
-      position: fixed; inset: 0; z-index: 500; background: rgba(10, 15, 22, 0.92);
+      position: fixed; inset: 0; z-index: 500; background: rgba(9, 14, 20, 0.93);
       backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center;
-      padding: clamp(0.7rem, 2.2vw, 1.8rem); opacity: 0; pointer-events: none; transition: opacity 0.32s ease;
+      padding: clamp(0.6rem, 2vw, 1.6rem); opacity: 0; pointer-events: none; transition: opacity 0.32s ease;
     }
     .lightbox.open { opacity: 1; pointer-events: auto; }
     .lightbox-dialog {
-      background: var(--bg-paper); color: var(--ink-primary); width: min(1340px, 100%); height: min(90vh, 850px);
-      display: grid; grid-template-columns: 1.48fr 1fr; border: 1px solid var(--border-strong);
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65); overflow: hidden; position: relative;
+      background: var(--bg-paper); color: var(--ink-primary); width: min(1360px, 100%); height: min(91vh, 860px);
+      display: grid; grid-template-columns: 1.52fr 1fr; border: 1px solid var(--border-strong);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.68); overflow: hidden; position: relative;
       transform: translateY(14px) scale(0.985); transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .lightbox.open .lightbox-dialog { transform: translateY(0) scale(1); }
     .lightbox-close {
-      position: absolute; top: 14px; right: 16px; z-index: 20; width: 36px; height: 36px;
+      position: absolute; top: 14px; right: 16px; z-index: 30; width: 36px; height: 36px;
       border: 1px solid var(--border-strong); background: var(--bg-card); display: grid; place-items: center; font-size: 1.25rem;
     }
     .lightbox-close:hover { background: var(--vermilion); border-color: var(--vermilion); color: #fff; }
 
-    .lightbox-stage { background: #0d141b; position: relative; display: flex; flex-direction: column; overflow: hidden; user-select: none; }
-    .stage-viewport { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: grab; padding: 1.6rem; }
+    .lightbox-stage { background: #0c131a; position: relative; display: flex; flex-direction: column; overflow: hidden; user-select: none; }
+    .stage-viewport {
+      flex: 1; position: relative; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; cursor: grab; padding: 1.6rem;
+    }
     .stage-viewport.dragging { cursor: grabbing; }
-    .stage-canvas { position: relative; max-width: 100%; max-height: 100%; transform-origin: center center; transition: transform 0.22s ease-out; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55); }
+
+    .stage-canvas {
+      position: relative; max-width: 100%; max-height: 100%;
+      transform-origin: center center;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.58);
+      --inv-scale: 1;
+    }
+    .stage-canvas.fast-transition { transition: transform 0.22s ease-out; }
     .stage-canvas.no-transition { transition: none; }
     .stage-canvas img { max-height: 69vh; max-width: 100%; width: auto; height: auto; display: block; pointer-events: none; }
-    .composition-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.35s ease; }
+
+    .composition-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.35s ease; z-index: 5; }
     .composition-svg.visible { opacity: 1; }
 
-    .stage-toolbar {
-      display: flex; justify-content: space-between; align-items: center; padding: 0.72rem 1.2rem;
-      background: rgba(13, 20, 27, 0.95); border-top: 1px solid rgba(255, 255, 255, 0.1);
-      color: #e6dfd2; font-size: 0.78rem; gap: 0.7rem; flex-wrap: wrap;
+    /* 「步入画中」微标注图层 */
+    .hotspots-layer {
+      position: absolute; inset: 0; z-index: 8; pointer-events: none;
+      opacity: 0; transition: opacity 0.35s ease;
     }
-    .tool-group { display: flex; align-items: center; gap: 0.42rem; }
-    .tool-btn { padding: 0.3rem 0.68rem; border: 1px solid rgba(255, 255, 255, 0.22); color: #e6dfd2; font-size: 0.75rem; letter-spacing: 0.05em; transition: 0.2s; }
-    .tool-btn:hover, .tool-btn.active { background: var(--vermilion); border-color: var(--vermilion); color: #fff; }
+    .hotspots-layer.visible { opacity: 1; }
 
-    .lightbox-info { padding: 1.8rem 1.9rem 1.3rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; background: var(--bg-paper); }
+    .hotspot-pin {
+      position: absolute; pointer-events: auto;
+      width: 28px; height: 28px; margin-left: -14px; margin-top: -14px;
+      border-radius: 50%; background: rgba(184, 59, 42, 0.92); color: #faf6ee;
+      border: 1.8px solid #faf6ee; font-size: 0.72rem; font-weight: 700;
+      display: grid; place-items: center;
+      box-shadow: 0 0 0 0 rgba(255, 207, 92, 0.7), 0 4px 14px rgba(0, 0, 0, 0.45);
+      transform: scale(var(--inv-scale));
+      transition: background-color 0.25s, transform 0.3s ease;
+      animation: pinPulse 2.4s ease-out infinite;
+    }
+    .hotspot-pin:hover, .hotspot-pin.active {
+      background: #e2b857; color: #161412; border-color: #fff;
+      animation: none;
+      box-shadow: 0 0 0 8px rgba(226, 184, 87, 0.26), 0 6px 18px rgba(0, 0, 0, 0.5);
+    }
+    @keyframes pinPulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 207, 92, 0.65); }
+      70% { box-shadow: 0 0 0 13px rgba(255, 207, 92, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 207, 92, 0); }
+    }
+
+    /* 电影级微镜头漫游解说浮窗 */
+    .tour-caption-card {
+      position: absolute; left: 1.2rem; right: 1.2rem; bottom: 1.1rem; z-index: 15;
+      background: rgba(15, 23, 32, 0.9); color: #f1ebe0;
+      border: 1px solid rgba(207, 168, 106, 0.45);
+      border-left: 3px solid var(--vermilion);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      padding: 0.95rem 1.15rem;
+      display: flex; flex-direction: column; gap: 0.45rem;
+      opacity: 0; transform: translateY(14px); pointer-events: none;
+      transition: var(--transition);
+    }
+    .tour-caption-card.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .tour-card-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+    }
+    .tour-card-title { font-size: 0.96rem; font-weight: 600; color: #f6dca0; letter-spacing: 0.08em; }
+    .tour-card-controls { display: flex; align-items: center; gap: 0.4rem; }
+    .tour-mini-btn {
+      padding: 0.22rem 0.6rem; border: 1px solid rgba(241, 235, 224, 0.26);
+      font-size: 0.72rem; color: #f1ebe0; letter-spacing: 0.06em; transition: 0.2s;
+    }
+    .tour-mini-btn:hover, .tour-mini-btn.active { background: var(--vermilion); border-color: var(--vermilion); color: #fff; }
+    .tour-card-text { font-size: 0.84rem; color: #ded7c9; line-height: 1.65; }
+
+    .stage-toolbar {
+      display: flex; justify-content: space-between; align-items: center; padding: 0.7rem 1.15rem;
+      background: rgba(12, 19, 26, 0.96); border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e6dfd2; font-size: 0.78rem; gap: 0.65rem; flex-wrap: wrap; z-index: 16;
+    }
+    .tool-group { display: flex; align-items: center; gap: 0.42rem; flex-wrap: wrap; }
+    .tool-btn { padding: 0.32rem 0.7rem; border: 1px solid rgba(255, 255, 255, 0.22); color: #e6dfd2; font-size: 0.75rem; letter-spacing: 0.05em; transition: 0.2s; }
+    .tool-btn:hover, .tool-btn.active { background: var(--vermilion); border-color: var(--vermilion); color: #fff; }
+    .tool-btn.gold-highlight { border-color: rgba(226, 184, 87, 0.65); color: #f6dca0; }
+    .tool-btn.gold-highlight.active { background: #c5953c; border-color: #c5953c; color: #141310; font-weight: 600; }
+
+    .lightbox-info { padding: 1.75rem 1.85rem 1.3rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.95rem; background: var(--bg-paper); }
     .lb-head { padding-right: 2.5rem; }
-    .lb-number { font-size: 0.75rem; letter-spacing: 0.15em; color: var(--vermilion); margin-bottom: 0.28rem; }
+    .lb-number { font-size: 0.75rem; letter-spacing: 0.15em; color: var(--vermilion); margin-bottom: 0.25rem; }
     .lb-title { font-size: 1.55rem; font-weight: 600; letter-spacing: 0.08em; line-height: 1.25; }
     .lb-subtitle { font-size: 0.83rem; color: var(--ink-muted); margin-top: 0.22rem; }
 
     .lb-specs {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.55rem 0.9rem;
-      padding: 0.85rem 0; border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline); font-size: 0.79rem;
+      padding: 0.8rem 0; border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline); font-size: 0.79rem;
     }
     .lb-specs dt { color: var(--ink-muted); font-size: 0.71rem; letter-spacing: 0.1em; }
     .lb-specs dd { color: var(--ink-primary); font-weight: 500; }
@@ -516,12 +683,19 @@
     }
     .lb-palette-chip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 
-    .lb-block h4 { font-size: 0.84rem; letter-spacing: 0.14em; color: var(--prussian); margin-bottom: 0.3rem; }
+    .lb-block h4 { font-size: 0.84rem; letter-spacing: 0.14em; color: var(--prussian); margin-bottom: 0.28rem; }
     .lb-block p { font-size: 0.88rem; color: var(--ink-secondary); text-align: justify; }
-    .lb-composition-note { background: var(--bg-surface); border-left: 3px solid var(--ochre); padding: 0.8rem 0.95rem; font-size: 0.85rem; color: var(--ink-secondary); }
+    .lb-composition-note { background: var(--bg-surface); border-left: 3px solid var(--ochre); padding: 0.78rem 0.95rem; font-size: 0.85rem; color: var(--ink-secondary); }
+
+    .lb-tour-list { display: flex; flex-wrap: wrap; gap: 0.42rem; margin-top: 0.3rem; }
+    .lb-tour-chip {
+      padding: 0.24rem 0.62rem; border: 1px solid var(--border-strong); background: var(--bg-surface);
+      font-size: 0.75rem; color: var(--ink-primary); transition: 0.2s;
+    }
+    .lb-tour-chip:hover, .lb-tour-chip.active { background: var(--vermilion); border-color: var(--vermilion); color: #faf6ee; }
 
     .lb-nav {
-      margin-top: auto; padding-top: 0.95rem; border-top: 1px solid var(--border-hairline);
+      margin-top: auto; padding-top: 0.9rem; border-top: 1px solid var(--border-hairline);
       display: flex; justify-content: space-between; align-items: center; gap: 0.7rem;
     }
     .lb-nav button { padding: 0.48rem 0.9rem; border: 1px solid var(--border-strong); font-size: 0.79rem; letter-spacing: 0.08em; transition: 0.25s; }
@@ -533,19 +707,23 @@
 
     @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 
-    @media (max-width: 1024px) {
+    @media (max-width: 1060px) {
       .hero { grid-template-columns: 1fr; min-height: auto; }
       .hero-vertical-col { display: none; }
-      .preface-grid, .map-shell, .hokusai-bio { grid-template-columns: 1fr; }
+      .humanism-hero-band, .preface-grid, .map-shell, .hokusai-bio { grid-template-columns: 1fr; }
+      .resonance-strip { grid-template-columns: 1fr; }
+      .color-ribbon { grid-template-columns: repeat(4, 1fr); }
       .portrait-card { max-width: 260px; }
-      .lightbox-dialog { grid-template-columns: 1fr; grid-template-rows: 46vh 1fr; height: 93vh; }
-      .stage-canvas img { max-height: 35vh; }
+      .lightbox-dialog { grid-template-columns: 1fr; grid-template-rows: 48vh 1fr; height: 93vh; }
+      .stage-canvas img { max-height: 36vh; }
     }
     @media (max-width: 760px) {
       .nav-links { display: none; }
+      .craftsmen-grid { grid-template-columns: 1fr; }
       .pigment-swatches { grid-template-columns: repeat(3, 1fr); }
       .brand-sub { display: none; }
       .audio-popover { right: -10px; width: min(295px, 92vw); }
+      .tour-caption-card { left: 0.6rem; right: 0.6rem; bottom: 0.6rem; padding: 0.72rem 0.85rem; }
     }
   </style>
 </head>
@@ -562,7 +740,8 @@
     </a>
 
     <nav class="nav-links" aria-label="展厅导航">
-      <a href="#preface">序言与颜料</a>
+      <a href="#humanism">浮世与四匠</a>
+      <a href="#preface">颜料物语</a>
       <a href="#gallery">全46景展厅</a>
       <a href="#geography">环山方位图</a>
       <a href="#hokusai">画狂老人</a>
@@ -580,18 +759,10 @@
           <span id="audioStateText">未开启</span>
         </div>
         <div class="scene-list" id="sceneList">
-          <button class="scene-btn" data-scene="waves" type="button">
-            <span>🌊 神奈川潮声</span><small>海涛与远风</small>
-          </button>
-          <button class="scene-btn" data-scene="zen" type="button">
-            <span>🎋 松风与尺八</span><small>竹风·五声禅韵</small>
-          </button>
-          <button class="scene-btn" data-scene="rain" type="button">
-            <span>🌧️ 山下白雨</span><small>山林细雨</small>
-          </button>
-          <button class="scene-btn" data-scene="off" type="button">
-            <span>🔇 静音观展</span><small>关闭环境音</small>
-          </button>
+          <button class="scene-btn" data-scene="waves" type="button"><span>🌊 神奈川潮声</span><small>海涛与远风</small></button>
+          <button class="scene-btn" data-scene="zen" type="button"><span>🎋 松风与尺八</span><small>竹风·五声禅韵</small></button>
+          <button class="scene-btn" data-scene="rain" type="button"><span>🌧️ 山下白雨</span><small>山林细雨</small></button>
+          <button class="scene-btn" data-scene="off" type="button"><span>🔇 静音观展</span><small>关闭环境音</small></button>
         </div>
         <div class="audio-vol-row">
           <span>音量</span>
@@ -599,10 +770,7 @@
           <span id="volumeVal">55%</span>
         </div>
         <div class="audio-auto-row">
-          <label>
-            <input id="autoSceneCheck" type="checkbox" checked />
-            随展品意境自动切换声景
-          </label>
+          <label><input id="autoSceneCheck" type="checkbox" checked />随展品意境自动切换声景</label>
         </div>
       </div>
 
@@ -616,29 +784,31 @@
   <!-- ================= Hero 序幕 ================= -->
   <section id="top" class="hero">
     <div class="hero-meta-col">
-      <div class="exhibition-tag">天保二年 · 全套46景线上特展</div>
+      <div class="exhibition-tag">天保二年 · 人文典藏线上特展</div>
       <h1 class="hero-heading">
         普鲁士蓝里的<br />永恒圣山
         <span>Thirty-Six Views of Mount Fuji — Complete 46 Prints</span>
       </h1>
       <p class="hero-desc">
-        七十二岁的葛饰北斋，以新传入江户的“贝洛蓝”为笔底乾坤，在三十六幅“表富士”与十幅“里富士”的宏阔长卷中，将富士山的四时风云、人间百态与东西方透视法熔铸为不朽传奇。
+        七十二岁的葛饰北斋，以当时仅售约一碗荞麦面价钱的木版锦绘，将江户船夫、桶匠、旅人与茶客的滚烫人间，永远定格在贝洛蓝与富士雪顶之间。
       </p>
 
       <div class="hero-stats">
-        <div class="stat-item"><strong>36</strong><span>表富士（蓝版主线）</span></div>
-        <div class="stat-item"><strong>10</strong><span>里富士（墨版追加）</span></div>
-        <div class="stat-item"><strong>46</strong><span>完整典藏全目</span></div>
+        <div class="stat-item"><strong>46</strong><span>表富士36 · 里富士10</span></div>
+        <div class="stat-item"><strong>10</strong><span>画中微镜头深度漫游</span></div>
+        <div class="stat-item"><strong>16文</strong><span>天保年间市井初版价</span></div>
       </div>
 
       <div class="hero-actions">
         <a href="#gallery" class="btn-primary">漫游全46景展厅 →</a>
-        <button id="startAmbientHero" class="btn-outline" type="button">♪ 开启潮声沉浸观展</button>
+        <button id="openHeroTour" class="btn-outline" type="button">👁️ 步入《神奈川冲浪里》</button>
       </div>
     </div>
 
     <div class="hero-artwork-stage">
-      <figure class="ukiyoe-mount" id="heroMount" title="点击进入高精鉴赏室">
+      <figure class="ukiyoe-mount kento-box" id="heroMount" title="点击步入《神奈川冲浪里》高精鉴赏与微镜头导览">
+        <span class="kento-mark kento-corner" title="见当（Kentō）套印校准直角"></span>
+        <span class="kento-mark kento-line" title="见当（Kentō）套印校准准线"></span>
         <div class="hero-img-wrap">
           <img
             src="https://commons.wikimedia.org/wiki/Special:FilePath/Tsunami_by_hokusai_19th_century.jpg?width=1200"
@@ -647,8 +817,8 @@
           />
         </div>
         <figcaption class="hero-caption-bar">
-          <span><strong>No.21 神奈川冲浪里</strong> · 镇馆之作</span>
-          <span>点击放大并查看构图辅助线 ↗</span>
+          <span><strong>No.21 神奈川冲浪里</strong> · 含 4 处画中寻幽导览</span>
+          <span>点击步入画中 ↗</span>
         </figcaption>
       </figure>
     </div>
@@ -660,68 +830,177 @@
     </aside>
   </section>
 
-  <div class="section-divider" aria-hidden="true">
-    <svg width="64" height="22" viewBox="0 0 64 22" fill="none">
-      <path d="M2 20 C16 18 24 10 29 3 L35 3 C40 10 48 18 62 20" stroke="currentColor" stroke-width="1.3" />
-      <path d="M26 7 L29.5 9 L32 6.8 L34.5 9 L38 7" stroke="currentColor" stroke-width="1.1" />
+  <!-- 绘霞与俳句幕间一：小林一茶 -->
+  <div class="haiku-interlude">
+    <svg class="ekasumi-svg" viewBox="0 0 460 26" fill="none" aria-hidden="true">
+      <path d="M10 13 H145 C160 13 160 5 175 5 H285 C300 5 300 13 315 13 H450" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M90 21 H205 C220 21 220 15 235 15 H365" stroke="currentColor" stroke-width="0.9" opacity="0.7"/>
     </svg>
+    <p class="haiku-jp">かたつむり　そろそろ登れ　富士の山</p>
+    <p class="haiku-cn">蜗牛啊，慢慢爬吧，向着富士山。</p>
+    <div class="haiku-author">—— 小林一茶（1763—1828）· 致每一个仰望远方的普通人</div>
   </div>
 
-  <!-- ================= 序言与颜料 ================= -->
+  <!-- ================= 人文新章：一碗荞麦面的浮世 & 四匠协力 ================= -->
+  <section id="humanism" class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker">Materiality &amp; Humanism · 浮世物语</div>
+        <h2 class="section-title">一碗荞麦面的艺术，四双手托起的山河</h2>
+      </div>
+      <p class="section-intro">
+        今天它陈列在恒温恒湿的世界顶级博物馆里；但在 1831 年的江户街头，它是普通百姓随手买回家贴在拉门上的市井浪漫。
+      </p>
+    </div>
+
+    <div class="humanism-hero-band">
+      <article class="soba-story kento-box">
+        <span class="kento-mark kento-corner"></span>
+        <span class="kento-mark kento-line"></span>
+        <div>
+          <div class="soba-kicker">天保二年的江户市井温度</div>
+          <h3>不是高阁藏品，而是人人买得起的“江户伴手礼”</h3>
+          <p>
+            《富岳三十六景》最初并非为大名贵族定制，而是书肆永寿堂面向江户平民批量印制的“锦绘”。旅人结束江户之行，常买上几张卷进竹筒带回故乡。正因为买画的是市井百姓，北斋笔下才满是他们熟悉的面孔——浪尖拼命的渔夫、屋顶修瓦的泥匠、茶屋歇脚的旅人，以及顺着河岸牵乌龟嬉戏的孩童。
+          </p>
+          <p>
+            每一张和纸右下角隐约留下的直角压痕，叫作<strong>「见当（Kentō）」</strong>——那是木版套印用来分毫不差对齐十余次色版的秘密刻度。哪怕相隔近两百年，纸背依然留存着摺师以竹皮“马连”手工摩挲出的温度。
+          </p>
+        </div>
+
+        <div class="soba-price-note">
+          <div class="soba-price-badge">16文<small>约一碗面</small></div>
+          <div>
+            <strong>天保年间的亲民售价：</strong>一幅初版单张锦绘约售 16～20 文钱，正好相当于江户街头一碗热腾腾的二八荞麦面。艺术从未如此贴近人间烟火。
+          </div>
+        </div>
+      </article>
+
+      <div class="craftsmen-grid">
+        <div class="craft-card">
+          <div class="craft-step"><span>壹 · 策划出资</span><span>HANMOTO</span></div>
+          <h4>版元 · 西村屋与八</h4>
+          <p>永寿堂主人，如同今日的策展人与电影制片人。正是他敏锐引入昂贵的进口普鲁士蓝，并在表富士畅销后力邀北斋追加十幅里富士。</p>
+        </div>
+        <div class="craft-card">
+          <div class="craft-step"><span>贰 · 绘稿定魂</span><span>ESHI</span></div>
+          <h4>绘师 · 葛饰北斋</h4>
+          <p>在薄如蝉翼的雁皮纸上以墨线绘出“版下绘”。画稿在雕刻时会直接反贴在木板上刻毁——画师亲笔墨稿为了诞生版画而甘于消逝。</p>
+        </div>
+        <div class="craft-card">
+          <div class="craft-step"><span>叁 · 刀锋留神</span><span>HORISHI</span></div>
+          <h4>雕师 · 山樱木刻</h4>
+          <p>以坚韧细密的山樱木为版，用小刀一丝不苟雕出头发丝般的轮廓“主版”与十余块“色版”，在版角刻下决定成败的「见当」定位槽。</p>
+        </div>
+        <div class="craft-card">
+          <div class="craft-step"><span>肆 · 纸上晕染</span><span>SURISHI</span></div>
+          <h4>摺师 · 马连手拓</h4>
+          <p>将微湿的楮皮和纸对准见当，以竹皮包裹的“马连”手工压印。北斋画中如梦似幻的晴空与深海渐变（ぼかし），全凭摺师腕上毫厘力道。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="resonance-strip">
+      <div class="resonance-card">
+        <span>画室灯火 · 1830s</span>
+        <h4>漏风画室里的父与女</h4>
+        <p>晚年北斋生活清贫、不修边幅，三女<strong>葛饰应为（阿荣）</strong>辞去婚事回到父亲身边，一盏油灯、两支画笔，父女并肩在江户本所度过了最炽热的艺术暮年。</p>
+      </div>
+      <div class="resonance-card">
+        <span>跨海奇缘 · 1860s</span>
+        <h4>从瓷器包纸到巴黎画坛</h4>
+        <p>幕末开港后，廉价浮世绘甚至曾作为日本陶瓷的防震填充纸运抵欧洲，却令<strong>莫奈、梵高、德加</strong>如获至宝，点燃了席卷西方的“日本主义”与印象派革命。</p>
+      </div>
+      <div class="resonance-card">
+        <span>乐章回响 · 1905</span>
+        <h4>德彪西谱下的《大海》</h4>
+        <p>法国作曲家德彪西在书房墙上常年悬挂《神奈川冲浪里》，并将其选为交响诗名作<strong>《大海（La Mer）》</strong>初版总谱封面，让北斋的浪涛化作交响乐鸣。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 颜料物语 ================= -->
   <section id="preface" class="section">
     <div class="section-header">
       <div>
-        <div class="section-kicker">Curatorial Essay &amp; Pigments</div>
-        <h2 class="section-title">为何“三十六景”实有四十六幅？</h2>
+        <div class="section-kicker">Pigments &amp; Blue Revolution · 颜料物语</div>
+        <h2 class="section-title">一抹外来之蓝，重塑江户山河</h2>
       </div>
       <p class="section-intro">
-        从“蓝版”表富士到“墨版”里富士，背后既是江户市民狂热的艺术消费潮，也是一场由化学颜料“贝洛蓝”引爆的视觉革命。
+        点击下方色块，体悟贝洛蓝、浅葱、弁柄赤与松烟墨如何织就表富士（蓝版）与里富士（墨版）截然不同的气质。
       </p>
     </div>
 
     <div class="preface-grid">
       <article class="preface-essay">
         <p class="essay-dropcap">
-          天保二年（1831年），版元西村屋与八（永寿堂）率先刊行《富岳三十六景》。最初规划的三十六幅统称<strong>“表富士”</strong>，大多从富士山以东的江户与相模远望，且最初使用极富辨识度的普鲁士蓝印制轮廓主线（主版）。
+          在十九世纪三十年代以前，日本浮世绘的主角长期是美人与役者。直到天保二年，远渡重洋的化学颜料<strong>普鲁士蓝（江户人称“ベロ藍 / 贝洛蓝”）</strong>价格趋于亲民，北斋得以用它印制表富士三十六景的轮廓主版与深邃海天。
         </p>
         <p>
-          因江户街头抢购一空、洛阳纸贵，永寿堂盛邀北斋再绘十幅，统称<strong>“里富士”</strong>——它们改用传统松烟墨主版，视角亦延伸至骏河、远江、甲斐、身延等富士背面与西侧，使全套达到空前的四十六景。
-        </p>
-        <p>
-          这四十六幅版画几乎囊括了十九世纪日本社会的全部横断面：浪尖搏命的押送船夫、木桶中埋头敲打的箍桶匠、茶园采茶女、渡越大井川的脚夫、日本桥的商贾与攀登火山岩的富士讲信徒——富士山在人间烟火的远方，静默见证着浮世流年。
+          相比极易氧化褪色的传统露草蓝，贝洛蓝浓淡皆宜、历久弥新，既能染出相模湾雷霆万钧的幽暗巨浪，也能晕出玉川、诹访湖清冽空灵的浅葱薄雾。而随后追加的十幅“里富士”，又沉稳回归松烟墨主版，刚柔并济，终成绝响。
         </p>
       </article>
 
       <div class="pigments-panel">
-        <h3>浮世绘色彩图谱</h3>
-        <p>点击色块探索颜料奥秘，并直达代表展品：</p>
+        <h3>浮世绘五色图谱</h3>
+        <p>轻触色块阅读颜料掌故，并直达代表名作：</p>
         <div class="pigment-swatches" id="pigmentSwatches" role="tablist"></div>
         <div class="pigment-detail" id="pigmentDetail"></div>
       </div>
     </div>
   </section>
 
-  <!-- ================= 全 46 景主题展厅 ================= -->
+  <!-- 绘霞与俳句幕间二：松尾芭蕉 -->
+  <div class="haiku-interlude">
+    <svg class="ekasumi-svg" viewBox="0 0 460 26" fill="none" aria-hidden="true">
+      <path d="M10 13 H145 C160 13 160 5 175 5 H285 C300 5 300 13 315 13 H450" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M90 21 H205 C220 21 220 15 235 15 H365" stroke="currentColor" stroke-width="0.9" opacity="0.7"/>
+    </svg>
+    <p class="haiku-jp">霧しぐれ　富士を見ぬ日ぞ　面白き</p>
+    <p class="haiku-cn">雾雨迷蒙，不见富士之日，亦饶有意趣。</p>
+    <div class="haiku-author">—— 松尾芭蕉（1644—1694）· 留白与四时的东方心境</div>
+  </div>
+
+  <!-- ================= 全 46 景主题展厅（含和色光谱寻画） ================= -->
   <section id="gallery" class="section">
     <div class="section-header">
       <div>
         <div class="section-kicker">Complete Exhibition · 全四十六景</div>
-        <h2 class="section-title">四大主题展厅（全目）</h2>
+        <h2 class="section-title">四大主题展厅与和色寻画</h2>
       </div>
       <p class="section-intro">
-        完整呈现《富岳三十六景》全部 46 幅木版画。支持按母题、表/里富士版本或关键词检索，点击任意作品可进入高精缩放与构图解析鉴赏室。
+        带 <strong>「✦ 步入画中」</strong> 徽标的 10 幅名作支持微镜头导览与画中寻幽标注；你也可以凭直觉点击下方日本传统和色色带逛展。
       </p>
+    </div>
+
+    <!-- 和色光谱寻画条 -->
+    <div class="color-ribbon-wrap">
+      <div class="color-ribbon-head">
+        <strong>以和色寻画 · 传统浮世绘色带</strong>
+        <span class="color-ribbon-note" id="wairoNote">全部四十六景 · 囊括江户四时晨昏</span>
+      </div>
+      <div class="color-ribbon" id="colorRibbon">
+        <button class="wairo-btn active" data-color="all" type="button"><i style="background:conic-gradient(#163854,#4a82a4,#b8422c,#c59b57,#4b7451,#f4efe6);"></i>全色</button>
+        <button class="wairo-btn" data-color="bero" type="button"><i style="background:#163854;"></i>贝洛蓝</button>
+        <button class="wairo-btn" data-color="asagi" type="button"><i style="background:#4f83a3;"></i>浅葱蓝</button>
+        <button class="wairo-btn" data-color="aka" type="button"><i style="background:#b8422c;"></i>弁柄赤</button>
+        <button class="wairo-btn" data-color="matsu" type="button"><i style="background:#466d50;"></i>松叶绿</button>
+        <button class="wairo-btn" data-color="ochre" type="button"><i style="background:#c49d5d;"></i>黄土栗</button>
+        <button class="wairo-btn" data-color="yuki" type="button"><i style="background:#f2ece0;"></i>新雪白</button>
+        <button class="wairo-btn" data-color="sumi" type="button"><i style="background:#232220;"></i>松烟墨</button>
+      </div>
     </div>
 
     <div class="gallery-status-bar">
       <div class="edition-pills" id="editionPills">
         <button class="edition-pill active" data-edition="all" type="button">全套 46 景</button>
+        <button class="edition-pill" data-edition="tour" type="button">✦ 步入画中导览 (10)</button>
         <button class="edition-pill" data-edition="omote" type="button">表富士 (36)</button>
         <button class="edition-pill" data-edition="ura" type="button">里富士 (10)</button>
       </div>
 
       <div class="progress-pill" title="点击展品即可点亮您的观展足迹">
-        <span>观展足迹：<strong id="visitedCount">0</strong> / 46 景</span>
+        <span>巡山足迹：<strong id="visitedCount">0</strong> / 46 景</span>
         <div class="progress-bar-track"><div class="progress-bar-fill" id="progressBarFill"></div></div>
       </div>
     </div>
@@ -737,7 +1016,7 @@
 
       <div class="gallery-tools">
         <div class="search-box">
-          <input id="searchInput" type="search" placeholder="检索景名、古国、意象…" aria-label="搜索全部46景" />
+          <input id="searchInput" type="search" placeholder="检索景名、古国、人物…" aria-label="搜索全部46景" />
         </div>
         <div class="view-switcher">
           <button id="gridViewBtn" class="view-btn active" type="button">画廊网格</button>
@@ -757,7 +1036,7 @@
     <div id="artworkGrid" class="artwork-grid"></div>
   </section>
 
-  <!-- ================= 交互式环山方位图（全部46坐标） ================= -->
+  <!-- ================= 交互式环山方位图 ================= -->
   <section id="geography" class="section">
     <div class="section-header">
       <div>
@@ -765,7 +1044,7 @@
         <h2 class="section-title">环山观景方位图（全46坐标）</h2>
       </div>
       <p class="section-intro">
-        以富士山为圆心，标注全部 46 景的地理取景方位。青蓝点为“表富士”，朱砂点为“里富士”——悬停或点击坐标，即刻定位北斋的凝望视角。
+        以富士山为圆心，标注全部 46 景的地理取景方位。青蓝点为“表富士”，朱砂点为“里富士”——悬停或点击坐标，定位北斋的凝望视角。
       </p>
     </div>
 
@@ -783,10 +1062,8 @@
           <circle cx="355" cy="260" r="170" fill="none" stroke="currentColor" stroke-opacity="0.11" stroke-dasharray="4 6" />
           <circle cx="355" cy="260" r="275" fill="none" stroke="currentColor" stroke-opacity="0.09" stroke-dasharray="4 6" />
 
-          <!-- 海岸线：骏河湾 / 相模湾 / 江户湾 -->
           <path d="M20 420 Q150 385 245 430 Q325 462 390 398 Q465 358 555 395 Q635 415 670 315 Q700 250 775 295 L800 500 L0 500 Z"
                 fill="#163854" fill-opacity="0.10" stroke="#163854" stroke-opacity="0.24" stroke-width="1.2" />
-          <!-- 东海道与甲州街道示意 -->
           <path d="M645 210 Q555 295 470 345 Q360 388 245 388 Q150 388 78 340"
                 fill="none" stroke="#b58d4c" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.7" />
           <path d="M645 210 Q510 175 380 175 Q270 165 180 120"
@@ -868,7 +1145,7 @@
           <div class="timeline-node">
             <div class="timeline-year">1834–1849</div>
             <div class="timeline-name">画狂老人卍</div>
-            <p>晚年赴信州小布施绘制肉笔天花板巨画，九十岁临终仍言“若再假我五年”。</p>
+            <p>与三女葛饰应为相伴作画，晚年赴信州小布施绘巨幅肉笔，临终犹叹“若再假我五年”。</p>
           </div>
         </div>
       </div>
@@ -881,14 +1158,14 @@
       <span class="seal">富岳全展</span>
       <p><strong>《富岳三十六景》葛饰北斋全46景线上数字美术馆</strong></p>
       <p>
-        展品图像均来自 Wikimedia Commons / 大都会艺术博物馆 / 国会图书馆等公共领域（Public Domain）馆藏档案。<br />
-        鉴赏室快捷键：← / → 切换景致 · ESC 退出 · 滚轮放大细赏木版刀痕。
+        展品图像源自 Wikimedia Commons / 大都会艺术博物馆 / 国会图书馆等公共领域（Public Domain）馆藏档案。<br />
+        鉴赏室快捷键：← / → 切换景致 · ESC 退出 · 滚轮缩放 · 手机端支持左右滑动切画。
       </p>
       <a href="#top" class="btn-outline" style="padding:0.45rem 1.1rem;font-size:0.78rem;">返回展厅序幕 ↑</a>
     </div>
   </footer>
 
-  <!-- ================= 高精鉴赏室灯箱 ================= -->
+  <!-- ================= 高精鉴赏室灯箱（含「步入画中」微镜头导览） ================= -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
     <div class="lightbox-dialog">
       <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭鉴赏室">×</button>
@@ -898,6 +1175,21 @@
           <div class="stage-canvas" id="stageCanvas">
             <img id="lbImage" src="" alt="" referrerpolicy="no-referrer" />
             <svg id="compositionSvg" class="composition-svg" viewBox="0 0 600 400" preserveAspectRatio="none"></svg>
+            <div id="hotspotsLayer" class="hotspots-layer"></div>
+          </div>
+
+          <!-- 电影级微镜头漫游解说浮窗 -->
+          <div id="tourCaptionCard" class="tour-caption-card">
+            <div class="tour-card-top">
+              <div class="tour-card-title" id="tourCardTitle"></div>
+              <div class="tour-card-controls">
+                <button class="tour-mini-btn" id="tourPrevSpotBtn" type="button">← 上一处</button>
+                <button class="tour-mini-btn" id="tourAutoBtn" type="button">▶ 自动漫游</button>
+                <button class="tour-mini-btn" id="tourNextSpotBtn" type="button">下一处 →</button>
+                <button class="tour-mini-btn" id="tourExitBtn" type="button">全景</button>
+              </div>
+            </div>
+            <div class="tour-card-text" id="tourCardText"></div>
           </div>
         </div>
 
@@ -905,10 +1197,11 @@
           <div class="tool-group">
             <button class="tool-btn" id="zoomOutBtn" type="button">− 缩小</button>
             <button class="tool-btn active" id="zoomResetBtn" type="button">100%</button>
-            <button class="tool-btn" id="zoomInBtn" type="button">+ 放大细赏</button>
+            <button class="tool-btn" id="zoomInBtn" type="button">+ 放大</button>
           </div>
           <div class="tool-group">
-            <button class="tool-btn" id="compositionToggleBtn" type="button">📐 开启构图解析</button>
+            <button class="tool-btn gold-highlight" id="tourToggleBtn" type="button" style="display:none;">👁️ 步入画中</button>
+            <button class="tool-btn" id="compositionToggleBtn" type="button">📐 构图解析</button>
           </div>
         </div>
       </div>
@@ -932,6 +1225,11 @@
           <div class="lb-palette-row" id="lbPalette"></div>
         </div>
 
+        <div class="lb-block" id="lbTourSection" style="display:none;">
+          <h4>👁️ 画中寻幽 · 细节镜头导览</h4>
+          <div class="lb-tour-list" id="lbTourList"></div>
+        </div>
+
         <div class="lb-block">
           <h4>策展导览</h4>
           <p id="lbDescription"></p>
@@ -953,18 +1251,14 @@
 
   <script>
     /* =====================================================================
-       1. 和风展厅环境音效合成引擎（纯 Web Audio API，零外链依赖）
+       1. 和风展厅环境音效合成引擎（Web Audio API）
        ===================================================================== */
     class SoundscapeEngine {
       constructor() {
-        this.ctx = null;
-        this.masterGain = null;
-        this.activeNodes = [];
-        this.noteTimer = null;
-        this.currentScene = "off";
-        this.volume = 0.55;
+        this.ctx = null; this.masterGain = null;
+        this.activeNodes = []; this.noteTimer = null;
+        this.currentScene = "off"; this.volume = 0.55;
       }
-
       ensureContext() {
         if (!this.ctx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -973,58 +1267,43 @@
           this.masterGain.gain.value = 0.0001;
           this.masterGain.connect(this.ctx.destination);
         }
-        if (this.ctx.state === "suspended") {
-          this.ctx.resume();
-        }
+        if (this.ctx.state === "suspended") this.ctx.resume();
       }
-
       createNoiseBuffer(seconds = 6, type = "pink") {
-        const sr = this.ctx.sampleRate;
-        const len = sr * seconds;
+        const sr = this.ctx.sampleRate, len = sr * seconds;
         const buffer = this.ctx.createBuffer(2, len, sr);
         for (let ch = 0; ch < 2; ch++) {
           const out = buffer.getChannelData(ch);
-          let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0, lastOut = 0;
+          let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0,last=0;
           for (let i = 0; i < len; i++) {
-            const white = Math.random() * 2 - 1;
+            const w = Math.random() * 2 - 1;
             if (type === "brown") {
-              out[i] = (lastOut + 0.02 * white) / 1.02;
-              lastOut = out[i];
-              out[i] *= 2.8;
+              out[i] = (last + 0.02 * w) / 1.02; last = out[i]; out[i] *= 2.8;
             } else {
-              b0 = 0.99886 * b0 + white * 0.0555179;
-              b1 = 0.99332 * b1 + white * 0.0750759;
-              b2 = 0.96900 * b2 + white * 0.1538520;
-              b3 = 0.86650 * b3 + white * 0.3104856;
-              b4 = 0.55000 * b4 + white * 0.5329522;
-              b5 = -0.7616 * b5 - white * 0.0168980;
-              out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.08;
-              b6 = white * 0.115926;
+              b0 = 0.99886*b0 + w*0.0555179; b1 = 0.99332*b1 + w*0.0750759;
+              b2 = 0.96900*b2 + w*0.1538520; b3 = 0.86650*b3 + w*0.3104856;
+              b4 = 0.55000*b4 + w*0.5329522; b5 = -0.7616*b5 - w*0.0168980;
+              out[i] = (b0+b1+b2+b3+b4+b5+b6 + w*0.5362) * 0.08;
+              b6 = w * 0.115926;
             }
           }
         }
         return buffer;
       }
-
       stopNodes() {
-        if (this.noteTimer) {
-          clearTimeout(this.noteTimer);
-          this.noteTimer = null;
-        }
+        if (this.noteTimer) { clearTimeout(this.noteTimer); this.noteTimer = null; }
         this.activeNodes.forEach(n => {
           try { if (n.stop) n.stop(); } catch (_) {}
           try { n.disconnect(); } catch (_) {}
         });
         this.activeNodes = [];
       }
-
       setVolume(val) {
         this.volume = Math.max(0, Math.min(1, val));
         if (this.ctx && this.masterGain && this.currentScene !== "off") {
           this.masterGain.gain.setTargetAtTime(this.volume * 0.42, this.ctx.currentTime, 0.15);
         }
       }
-
       play(scene) {
         if (scene === "off") {
           this.currentScene = "off";
@@ -1034,754 +1313,265 @@
           }
           return;
         }
-
-        this.ensureContext();
-        this.stopNodes();
-        this.currentScene = scene;
-
+        this.ensureContext(); this.stopNodes(); this.currentScene = scene;
         const now = this.ctx.currentTime;
         this.masterGain.gain.cancelScheduledValues(now);
         this.masterGain.gain.setValueAtTime(Math.max(0.0001, this.masterGain.gain.value), now);
         this.masterGain.gain.linearRampToValueAtTime(this.volume * 0.42, now + 1.1);
-
         if (scene === "waves") this.buildWaves();
         if (scene === "zen") this.buildZenFlute();
         if (scene === "rain") this.buildRain();
       }
-
       buildWaves() {
-        // 深海低频涌浪 + 周期涨落拍岸浪花
-        const src = this.ctx.createBufferSource();
-        src.buffer = this.createNoiseBuffer(7, "pink");
-        src.loop = true;
+        const src = this.ctx.createBufferSource(); src.buffer = this.createNoiseBuffer(7, "pink"); src.loop = true;
+        const filter = this.ctx.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = 340; filter.Q.value = 0.7;
+        const waveGain = this.ctx.createGain(); waveGain.gain.value = 0.52;
+        const lfo = this.ctx.createOscillator(); lfo.type = "sine"; lfo.frequency.value = 0.11;
+        const lfoF = this.ctx.createGain(); lfoF.gain.value = 260;
+        const lfoA = this.ctx.createGain(); lfoA.gain.value = 0.28;
+        lfo.connect(lfoF).connect(filter.frequency);
+        lfo.connect(lfoA).connect(waveGain.gain);
 
-        const filter = this.ctx.createBiquadFilter();
-        filter.type = "lowpass";
-        filter.frequency.value = 340;
-        filter.Q.value = 0.7;
-
-        const waveGain = this.ctx.createGain();
-        waveGain.gain.value = 0.52;
-
-        // 慢速海浪潮汐 LFO（约9秒一潮）
-        const lfo = this.ctx.createOscillator();
-        lfo.type = "sine";
-        lfo.frequency.value = 0.11;
-
-        const lfoFreqGain = this.ctx.createGain();
-        lfoFreqGain.gain.value = 260;
-
-        const lfoAmpGain = this.ctx.createGain();
-        lfoAmpGain.gain.value = 0.28;
-
-        lfo.connect(lfoFreqGain);
-        lfoFreqGain.connect(filter.frequency);
-        lfo.connect(lfoAmpGain);
-        lfoAmpGain.connect(waveGain.gain);
-
-        // 远海低鸣底噪
-        const deepSrc = this.ctx.createBufferSource();
-        deepSrc.buffer = this.createNoiseBuffer(6, "brown");
-        deepSrc.loop = true;
-        const deepFilter = this.ctx.createBiquadFilter();
-        deepFilter.type = "lowpass";
-        deepFilter.frequency.value = 135;
-        const deepGain = this.ctx.createGain();
-        deepGain.gain.value = 0.28;
+        const deep = this.ctx.createBufferSource(); deep.buffer = this.createNoiseBuffer(6, "brown"); deep.loop = true;
+        const df = this.ctx.createBiquadFilter(); df.type = "lowpass"; df.frequency.value = 135;
+        const dg = this.ctx.createGain(); dg.gain.value = 0.28;
 
         src.connect(filter).connect(waveGain).connect(this.masterGain);
-        deepSrc.connect(deepFilter).connect(deepGain).connect(this.masterGain);
-
-        src.start();
-        deepSrc.start();
-        lfo.start();
-        this.activeNodes.push(src, deepSrc, lfo, filter, waveGain, deepFilter, deepGain, lfoFreqGain, lfoAmpGain);
+        deep.connect(df).connect(dg).connect(this.masterGain);
+        src.start(); deep.start(); lfo.start();
+        this.activeNodes.push(src, deep, lfo, filter, waveGain, df, dg, lfoF, lfoA);
       }
-
       buildZenFlute() {
-        // 轻柔松风
-        const wind = this.ctx.createBufferSource();
-        wind.buffer = this.createNoiseBuffer(6, "pink");
-        wind.loop = true;
-        const bp = this.ctx.createBiquadFilter();
-        bp.type = "bandpass";
-        bp.frequency.value = 620;
-        bp.Q.value = 1.6;
-        const windGain = this.ctx.createGain();
-        windGain.gain.value = 0.13;
+        const wind = this.ctx.createBufferSource(); wind.buffer = this.createNoiseBuffer(6, "pink"); wind.loop = true;
+        const bp = this.ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 620; bp.Q.value = 1.6;
+        const wg = this.ctx.createGain(); wg.gain.value = 0.13;
+        const wlfo = this.ctx.createOscillator(); wlfo.frequency.value = 0.08;
+        const wlfoG = this.ctx.createGain(); wlfoG.gain.value = 220;
+        wlfo.connect(wlfoG).connect(bp.frequency);
 
-        const windLfo = this.ctx.createOscillator();
-        windLfo.frequency.value = 0.08;
-        const windLfoGain = this.ctx.createGain();
-        windLfoGain.gain.value = 220;
-        windLfo.connect(windLfoGain).connect(bp.frequency);
+        const delay = this.ctx.createDelay(1.2); delay.delayTime.value = 0.42;
+        const fb = this.ctx.createGain(); fb.gain.value = 0.34;
+        const damp = this.ctx.createBiquadFilter(); damp.type = "lowpass"; damp.frequency.value = 1600;
+        delay.connect(damp).connect(fb).connect(delay); delay.connect(this.masterGain);
+        wind.connect(bp).connect(wg).connect(this.masterGain);
+        wind.start(); wlfo.start();
+        this.activeNodes.push(wind, wlfo, bp, wg, wlfoG, delay, fb, damp);
 
-        // 简易木质展厅回声延迟
-        const delay = this.ctx.createDelay(1.2);
-        delay.delayTime.value = 0.42;
-        const fb = this.ctx.createGain();
-        fb.gain.value = 0.34;
-        const damp = this.ctx.createBiquadFilter();
-        damp.type = "lowpass";
-        damp.frequency.value = 1600;
-        delay.connect(damp).connect(fb).connect(delay);
-        delay.connect(this.masterGain);
-
-        wind.connect(bp).connect(windGain).connect(this.masterGain);
-        wind.start();
-        windLfo.start();
-        this.activeNodes.push(wind, windLfo, bp, windGain, windLfoGain, delay, fb, damp);
-
-        // 日本传统平调子/阳旋法五声音阶（D4, E4, G4, A4, B4, D5, E5）
         const notes = [293.66, 329.63, 392.00, 440.00, 493.88, 587.33, 659.25];
         const triggerNote = () => {
           if (this.currentScene !== "zen" || !this.ctx) return;
           const now = this.ctx.currentTime;
           const freq = notes[Math.floor(Math.random() * notes.length)];
-
-          // 柔润尺八/古筝泛音感包络
-          const osc = this.ctx.createOscillator();
-          const osc2 = this.ctx.createOscillator();
-          osc.type = "sine";
-          osc2.type = "triangle";
-          osc.frequency.setValueAtTime(freq, now);
-          osc2.frequency.setValueAtTime(freq * 2, now);
-
-          const nGain = this.ctx.createGain();
-          const nGain2 = this.ctx.createGain();
+          const osc = this.ctx.createOscillator(), osc2 = this.ctx.createOscillator();
+          osc.type = "sine"; osc2.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now); osc2.frequency.setValueAtTime(freq * 2, now);
+          const g1 = this.ctx.createGain(), g2 = this.ctx.createGain();
           const dur = 3.2 + Math.random() * 2.2;
-
-          nGain.gain.setValueAtTime(0.0001, now);
-          nGain.gain.linearRampToValueAtTime(0.14, now + 0.65);
-          nGain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
-
-          nGain2.gain.setValueAtTime(0.0001, now);
-          nGain2.gain.linearRampToValueAtTime(0.024, now + 0.4);
-          nGain2.gain.exponentialRampToValueAtTime(0.0005, now + dur * 0.7);
-
-          // 微颤音模拟吹奏气息
-          const vib = this.ctx.createOscillator();
-          const vibG = this.ctx.createGain();
-          vib.frequency.value = 4.6;
-          vibG.gain.value = 1.6;
+          g1.gain.setValueAtTime(0.0001, now); g1.gain.linearRampToValueAtTime(0.14, now + 0.65); g1.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+          g2.gain.setValueAtTime(0.0001, now); g2.gain.linearRampToValueAtTime(0.024, now + 0.4); g2.gain.exponentialRampToValueAtTime(0.0005, now + dur * 0.7);
+          const vib = this.ctx.createOscillator(), vibG = this.ctx.createGain();
+          vib.frequency.value = 4.6; vibG.gain.value = 1.6;
           vib.connect(vibG).connect(osc.frequency);
-
-          osc.connect(nGain);
-          osc2.connect(nGain2);
-          nGain.connect(this.masterGain);
-          nGain.connect(delay);
-          nGain2.connect(delay);
-
+          osc.connect(g1).connect(this.masterGain); g1.connect(delay);
+          osc2.connect(g2).connect(delay);
           osc.start(now); osc2.start(now); vib.start(now);
           osc.stop(now + dur + 0.1); osc2.stop(now + dur + 0.1); vib.stop(now + dur + 0.1);
-
           this.noteTimer = setTimeout(triggerNote, 3600 + Math.random() * 3400);
         };
         triggerNote();
       }
-
       buildRain() {
-        const rainSrc = this.ctx.createBufferSource();
-        rainSrc.buffer = this.createNoiseBuffer(6, "pink");
-        rainSrc.loop = true;
-
-        const bp = this.ctx.createBiquadFilter();
-        bp.type = "bandpass";
-        bp.frequency.value = 1350;
-        bp.Q.value = 0.55;
-
-        const softHigh = this.ctx.createBiquadFilter();
-        softHigh.type = "lowpass";
-        softHigh.frequency.value = 3200;
-
-        const rainGain = this.ctx.createGain();
-        rainGain.gain.value = 0.42;
-
-        // 远山低沉雨幕声
-        const rumble = this.ctx.createBufferSource();
-        rumble.buffer = this.createNoiseBuffer(6, "brown");
-        rumble.loop = true;
-        const rumbleFilter = this.ctx.createBiquadFilter();
-        rumbleFilter.type = "lowpass";
-        rumbleFilter.frequency.value = 160;
-        const rumbleGain = this.ctx.createGain();
-        rumbleGain.gain.value = 0.22;
-
-        rainSrc.connect(bp).connect(softHigh).connect(rainGain).connect(this.masterGain);
-        rumble.connect(rumbleFilter).connect(rumbleGain).connect(this.masterGain);
-
-        rainSrc.start();
-        rumble.start();
-        this.activeNodes.push(rainSrc, rumble, bp, softHigh, rainGain, rumbleFilter, rumbleGain);
+        const rain = this.ctx.createBufferSource(); rain.buffer = this.createNoiseBuffer(6, "pink"); rain.loop = true;
+        const bp = this.ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1350; bp.Q.value = 0.55;
+        const sh = this.ctx.createBiquadFilter(); sh.type = "lowpass"; sh.frequency.value = 3200;
+        const rg = this.ctx.createGain(); rg.gain.value = 0.42;
+        const rumble = this.ctx.createBufferSource(); rumble.buffer = this.createNoiseBuffer(6, "brown"); rumble.loop = true;
+        const rf = this.ctx.createBiquadFilter(); rf.type = "lowpass"; rf.frequency.value = 160;
+        const rug = this.ctx.createGain(); rug.gain.value = 0.22;
+        rain.connect(bp).connect(sh).connect(rg).connect(this.masterGain);
+        rumble.connect(rf).connect(rug).connect(this.masterGain);
+        rain.start(); rumble.start();
+        this.activeNodes.push(rain, rumble, bp, sh, rg, rf, rug);
       }
     }
-
     const soundEngine = new SoundscapeEngine();
 
     /* =====================================================================
-       2. 颜料物语数据
+       2. 颜料物语与和色寻画文案
        ===================================================================== */
     const PIGMENTS = [
-      {
-        id: "prussian", name: "贝洛蓝", jp: "ベロ藍 · Prussian Blue", hex: "#163854",
-        desc: "18世纪初在柏林合成的人工颜料，天保年间经长崎大量输入江户。耐光、层次深邃，不仅成就了《神奈川冲浪里》，更支撑起三十六幅表富士标志性的蓝版轮廓。",
-        works: [21, 45, 6]
-      },
-      {
-        id: "asagi", name: "浅葱蓝", jp: "浅葱色 · Light Indigo", hex: "#4A82A4",
-        desc: "由贝洛蓝稀释晕染（ぼかし）而成，呈现清澈冷冽的晴空、湖面与晨雾，在《信州诹访湖》《甲州三坂水面》与《砾川雪之旦》中极具诗意。",
-        works: [44, 42, 11]
-      },
-      {
-        id: "benigara", name: "弁柄赤", jp: "弁柄 · Iron Oxide Red", hex: "#B8422C",
-        desc: "氧化铁矿物颜料，沉稳厚重。北斋在《凯风快晴》中以大面积弁柄赤叠加黑墨渐层，塑造出拂晓神光笼罩下的“赤富士”。",
-        works: [33, 32, 34]
-      },
-      {
-        id: "ochre", name: "黄土与藤黄", jp: "黄土 · Yellow Ochre", hex: "#C59B57",
-        desc: "用于描绘木船、商铺、稻田、夕照与竹笠，在蓝白主调中注入温暖的人间烟火气息，常见于东海道驿站与江户街景。",
-        works: [40, 35, 2]
-      },
-      {
-        id: "sumi", name: "松烟墨", jp: "墨 · Sumi Ink", hex: "#1E1D1B",
-        desc: "十幅追加出版的“里富士”全面回归浓重松烟墨主版勾线，赋予《山下白雨》《身延川里不二》与《骏州片仓茶园》浑厚沉雄的笔力。",
-        works: [32, 46, 29]
-      }
+      { id:"prussian", name:"贝洛蓝", jp:"ベロ藍 · Prussian Blue", hex:"#163854", desc:"18世纪初在柏林合成的人工颜料，天保年间经长崎大量输入江户。耐光、层次深邃，成就了表富士标志性的蓝版主线与《神奈川冲浪里》的幽深怒涛。", works:[21,45,6] },
+      { id:"asagi", name:"浅葱蓝", jp:"浅葱色 · Light Indigo", hex:"#4A82A4", desc:"由贝洛蓝稀释并经摺师手工晕染（ぼかし）而成，呈现清澈微冷的晴空、湖波与晨雾，在《信州诹访湖》《甲州三坂水面》与《武州玉川》中格外空灵。", works:[44,42,22] },
+      { id:"benigara", name:"弁柄赤", jp:"弁柄 · Iron Oxide Red", hex:"#B8422C", desc:"氧化铁矿物质颜料，庄重沉稳且历久不褪。北斋在《凯风快晴》中以大面积弁柄赤叠加黑墨渐层，赋予清晨富士山近乎神性的炽热力量。", works:[33,32,34] },
+      { id:"ochre", name:"黄土与藤黄", jp:"黄土 · Yellow Ochre", hex:"#C59B57", desc:"描绘木船、竹笠、稻田、茶席与夕照云霭，在清冷的蓝色主调中注入温暖绵长的人间烟火，常见于东海道驿站与江户街景。", works:[40,35,39] },
+      { id:"sumi", name:"松烟墨", jp:"墨 · Sumi Ink", hex:"#1E1D1B", desc:"十幅追加出版的“里富士”全面回归浓重松烟墨主版勾线，赋予《山下白雨》《身延川里不二》与《本所立川》浑厚沉雄的笔力。", works:[32,46,5] }
     ];
 
+    const WAIRO_NOTES = {
+      all: "全部四十六景 · 囊括江户四时晨昏",
+      bero: "贝洛蓝（ベロ藍）· 惊涛骇浪与深邃海天里的时代新色",
+      asagi: "浅葱蓝（浅葱色）· 清澄晴空、湖光与远山薄雾",
+      aka: "弁柄赤（弁柄色）· 破晓赤富士、夕照余晖与神社朱红",
+      matsu: "松叶绿（松葉色）· 苍翠古松、茶园青坡与田野山林",
+      ochre: "黄土栗（黄土色）· 木舟、木桶、商铺与东海道烟火暖调",
+      yuki: "新雪白（和紙白）· 未着一墨的楮皮和纸，化作皑皑雪顶与浪沫",
+      sumi: "松烟墨（墨色）· 墨云雷暴与里富士浑厚沉雄的木版刀痕"
+    };
+
     /* =====================================================================
-       3. 完整 46 幅馆藏目录（表富士 36 + 里富士 10，Wikimedia Commons 全校验）
-       字段：no, ura(是否里富士), cat(waves/sacred/geometry/edo), sound(推荐声景),
-             title, jp, en, loc, pos[x,y], file, pal[[色名,hex]...], desc, comp, geo
+       3. 10 幅名作「步入画中 · 画中寻幽」微镜头导览脚本（31 处细节坐标）
+       x, y 为画幅百分比坐标，zoom 为镜头推近倍率
+       ===================================================================== */
+    const HOTSPOTS = {
+      21: [
+        { x: 35, y: 31, zoom: 2.35, title: "鹰爪般翻卷的浪沫", text: "仔细看这朵即将砸落的巨浪浪尖——北斋将水花画成锐利如鹰爪的弧线，在零点零一秒的瞬间将其凝固，充满吞噬万物的原始力量。" },
+        { x: 48, y: 69, zoom: 2.45, title: "屏息俯身的押送船夫", text: "三艘狭长木船是把鲜鱼火速运往江户的“押送船”。八名船夫并非昂首怒吼，而是俯身紧贴船板、顺应浪势。在宏大自然面前，江户匠人展现的是沉默而坚韧的求生智慧。" },
+        { x: 69, y: 65, zoom: 2.4, title: "巨涛缝隙里的静止圣山", text: "远方的富士山缩小得甚至不及近景浪谷里的一朵小浪。一动一静、一近一远，仿佛无论尘世如何颠簸，远方总有一座永不倾覆的坐标。" },
+        { x: 16, y: 20, zoom: 2.3, title: "“北斋改为一笔”落款", text: "左上角题签写着“冨嶽三十六景 神奈川沖浪裏”，旁落“北斎改為一筆”。七十二岁的北斋改号“为一”，寓意天下万物终归于一。" }
+      ],
+      33: [
+        { x: 69, y: 24, zoom: 2.25, title: "拂晓神光下的赤褐雪脊", text: "夏末秋初清晨，当微红朝阳斜映无云的火山熔岩锥体，山体便泛起罕见的朱红，江户人视之为大吉之兆，称作“赤富士”。" },
+        { x: 28, y: 36, zoom: 2.1, title: "随南风铺展的鱼鳞白云", text: "“凯风”即温和的南风。成排横向飘浮的碎白云（鳞云）打破天空的单调，以轻盈柔和的水平节拍衬托山体的庄严厚重。" },
+        { x: 54, y: 84, zoom: 2.3, title: "青木原树海的点点墨绿", text: "山麓浓密苍绿的原始森林以细碎点墨叠印而成，由浅绿渐变为深墨，再向上过渡为热烈弁柄赤，全凭摺师手工“ぼかし”晕染绝技。" }
+      ],
+      32: [
+        { x: 76, y: 82, zoom: 2.5, title: "撕裂暗夜的折线雷光", text: "一道凌厉如金蛇的白色折线闪电骤然劈开漆黑山麓。北斋只用这寥寥几笔空白，就让整张静止版画听得见隆隆雷鸣。" },
+        { x: 64, y: 20, zoom: 2.3, title: "超越尘世风雨的晴朗峰巅", text: "山脚已暴雨倾盆，海拔三千七百米的峰顶却依然沐浴在湛蓝晴空与洁白积云之中——北斋借一幅画同时呈现两个海拔世界。" },
+        { x: 24, y: 74, zoom: 2.2, title: "松烟墨晕染的压境乌云", text: "与《凯风快晴》的明丽截然相反，这幅“黑富士”用极浓重的松烟墨压低画面重心，凸显骤雨欲来时的沉郁磅礴。" }
+      ],
+      40: [
+        { x: 46, y: 62, zoom: 2.35, title: "浑然忘我的制桶匠", text: "桶匠蹲在硕大木桶内，正全神贯注地敲打竹箍。他背对着远方绝景、低头守着眼前手艺——在北斋眼中，专注谋生的匠人本身就与圣山同等崇高。" },
+        { x: 35, y: 72, zoom: 2.6, title: "圆框里的微缩圣山", text: "尾张（今名古屋）距富士山约 180 公里，现实中几乎看不清富士全貌。北斋却大胆虚构出这枚镶嵌在木桶圆框左下角的小三角，令东西方现代设计师叹服百年。" },
+        { x: 77, y: 50, zoom: 2.2, title: "散落的木刨与江户匠具", text: "木桶外侧细致绘出成捆待用的竹篾、长柄木锤与刨花。北斋极善观察各行各业的工具细节，充满对普通劳动者的温柔敬意。" }
+      ],
+      9: [
+        { x: 61, y: 82, zoom: 2.65, title: "牵着系绳小乌龟的顽童", text: "最令人会心一笑的北斋彩蛋！快看画面中下方——一个小男孩手里牵着一根细绳，绳子那头居然系着一只正在水畔慢吞吞爬行的小乌龟！" },
+        { x: 28, y: 53, zoom: 2.3, title: "飞沫四溅的巨型水车", text: "今天潮流林立的东京原宿表参道，在两百年前是溪水奔流的“隐田村”。旋转的大水车泼洒出白练般的水花，充满生机。" },
+        { x: 49, y: 69, zoom: 2.4, title: "溪畔淘米洗菜的农妇", text: "两位村妇挽起衣袖在清溪木板旁淘米洗菜，另一侧农夫背着沉甸甸的米袋迈步走来——一幅热腾腾的江户乡村日常画卷。" }
+      ],
+      35: [
+        { x: 66, y: 31, zoom: 2.45, title: "随疾风卷上云霄的怀纸", text: "如何画出“看不见的风”？北斋让一名女子怀里的成叠和纸瞬间脱手，像惊飞的白鸟般旋转着扑向高空，让观者仿佛听见耳畔呼啸风声。" },
+        { x: 29, y: 74, zoom: 2.4, title: "紧按斗笠的东海道旅人", text: "田埂上的旅人有的死死按住头顶竹笠、低头逆风硬撑，有的干脆回头追望被吹跑的草帽，每个人的姿态都生动得像一部无声喜剧。" },
+        { x: 70, y: 61, zoom: 2.2, title: "狂风里纹丝不动的细线富士", text: "前景一切都在剧烈摇晃飞散，唯独背景中仅用几根极淡细线勾出的富士山静默安然，动静之妙无出其右。" }
+      ],
+      39: [
+        { x: 22, y: 24, zoom: 2.65, title: "墙上的“永寿堂”彩蛋广告", text: "北斋的幽默感无处不在！仔细看茶屋木墙上贴着的小纸条——上面赫然写着出版商“永寿堂”和“富岳三十六景”等江户名号，是两百年前的植入广告！" },
+        { x: 72, y: 68, zoom: 2.45, title: "捶腿补鞋的疲惫旅人", text: "徒步走完漫长东海道的男旅人终于脱下草鞋，一个坐在檐廊边捶打酸痛的小腿，另一个低头修补草鞋带，满是行旅途中的真实烟火气。" },
+        { x: 45, y: 52, zoom: 2.35, title: "凭栏指山的江户女客", text: "两位女客卸下旅途疲惫，一边品茶一边兴奋地指着窗外远处的雪山，仿佛在说：“快看，不二见茶屋果然名不虚传！”" }
+      ],
+      42: [
+        { x: 45, y: 35, zoom: 2.2, title: "无雪赤褐的夏日富士山", text: "看湖面上方真实的富士山——此时正值夏末初秋，山顶积雪已融，呈现出苍劲的赤褐山容。" },
+        { x: 56, y: 79, zoom: 2.35, title: "戴着冬雪且错位偏移的倒影", text: "神奇的一幕发生在河口湖水中！湖面里的“逆富士”不仅戴上了洁白冬雪，山峰位置还刻意向右错位偏移——北斋打破物理法则，在同一幅画里私藏了夏与冬两季时光。" },
+        { x: 21, y: 55, zoom: 2.4, title: "湖岸静默渔舟与茅屋", text: "左侧湖畔栖息着几间质朴村舍，一叶扁舟静泊芦苇边，衬得整片河口湖如镜面般幽深宁静。" }
+      ],
+      29: [
+        { x: 57, y: 75, zoom: 2.55, title: "展开双臂合抱巨杉的旅人", text: "三位翻越山岭的旅人玩心大起，手拉手绕着参天古杉树干测量它的惊人围度——用最直观的身体尺度，把巨木的巍峨拍在观者眼前。" },
+        { x: 46, y: 80, zoom: 2.5, title: "树脚吞云吐雾的烟客", text: "在同伴们忙着抱树丈量时，树干左下角另一位旅人干脆盘腿席地而坐，悠哉地抽起烟斗，吐出一缕轻烟。" },
+        { x: 35, y: 45, zoom: 2.25, title: "被巨木果断劈分的圣山", text: "粗壮杉木毫不客气地从画幅中右部垂直穿过，打破传统构图禁忌，反而衬得左侧云雾环绕的富士雪峰愈发清隽。" }
+      ],
+      1: [
+        { x: 52, y: 86, zoom: 2.45, title: "桥头蜂拥而出的江户人潮", text: "画面最底端密密麻麻挤满了挑着鱼筐的小贩、背货脚夫与武士，他们仅露出半身，仿佛正迎着观者从日本桥上涌来，扑面而来的是江户清晨的喧闹。" },
+        { x: 22, y: 55, zoom: 2.3, title: "运河两岸白墙黑瓦土藏", text: "日本桥运河两岸整齐林立着防潮防火的商贾仓库（土藏），一艘艘满载大米与货物的驳船穿梭其间，彰显百万人口大都会的繁华。" },
+        { x: 47, y: 42, zoom: 2.45, title: "江户城天守阁与远方圣山", text: "顺着商铺形成的单点透视走廊望去，尽头是苍松掩映的德川幕府江户城，而更遥远的天际线上，白雪富士温柔守护着整座城市。" }
+      ]
+    };
+
+    const CN_NUMS = ["壹", "贰", "叁", "肆", "伍"];
+
+    /* =====================================================================
+       4. 完整 46 幅馆藏目录（新增 colors 和色标签数组）
        ===================================================================== */
     const ARTWORKS = [
-      {
-        no: 1, ura: false, cat: "edo", sound: "zen",
-        title: "江户日本桥", jp: "江戸日本橋", en: "Nihonbashi Bridge in Edo",
-        loc: "江户日本桥（五街道起点）", pos: [635, 212], file: "Nihonbashi bridge in Edo.jpg",
-        pal: [["运河蓝","#23527A"],["土藏白","#EFE9DC"],["瓦灰","#68737A"],["朝霞褐","#B98F63"]],
-        desc: "作为全套开篇之作，日本桥是幕府五街道的起点与商业心脏。前景摩肩接踵的鱼贩与脚夫从画框下缘涌出，运河两岸白墙黑瓦的商贾土藏整齐列队，引出远方的江户城天守阁与富士山。",
-        comp: "阶梯式单点透视：前景人潮压缩于弧形桥面，左右两岸成排仓库构成严整V形走廊，精准导向远方圣山。", geo: "perspective"
-      },
-      {
-        no: 2, ura: false, cat: "geometry", sound: "zen",
-        title: "江都骏河町三井见世略图", jp: "江都駿河町三井見世略図", en: "Mitsui Shop in Suruga Street in Edo",
-        loc: "江户骏河町（今东京日本桥室町）", pos: [626, 205], file: "A sketch of the Mitsui shop in Suruga street in Edo.jpg",
-        pal: [["瓦顶蓝","#294F6D"],["商旗赤","#B64935"],["晴空青","#4E82A1"],["屋檐褐","#B79460"]],
-        desc: "画面左右对称矗立着江户第一绸缎商号“越后屋”（今三越百货前身）的高大瓦顶。屋脊上修瓦工匠悠然劳作，两只风筝高悬晴空，正中夹道之间，巍峨富士山恰如商号之徽稳居其间。",
-        comp: "极致对称的倒V夹道构图：左右两座重檐大屋如幕布向两侧拉开，中间三角形留白与富士山轮廓完美嵌合。", geo: "twinRoofs"
-      },
-      {
-        no: 3, ura: false, cat: "edo", sound: "zen",
-        title: "东都骏台", jp: "東都駿台", en: "Sundai, Edo",
-        loc: "江户骏河台（今东京千代田区御茶水）", pos: [614, 200], file: "Hokusai03 suruga-hill.jpg",
-        pal: [["武家蓝","#214B6E"],["松林绿","#3F674D"],["土坡黄","#C6A672"],["雪顶白","#F2ECE0"]],
-        desc: "骏河台因昔日德川家康从骏府迁来的武士聚居而得名，也是江户眺望富士的名胜高台。画中挑担商贩与佩刀武士沿绿树成荫的坡道往来，屋瓦连绵之外，披雪富士山如云端屏风。",
-        comp: "斜坡对角线纵深：右侧茂密树冠与武家屋敷形成稳重体块，左侧开阔视野让远山自然浮现。", geo: "diagonal"
-      },
-      {
-        no: 4, ura: false, cat: "geometry", sound: "zen",
-        title: "东都浅草本愿寺", jp: "東都浅草本願寺", en: "Asakusa Hongan-ji Temple in the Eastern Capital",
-        loc: "江户浅草（今东京台东区西浅草）", pos: [650, 192], file: "Hokusai04 honganji.jpg",
-        pal: [["大瓦蓝","#274D6D"],["寺木褐","#9C7B52"],["晴空浅蓝","#5A8BA8"],["云带白","#F2ECE1"]],
-        desc: "浅草本愿寺的巍峨本堂巨顶占据了画幅右半壁，几名瓦匠正攀附在陡峭屋脊上修缮，天空飘着一只方形风筝。北斋用寺庙屋顶的宏大三角形与远方富士山并置，幽默而庄严地演绎“人造之山”与“造化之山”的对话。",
-        comp: "双三角形大小呼应：前景巨大寺庙屋脊坡度与远景富士山山脊几乎平行，形成惊人的几何共振。", geo: "doubleTriangle"
-      },
-      {
-        no: 5, ura: true, cat: "geometry", sound: "zen",
-        title: "本所立川", jp: "本所立川", en: "Timberyard at Honjo Tatekawa",
-        loc: "江户本所立川（北斋故乡一带）", pos: [662, 218], file: "Hokusai05 lumber-yard.jpg",
-        pal: [["木料黄","#C39F67"],["墨线黑","#252422"],["晴空蓝","#2E5D82"],["工衣靛","#24445E"]],
-        desc: "收录于墨版“里富士”的几何奇作。本所运河畔的贮木场里，纵横叠放的原木、直立木板与斜架木梯构成错综复杂的几何迷宫；木匠在顶端奋力锯木、抛接板材，而远方富士山恰从木堆缝隙里探出尖顶。",
-        comp: "纵横交错的立体派式画框：密集的横竖斜木料切割出多重几何窗口，将远山巧妙锁在构图黄金焦点。", geo: "gridFrame"
-      },
-      {
-        no: 6, ura: false, cat: "geometry", sound: "waves",
-        title: "深川万年桥下", jp: "深川万年橋下", en: "Under the Mannen Bridge at Fukagawa",
-        loc: "江户深川（小名木川与隅田川汇流处）", pos: [654, 232], file: "Fuji seen through the Mannen bridge at Fukagawa.jpg",
-        pal: [["桥影蓝","#1E4668"],["水波青","#5486A2"],["木桥棕","#9E7E53"],["白墙灰","#E5DFD2"]],
-        desc: "北斋将视点压低至水面，仰望高耸如虹的万年桥。桥上行商络绎不绝，桥下钓客安坐水滨，小舟悠然穿行，整片水乡江户与远方富士山尽收半圆形桥拱之下。",
-        comp: "对称拱门 + 西洋焦点透视：高拱木桥划出巨大圆弧画框，两岸水岸向中心灭点汇聚，直指桥洞内的富士山。", geo: "archBridge"
-      },
-      {
-        no: 7, ura: false, cat: "edo", sound: "zen",
-        title: "五百罗汉寺荣螺堂", jp: "五百らかん寺さざゐどう", en: "Sazai Hall at the Temple of Five Hundred Rakan",
-        loc: "江户本所五百罗汉寺", pos: [672, 222], file: "Hokusai07 gohyaku rakan.jpg",
-        pal: [["回廊棕","#9B7C54"],["湿原绿","#53775C"],["湖水蓝","#336486"],["素纸白","#EFE9DC"]],
-        desc: "荣螺堂是一座以螺旋楼梯闻名的三层木塔。观景露台上，男女老少倚栏远眺：有人伸手指山，有人低头赏景，孩童扶栏嬉戏。北斋将观者置于露台背后，与画中江户市民一同面向辽阔水田与圣山。",
-        comp: "高台俯瞰 + 水平栏杆分割：前景木廊与整齐栏杆稳住下半画幅，人物背影自然牵引观者视线望向地平线。", geo: "horizon"
-      },
-      {
-        no: 8, ura: false, cat: "geometry", sound: "zen",
-        title: "青山圆座松", jp: "青山円座松", en: "Cushion Pine at Aoyama",
-        loc: "江户青山龙岩寺（今东京港区）", pos: [592, 215], file: "Hokusai08 aoyama.jpg",
-        pal: [["古松绿","#386249"],["山坡青","#5B8567"],["雾带蓝","#36678A"],["云霭白","#F3ECE0"]],
-        desc: "龙岩寺内一株枝干盘曲如巨大圆垫的奇松，是江户名木。画面左侧松荫下几位雅士铺席饮酒、品茗赏景，园丁正细心清扫落叶；硕大苍绿的圆座松与远方轻盈飘浮在云带上的富士山构成绝妙体量反差。",
-        comp: "巨树圆弧压阵：巨大水平伸展的伞状松冠稳居画面中左部，以厚重弧线平衡右上角的尖耸雪峰。", geo: "horizon"
-      },
-      {
-        no: 9, ura: false, cat: "waves", sound: "waves",
-        title: "隐田水车", jp: "隠田の水車", en: "Watermill at Onden",
-        loc: "江户原宿隐田（今东京涩谷表参道附近）", pos: [586, 208], file: "Hokusai09 waterwheel.jpg",
-        pal: [["溪流蓝","#1E4A6F"],["水车棕","#9E7B4E"],["稻田绿","#5C7C52"],["水花白","#F1EBE0"]],
-        desc: "今日繁华的表参道在江户时代曾是溪水潺潺的稻田村落。画中大水车伴着飞溅的浪花隆隆转动，农妇在溪边淘米洗菜，牵龟幼童与背粮农夫各安其事，生机盎然。",
-        comp: "圆轮动势与斜向水渠：左侧巨型水车与倾泻水流构成强劲旋转张力，与右侧宁静矗立的富士山相映成趣。", geo: "diagonal"
-      },
-      {
-        no: 10, ura: false, cat: "edo", sound: "zen",
-        title: "下目黑", jp: "下目黒", en: "Below Meguro",
-        loc: "江户下目黑丘陵（今东京目黑区）", pos: [582, 228], file: "Hokusai10 shimo-meguro.jpg",
-        pal: [["丘陵绿","#4E7654"],["梯田黄","#C2A972"],["茅屋褐","#8F734E"],["晴山蓝","#326183"]],
-        desc: "描绘江户西南郊外宁静的丘陵村野。起伏的山丘如翠绿波浪层层叠翠，茅屋农舍错落谷底，几位携带猎鹰的武士与提篮农妇正沿田埂闲步，白雪覆盖的富士山恰从两座青翠山丘之间优雅露面。",
-        comp: "双丘夹谷构图：左右两座圆润青丘向下汇合形成柔和V形山谷，完美托举出中央远方的雪白圣山。", geo: "twinRoofs"
-      },
-      {
-        no: 11, ura: false, cat: "edo", sound: "zen",
-        title: "砾川雪之旦", jp: "礫川雪の旦", en: "Snowy Morning at Koishikawa",
-        loc: "江户小石川高台（今东京文京区）", pos: [604, 188], file: "Tea house at Koishikawa. The morning after a snowfall.jpg",
-        pal: [["雪晨蓝","#28587E"],["新雪白","#F4EFE6"],["茶屋朱","#B5523D"],["松绿","#3E624C"]],
-        desc: "大雪初霁的江户清晨，小石川高台茶屋二楼暖意融融。几位赏雪客围坐品茗，一名女子伸手指引众人遥望雪后晴空中的富士山，屋瓦积雪皑皑，群鸟振翅掠过微红的晨光。",
-        comp: "斜向茶屋回廊引导：左侧木构屋檐斜切入画，顺着女子指尖延长线穿越雪白江户屋海，直抵雪山。", geo: "koishikawa"
-      },
-      {
-        no: 12, ura: false, cat: "waves", sound: "waves",
-        title: "御厩川岸见两国桥夕阳", jp: "御厩川岸より両国橋夕陽見", en: "Sunset across the Ryōgoku Bridge from Onmayagashi",
-        loc: "江户隅田川御厩渡口（今浅草藏前）", pos: [648, 202], file: "Hokusai12 ryogoku-bridge.jpg",
-        pal: [["暮水蓝","#1B4163"],["夕照橙","#C98758"],["渡舟棕","#947047"],["波光白","#EFE7D8"]],
-        desc: "黄昏时分，满载商贩、艺伎与挑夫的隅田川渡船正缓缓划向对岸。有人将手巾浸入微凉河水，有人抬头凝望暮色中的两国桥与富士剪影，整幅画面洋溢着江户日落归家的温柔余晖。",
-        comp: "水平多重韵律：前景渡船、中景长桥与远景暮山构成三条平行横带，宽阔河波以细腻蓝白线条拉长暮色时空。", geo: "horizon"
-      },
-      {
-        no: 13, ura: false, cat: "edo", sound: "zen",
-        title: "隅田川关屋里", jp: "隅田川関屋の里", en: "Barrier Town on the Sumida River",
-        loc: "江户东北郊隅田川畔（今东京足立区千住关屋）", pos: [656, 175], file: "Hokusai13 sumida-river.jpg",
-        pal: [["疾马黑","#242321"],["堤道黄","#C8AB74"],["河蓝","#295A80"],["晚霞红","#B85B45"]],
-        desc: "三名快马加鞭的幕府传令骑手沿蜿蜒的长堤飞驰而过，马蹄生风、衣袂翻卷，打破了隅田川畔湿原的宁静。北斋以近乎电影镜头般的横向追拍，捕捉出浮世绘中罕见的极速动感。",
-        comp: "S形堤道动势：弯折的沙堤如长鞭甩过画面，三匹奔马由近及远形成节奏递增的动态序列。", geo: "sCurve"
-      },
-      {
-        no: 14, ura: false, cat: "edo", sound: "zen",
-        title: "武州千住", jp: "武州千住", en: "Senju, Musashi Province",
-        loc: "武藏国千住（今东京足立区）", pos: [645, 165], file: "Hokusai14 musashi-province.jpg",
-        pal: [["水闸褐","#8B6C49"],["荒川蓝","#2D5E82"],["原野绿","#567A59"],["霞云白","#EFE9DC"]],
-        desc: "江户北郊的千住农田间，一名牵马农夫勒住缰绳驻足回望富士山；水闸闸板旁，两名垂钓者静坐水边等待鱼汛。骏马微微昂首，与田园闲适的钓鱼人交织出清朗的郊野小品。",
-        comp: "垂直闸门与水平田野对比：前景挺立的水闸木柱稳固画面左翼，与右侧悠长的远山轮廓形成平衡。", geo: "verticalAxis"
-      },
-      {
-        no: 15, ura: true, cat: "edo", sound: "zen",
-        title: "从千住花街眺望不二", jp: "従千住花街眺望の不二", en: "Fuji Seen from Senju Pleasure Quarter",
-        loc: "武藏国千住宿花街", pos: [636, 158], file: "Hokusai15 gay-quariers.jpg",
-        pal: [["屋宇墨","#262624"],["田畦绿","#5E7E57"],["仪仗蓝","#2B587A"],["晨空淡","#EDE6D6"]],
-        desc: "十幅“里富士”之一。右侧是千住花街二楼的木格窗棂，几位游女凭栏观望楼下经过的大名参勤交代仪仗队——武士扛着火绳枪、步伐井然，田间农夫驻足观看，天际则是澄明雪山。",
-        comp: "斜向行列与窗格偷窥：右方倾斜的游廓立面形成遮挡画框，左下角整齐行进的仪仗队斜贯画面。", geo: "diagonal"
-      },
-      {
-        no: 16, ura: false, cat: "waves", sound: "waves",
-        title: "武阳佃岛", jp: "武陽佃島", en: "Tsukuda Island in Musashi Province",
-        loc: "江户湾佃岛（今东京中央区佃）", pos: [648, 248], file: "Hokusai16 tsukuda-island.jpg",
-        pal: [["湾海蓝","#1A4367"],["货船褐","#9F7C51"],["岛松绿","#466A52"],["晴空浅蓝","#5C8EAA"]],
-        desc: "佃岛是江户湾口著名的渔村小岛。开阔的海面上，满载货物的巨型辨才船张帆停泊，无数运载柴薪与渔获的小舟穿梭往来，岛上白墙黑瓦与住吉神社绿树掩映，远处圣山浮于海天之际。",
-        comp: "宽阔水面的散点透视：前景载货小舟与中景佃岛构成错落岛链，留出广阔的普鲁士蓝海天空间。", geo: "horizon"
-      },
-      {
-        no: 17, ura: false, cat: "waves", sound: "waves",
-        title: "上总海路", jp: "上総ノ海路", en: "At Sea off Kazusa Province",
-        loc: "江户湾上总海域（今千叶县西岸）", pos: [718, 295], file: "Hokusai17 kazusa-sea.jpg",
-        pal: [["远洋蓝","#163B5C"],["白帆素","#F2EBE0"],["船木黄","#B9955E"],["天际青","#4E82A1"]],
-        desc: "两艘硕大的千石帆船迎风鼓帆，乘着波涛驶向江户湾。北斋将巨大船帆与桅杆绳索置于前景右侧，令观者透过船舷高挑的曲线，望见遥远海平线彼端如梦似幻的富士山影。",
-        comp: "巨船圆弧取景器：船首高翘的木质弧线与绷紧的索具切割海天，将远方富士稳稳托起在船体曲线之内。", geo: "archBridge"
-      },
-      {
-        no: 18, ura: false, cat: "geometry", sound: "waves",
-        title: "登户浦", jp: "登戸浦", en: "Bay of Nobuto",
-        loc: "下总国登户浦（今千叶市中央区海湾）", pos: [732, 232], file: "Hokusai18 nobuto-beach.jpg",
-        pal: [["浅滩蓝","#27587E"],["滩涂黄","#C7AD7B"],["鸟居朱","#AD573D"],["远山青","#4D7D99"]],
-        desc: "退潮后的江户湾浅滩上，渔民们赤足携篮弯腰拾贝，高大的木质鸟居巍然矗立于海滩中央。鸟居横梁与双柱构成了天然的方形神圣画框，将海对岸的富士山端庄框入其中。",
-        comp: "鸟居方形画框：耸立在画面中央偏左的神道鸟居直接担当取景框，赋予远方富士山以神殿般的仪轨感。", geo: "gridFrame"
-      },
-      {
-        no: 19, ura: false, cat: "waves", sound: "waves",
-        title: "常州牛堀", jp: "常州牛堀", en: "Ushibori in Hitachi Province",
-        loc: "常陆国霞浦湖畔牛堀（今茨城县潮来市）", pos: [752, 162], file: "Hokusai19 ushibori.jpg",
-        pal: [["湖晨蓝","#183D5E"],["芦苇绿","#527456"],["苫船褐","#9A7A51"],["炊烟白","#F0E9DC"]],
-        desc: "远离富士山百余公里的常陆水乡霞浦，清晨薄雾未散。一艘满载柴草的大货船停泊芦苇丛畔，船夫在船头倾倒淘米水，惊起两只白鹭振翅飞向淡蓝晨空，远方天际隐约可见富士雪冠。",
-        comp: "巨舟对角切入：左下方硕大船体以稳健斜线探入水乡苇塘，两只飞鹭划出灵动的上升视觉轨迹。", geo: "diagonal"
-      },
-      {
-        no: 20, ura: true, cat: "edo", sound: "zen",
-        title: "东海道品川御殿山不二", jp: "東海道品川御殿山の不二", en: "Fuji from Goten-yama, Shinagawa on the Tōkaidō",
-        loc: "江户品川御殿山（今东京品川区赏樱名所）", pos: [608, 250], file: "Goten-yama hill, Shinagawa on the Tōkaidō LCCN2008661010.jpg",
-        pal: [["樱花淡粉","#E6CFC3"],["山丘绿","#4F7754"],["品川海蓝","#26577D"],["衣裳朱","#B84836"]],
-        desc: "十幅“里富士”中最富春日欢愉气象的一幅。盛开的樱花云霞般笼罩着御殿山丘，成群结队的江户游人在花树下起舞、野餐、赏花；越过品川湾的帆影，远方的雪顶富士与眼前烂漫春樱相映成画。",
-        comp: "团块云樱 + 曲径人流：前景盛放樱冠与起伏青坡交织成欢快的波浪节奏，衬托出远方澄净冰清的雪峰。", geo: "sCurve"
-      },
-      {
-        no: 21, ura: false, cat: "waves", sound: "waves",
-        title: "神奈川冲浪里", jp: "神奈川沖浪裏", en: "The Great Wave off Kanagawa",
-        loc: "相模湾神奈川外海（今横滨本牧近海）", pos: [548, 338], file: "Tsunami_by_hokusai_19th_century.jpg",
-        pal: [["贝洛蓝","#143452"],["浅葱蓝","#4D7E9D"],["浪花白","#EFE7D6"],["押送船黄","#C8A977"]],
-        desc: "举世闻名的镇馆巨作。三艘载运鲜鱼赶往江户的押送船在排山倒海的怒涛间穿行，船夫紧伏船身与浪搏命；而在鹰爪般翻卷的泡沫巨弧之下，雪顶富士山岿然不动，演绎永恒与瞬息的史诗对照。",
-        comp: "黄金螺旋浪势 + 大小三角镜像：左侧巨浪以近似对数螺线扑向右下，前景小浪峰恰好成为远方富士山的几何镜像。", geo: "greatWave"
-      },
-      {
-        no: 22, ura: false, cat: "waves", sound: "waves",
-        title: "武州玉川", jp: "武州玉川", en: "Tama River in Musashi Province",
-        loc: "武藏国多摩川（江户西郊清流）", pos: [528, 212], file: "Hokusai22 tama-river.jpg",
-        pal: [["清流蓝","#1E4B72"],["浅葱天","#5689A8"],["渡船褐","#9A7B52"],["雾白","#F2ECE0"]],
-        desc: "整套作品中色调最清雅空灵的名品之一。宽阔的玉川如一匹普鲁士蓝的丝绸横贯画面，牵马人沿河岸缓行，渡船载着旅人轻划过水面；浓淡晕染的水波与静穆的雪山共同谱出一曲淡泊俳句。",
-        comp: "极致横幅留白构图：以细腻的波纹蓝带贯穿中景，大面积留白柔化远山边界，尽显东方水墨般的呼吸感。", geo: "horizon"
-      },
-      {
-        no: 23, ura: false, cat: "geometry", sound: "zen",
-        title: "东海道保土谷", jp: "東海道保土ヶ谷", en: "Hodogaya on the Tōkaidō",
-        loc: "武藏国东海道第四宿保土谷（今横滨市）", pos: [558, 280], file: "Hokusai23 hodogaya.jpg",
-        pal: [["松道绿","#507855"],["古道黄","#C8A66C"],["蓝富士","#2A577D"],["晴空淡","#EBE3D2"]],
-        desc: "东海道古松并木荫蔽的驿道上，轿夫抬着竹轿快步穿过，吹尺八的虚无僧、牵马商贩与歇脚旅人各行其道。隔着一排疏密有致的苍松主干，披雪富士山宛如镶嵌在屏风隔扇上的青玉。",
-        comp: "屏风格栅节奏构图：前景一列粗细不一的垂直松干如琴弦切割画面，制造出旅途“步移景异”的电影蒙太奇感。", geo: "hodogaya"
-      },
-      {
-        no: 24, ura: false, cat: "waves", sound: "waves",
-        title: "相州七里滨", jp: "相州七里ヶ浜", en: "Shichirigahama in Sagami Province",
-        loc: "相模国镰仓七里滨海岸", pos: [520, 365], file: "Hokusai24 seven-leagues.jpg",
-        pal: [["纯贝洛蓝","#163B5D"],["云岚白","#F3ECE0"],["岬松绿","#446854"],["浅滩青","#5B8CA8"]],
-        desc: "代表性的纯正“蓝摺绘”杰作。从镰仓七里滨向西远眺，江之岛与苍翠海岬探入湛蓝大海，朵朵饱满的夏日积雨云在富士山背后升腾翻卷。几乎全用贝洛蓝与松绿套印，清凉扑面、宛如海风拂面。",
-        comp: "三段斜向海岬与云团：起伏的海岸岬角斜贯中景，上方蓬松白云与沉静深蓝海面形成明快清透的呼吸感。", geo: "diagonal"
-      },
-      {
-        no: 25, ura: false, cat: "waves", sound: "waves",
-        title: "相州江之岛", jp: "相州江の島", en: "Enoshima in Sagami Province",
-        loc: "相模国江之岛（今神奈川县藤泽市）", pos: [502, 372], file: "Hokusai25 enoshima.jpg",
-        pal: [["相模蓝","#1E4A70"],["沙滩黄","#C8AF7E"],["岛松绿","#3F684D"],["宝塔朱","#B44E39"]],
-        desc: "退潮时分，陆地与江之岛之间露出一条蜿蜒沙洲，参拜弁才天的江户香客们成群结队涉浅而过。岛上绿树森森，屋舍与朱红佛塔点缀其间，海面彼端白富士静静伫立。",
-        comp: "沙洲弧线引景：前景游人沿着曲线沙堤走向中景绿岛，自然将视线延伸至左侧远海与富士雪峰。", geo: "sCurve"
-      },
-      {
-        no: 26, ura: true, cat: "edo", sound: "zen",
-        title: "相州仲原", jp: "相州仲原", en: "Nakahara in Sagami Province",
-        loc: "相模国仲原（今神奈川县平冢市）", pos: [472, 342], file: "Hokusai26 nakahara.jpg",
-        pal: [["原野绿","#4E7554"],["田水蓝","#2E5D80"],["土桥褐","#9D7E52"],["墨线黑","#242321"]],
-        desc: "十幅“里富士”中极具温情脉脉的田园风俗画。小河独木桥两侧，赶赴大山参拜的朝圣者、肩扛农具的农夫、背负幼童头顶饭桶的农妇，以及俯身捉鱼的垂钓者齐聚乡野，其乐融融。",
-        comp: "田间群像散点叙事：前景众多人物构成充满活力的农村微剧场，中景舒缓山丘烘托出高耸纯净的富士山。", geo: "horizon"
-      },
-      {
-        no: 27, ura: false, cat: "sacred", sound: "zen",
-        title: "相州梅泽左", jp: "相州梅沢左", en: "Umezawa in Sagami Province",
-        loc: "相模国梅泽（今神奈川县二宫町一带）", pos: [452, 355], file: "Hokusai27 umezawa.jpg",
-        pal: [["仙鹤白","#F4EFE4"],["晨岚蓝","#1E4B70"],["浅葱绿","#507E6F"],["丹顶朱","#B9412E"]],
-        desc: "黎明薄雾笼罩的相模湿地间，数只丹顶鹤在青溪畔低头觅食，另有两只舒展双翼翩然凌空，朝着蓝白相间的雄伟富士山振翅飞去。全画不着一人，满溢吉祥清雅的仙山气息。",
-        comp: "飞鹤动态引导线：左下鹤群呈圆环聚拢，右上腾空双鹤的飞行弧线恰好直指富士山顶。", geo: "diagonal"
-      },
-      {
-        no: 28, ura: false, cat: "sacred", sound: "zen",
-        title: "相州箱根湖水", jp: "相州箱根湖水", en: "Lake Hakone in Sagami Province",
-        loc: "相模国箱根芦之湖（箱根神社远眺）", pos: [425, 348], file: "Hokusai28 lake-hakone.jpg",
-        pal: [["湖水蓝","#194266"],["山屏绿","#4B7658"],["云彩黄","#D2B47C"],["神杉深绿","#2E4D3E"]],
-        desc: "箱根芦之湖澄澈如镜，左侧翠绿山岬的茂密古杉丛中隐现箱根神社鸟居与檐角；环湖层峦以柔和的圆弧重叠铺陈，化作一幅典雅青绿山水长卷，衬托出后方洁白圣山。",
-        comp: "圆润青绿叠峰：打破写实棱角，以装饰性极强的波浪圆山层层托举富士山，颇具日本琳派古雅遗风。", geo: "horizon"
-      },
-      {
-        no: 29, ura: false, cat: "geometry", sound: "zen",
-        title: "甲州三岛越", jp: "甲州三島越", en: "Mishima Pass in Kai Province",
-        loc: "甲斐与骏河交界笼坂峠古道", pos: [398, 298], file: "Hokusai29 mishima-pass.jpg",
-        pal: [["巨杉褐","#7E6747"],["岭雾蓝","#2C5E84"],["山林绿","#4D7359"],["云带白","#EFEAE0"]],
-        desc: "翻越山岭的旅途上，三位旅人兴致勃勃地展开双臂合抱一株参天巨杉，丈量它的惊人围度；树后另一人悠然吞云吐雾。粗壮树干冲破画幅顶端，以极富戏剧性的垂直体量将富士山果断劈分。",
-        comp: "先锋垂直中轴分割：前景巨木如通天石柱纵贯画幅，通过近景巨树与微小人物的悬殊比例放大自然之雄浑。", geo: "mishimaPass"
-      },
-      {
-        no: 30, ura: true, cat: "edo", sound: "zen",
-        title: "骏州片仓茶园不二", jp: "駿州片倉茶園の不二", en: "Tea Plantation of Katakura in Suruga Province",
-        loc: "骏河国片仓（今静冈县富士市一带）", pos: [338, 326], file: "Hokusai30 katakura.jpg",
-        pal: [["茶畦绿","#4B7451"],["山岭蓝","#255377"],["农舍褐","#9B7A50"],["墨线黑","#242321"]],
-        desc: "十幅“里富士”中的劳作风俗名画。清晨的骏河茶园里，头戴斗笠与手巾的采茶女俯身采摘新芽，马夫牵马运茶、农夫涉溪而过、屋前茶农正翻晒新叶，勾勒出一派丰饶繁忙的初夏农景。",
-        comp: "错落坡地叙事：前景曲折茶垄与潺潺溪流分隔出多个劳作场景，最终汇聚向高耸入云的雄伟富士。", geo: "sCurve"
-      },
-      {
-        no: 31, ura: true, cat: "sacred", sound: "zen",
-        title: "骏州大野新田", jp: "駿州大野新田", en: "Ōno Shinden in Suruga Province",
-        loc: "骏河国浮岛沼大野新田（今静冈县富士市）", pos: [345, 342], file: "Hokusai31 ono-shinden.jpg",
-        pal: [["芦苇黄","#C4A56B"],["浮岛蓝","#245276"],["白鹭素","#F2ECE0"],["墨山黑","#2D3338"]],
-        desc: "十幅“里富士”中最具静谧抒情气质的佳作。五头满载芦苇草捆的耕牛在农夫牵引下缓步涉过沼泽湿原，背负柴捆的农妇尾随其后；成群白鹭在薄雾弥漫的苇塘间栖息，巨大富士山拔地而起。",
-        comp: "缓行队列与巨岳反差：水平缓缓移动的牛群剪影与垂直拔起、几乎顶破画框的富士山形成庄严静默的对照。", geo: "horizon"
-      },
-      {
-        no: 32, ura: false, cat: "sacred", sound: "rain",
-        title: "山下白雨（黑富士）", jp: "山下白雨", en: "Rainstorm Beneath the Summit",
-        loc: "富士山高海拔近景（三大役之一）", pos: [388, 228], file: "Lightnings below the summit.jpg",
-        pal: [["松烟墨","#1C1B1A"],["山赭褐","#6F4E3B"],["青天蓝","#2A587E"],["雷光白","#F3ECD8"]],
-        desc: "与《神奈川冲浪里》《凯风快晴》并称“三大役”。山巅仍沐浴在蓝天白云之下，山腰以下却已是墨云压境、骤雨倾盆，一道凌厉折线闪电劈开漆黑山麓，尽显圣山凌驾风雨之上的巍峨海拔。",
-        comp: "上下双界分割：上层晴空积云象征“天界之静”，下层浓墨与锐利锯齿闪电爆发强烈能量焦点。", geo: "blackFuji"
-      },
-      {
-        no: 33, ura: false, cat: "sacred", sound: "zen",
-        title: "凯风快晴（赤富士）", jp: "凱風快晴", en: "Fine Wind, Clear Morning (Red Fuji)",
-        loc: "富士山全景远眺（三大役之一）", pos: [322, 224], file: "Red Fuji southern wind clear morning.jpg",
-        pal: [["弁柄赤","#B5462D"],["晴空蓝","#2A5A84"],["麓林绿","#385B45"],["鳞云白","#F2EBDC"]],
-        desc: "夏末秋初柔和南风（凯风）吹拂的清晨，朝阳将通体红褐的火山锥照耀得炽热如火，俗称“赤富士”。全画摒弃一切人物与建筑，以近乎抽象主义的大胆色块，呈现自然神性的纪念碑。",
-        comp: "偏心黄金分割三角：山峰顶点落在画面右侧约66%黄金分割轴上，水平排列的鱼鳞白云带来轻盈韵律。", geo: "redFuji"
-      },
-      {
-        no: 34, ura: true, cat: "sacred", sound: "rain",
-        title: "诸人登山", jp: "諸人登山", en: "Groups of Mountain Climbers",
-        loc: "富士山高海拔火山熔岩壁", pos: [365, 245], file: "Hokusai34 climbing-fuji.jpg",
-        pal: [["熔岩赭","#9C6942"],["行者白","#EFE8DA"],["云雾墨","#2D3439"],["峰影蓝","#2B5474"]],
-        desc: "全套唯一一幅身处富士山山体之上、不绘山峰全貌的奇绝构图（里富士之一）。白衣执杖的“富士讲”朝圣信徒们踩着梯子、手脚并用地攀登陡峭火山岩壁，岩穴内已有数位登山客席地歇息。",
-        comp: "陡峭对角岩壁构图：斜跨画幅的嶙峋山坡压迫感十足，登山者顺着之字形小径攀援而上，尽显朝圣艰辛。", geo: "diagonal"
-      },
-      {
-        no: 35, ura: false, cat: "waves", sound: "rain",
-        title: "骏州江尻", jp: "駿州江尻", en: "Ejiri in Suruga Province",
-        loc: "骏河国东海道江尻宿（今静冈市清水区）", pos: [275, 368], file: "Ejiri in the Suruga province.jpg",
-        pal: [["风野黄","#C6B284"],["远水蓝","#376787"],["枯木墨","#383631"],["和纸白","#F2ECE0"]],
-        desc: "描绘“看不见的狂风”的千古神品！田埂上的旅人突遭疾风吹袭，弯腰紧按斗笠，怀中宣纸与草帽漫天飞卷，细柳弯折如弓——唯有背景中仅以极简细线勾勒的富士山，在狂风里纹丝不动。",
-        comp: "S形田埂 + 飞纸抛物线：满天飞舞的纸片与斗笠沿右上弧线奔逸而出，赋予静止木版画呼啸而过的风速。", geo: "ejiri"
-      },
-      {
-        no: 36, ura: false, cat: "waves", sound: "waves",
-        title: "东海道江尻田子浦略图", jp: "東海道江尻田子の浦略図", en: "Tago Bay near Ejiri on the Tōkaidō",
-        loc: "骏河湾田子浦（古歌咏富士圣地）", pos: [315, 362], file: "Hokusai36 tagonoura.jpg",
-        pal: [["骏河蓝","#173C5E"],["浪沫白","#F2ECE0"],["盐田黄","#C2A46D"],["松原绿","#456C50"]],
-        desc: "自《万叶集》时代起便以眺望富士闻名的田子浦。前景两艘满载桨手的木舟迎着骏河湾翻涌的浪涛奋力划行，对岸三保松原绿荫绵延，盐田农夫忙碌劳作，硕大雪峰在碧海之上熠熠生辉。",
-        comp: "近景浪舟与远岸长卷：前景倾斜的划桨渔舟制造强劲动感，与中景平直舒展的盐滩、松林及富士山形成对比。", geo: "horizon"
-      },
-      {
-        no: 37, ura: true, cat: "waves", sound: "waves",
-        title: "东海道金谷不二", jp: "東海道金谷の不二", en: "Fuji from Kanaya on the Tōkaidō",
-        loc: "远江国大井川畔金谷宿（今静冈县岛田市）", pos: [215, 378], file: "Hokusai37 kanaya.jpg",
-        pal: [["激流蓝","#1C476B"],["沙洲黄","#C9AE7A"],["人夫赭","#A56F4B"],["浪白","#F2ECE0"]],
-        desc: "十幅“里富士”中的浩大风俗画。幕府时期出于防卫考量，大井川严禁架桥渡船，旅人必须雇用赤膊涉水的“川越人夫”肩扛或抬辇涉过湍急激流。满河攒动的人潮与奔腾碧浪，再现了东海道最奇特的渡河奇观。",
-        comp: "满幅波涛人海构图：大井川汹涌波纹铺满画面三分之二，错落起伏的渡河人群形成充满韵律感的生命长河。", geo: "sCurve"
-      },
-      {
-        no: 38, ura: false, cat: "geometry", sound: "zen",
-        title: "远江山中", jp: "遠江山中", en: "In the Mountains of Tōtōmi Province",
-        loc: "远江国深山伐木场（今静冈县西部）", pos: [172, 345], file: "Hokusai38 totomi.jpg",
-        pal: [["巨木褐","#9A774B"],["山雾蓝","#2A587E"],["炊烟白","#F0E9DC"],["林绿","#4B7055"]],
-        desc: "构图大胆得令人屏息的几何奇观。一根庞大的斜架巨木几乎横贯整个画幅，上下两名锯木工正拉着长锯奋力解板，一旁孩童与磨锯匠伴着袅袅升起的篝火炊烟，富士山恰好隐现在支撑巨木的斜支架三角之内。",
-        comp: "巨梁斜切 + 支架三角框景：粗重原木以强悍斜线劈开空间，袅袅白烟软化硬朗直线，将远山锁在木架空隙中。", geo: "diagonal"
-      },
-      {
-        no: 39, ura: false, cat: "edo", sound: "zen",
-        title: "东海道吉田", jp: "東海道吉田", en: "Yoshida on the Tōkaidō",
-        loc: "三河国吉田宿“不二见茶屋”（今爱知县丰桥市）", pos: [132, 340], file: "Hokusai39 tea-house.jpg",
-        pal: [["茶席黄","#C5A46C"],["窗景蓝","#27577D"],["柱木棕","#8B6B46"],["和服朱","#B6503D"]],
-        desc: "东海道吉田宿著名茶屋“不二见茶屋”的室内风情画。大扇敞开的木格窗外便是雄浑富士山；屋内女客们脱鞋歇脚、凭栏观山，男旅人正捶打疲惫双腿、修补草鞋，墙上还贴着江户剧场与版元永寿堂的趣味广告。",
-        comp: "室内宽幅窗框构图：整间茶屋的梁柱与障子门充当天然画框，室内惬意歇脚的旅人百态与窗外静山形成动人反差。", geo: "gridFrame"
-      },
-      {
-        no: 40, ura: false, cat: "geometry", sound: "zen",
-        title: "尾州不二见原", jp: "尾州不二見原", en: "Fujimigahara in Owari Province",
-        loc: "尾张国名古屋（全系列距富士最远之地）", pos: [88, 298], file: "Fujimi Fuji view field in the Owari province.jpg",
-        pal: [["桶木黄","#B99A63"],["田野蓝","#356585"],["靛墨青","#1F3F57"],["雾霭白","#EAE2D1"]],
-        desc: "现实中几乎难见富士山全貌的尾张原野，北斋却以天马行空的艺术想象，让一位俯身敲打竹箍的制桶匠占据画面中央，将远方微小的三角形富士山稳稳嵌入硕大圆桶之内，堪称现代平面设计之先声。",
-        comp: "圆中套三角神级构图：占满三分之二画幅的巨大木桶圆环充当画中画取景器，圆内偏左下的小三角富士山张力十足。", geo: "fujimigahara"
-      },
-      {
-        no: 41, ura: false, cat: "sacred", sound: "zen",
-        title: "甲州犬目峠", jp: "甲州犬目峠", en: "Inume Pass in Kai Province",
-        loc: "甲斐国甲州街道犬目峠（今山梨县上野原市）", pos: [452, 205], file: "Hokusai41 inume-pass.jpg",
-        pal: [["山坡绿","#527A54"],["赤褐富士","#9B583C"],["晴空蓝","#295A82"],["云海白","#F3ECE0"]],
-        desc: "甲州街道著名的观富士山口。翠绿柔和的陡坡斜切左下角，两名旅人与两匹驮货马正沿着山脊缓缓下行；山谷间轻柔的白云带横飘而过，将背后赤褐与靛蓝交融的巨岳托浮得宛如蓬莱仙山。",
-        comp: "极简斜坡与巨峰对峙：前景舒缓青坡与背景巍峨山峰形成左右呼应的对角呼应，精妙留白营造出高海拔的澄澈空气。", geo: "diagonal"
-      },
-      {
-        no: 42, ura: false, cat: "sacred", sound: "zen",
-        title: "甲州三坂水面", jp: "甲州三坂水面", en: "Reflection in Lake Kawaguchi from Misaka Pass",
-        loc: "甲斐国河口湖畔（今山梨县富士河口湖町）", pos: [358, 178], file: "Hokusai42 fuji-lake.jpg",
-        pal: [["河口蓝","#1E4A70"],["雪倒影白","#F2ECE0"],["夏山褐","#8D6949"],["岸树绿","#4C7253"]],
-        desc: "浮世绘史上最具超现实奇思的名画！湖面上方的富士山是无雪的夏末赤褐山容，而平静河口湖水中的“逆富士”倒影却戴着皑皑冬雪，且倒影山峰故意向右错位偏移——北斋借此在同一瞬融汇夏冬两季。",
-        comp: "错位双镜对称构图：打破光学物理定律，让真实山峰与湖中雪影形成微错位的菱形张力，超越写实直抵诗意真实。", geo: "reflection"
-      },
-      {
-        no: 43, ura: true, cat: "sacred", sound: "zen",
-        title: "甲州伊泽晓", jp: "甲州伊沢暁", en: "Dawn at Isawa in Kai Province",
-        loc: "甲斐国石和宿（今山梨县笛吹市）", pos: [298, 165], file: "Hokusai43 izawa.jpg",
-        pal: [["拂晓靛","#1D4468"],["晨霞橘","#C9895B"],["屋檐墨","#252523"],["河雾白","#EEE7D8"]],
-        desc: "十幅“里富士”中极具黎明清冽气息的一幕。天色将明未明，甲州街道石和驿站旅店尚未完全苏醒，早起赶路的旅人、轿夫与牵马人已迎着晨雾整装出发；微红的曙光悄然染亮远方青蓝富士的峰顶。",
-        comp: "低伏屋群与破晓天光：前景斜排的驿站黑瓦屋顶稳住暗部，中景蜿蜒小径与高远晴山开启黎明的纵深感。", geo: "horizon"
-      },
-      {
-        no: 44, ura: false, cat: "sacred", sound: "zen",
-        title: "信州诹访湖", jp: "信州諏訪湖", en: "Lake Suwa in Shinano Province",
-        loc: "信浓国诹访湖（今长野县）", pos: [175, 118], file: "Lake Suwa in the Shinano province.jpg",
-        pal: [["深湖蓝","#163B5D"],["夕岚绿","#4D7C72"],["晚霞粉","#D6A78C"],["苍松墨","#253034"]],
-        desc: "信州诹访湖面平阔如镜，前景孤丘上两株遒劲苍松掩映着小小祠堂；湖心扁舟轻荡，对岸浮现高岛城剪影，层峦叠嶂之后，遥远的富士山静卧于暮色微岚间，空灵寂静，宛如禅画。",
-        comp: "三层平行叠景 + 垂松画框：前景苍松垂枝如帘幕轻笼上方，中景平直水岸与逐级淡化的远山拉出悠远意境。", geo: "lakeSuwa"
-      },
-      {
-        no: 45, ura: false, cat: "waves", sound: "waves",
-        title: "甲州石班泽", jp: "甲州石班沢", en: "Kajikazawa in Kai Province",
-        loc: "甲斐国富士川激流（今山梨县富士川町）", pos: [278, 198], file: "Kajikazawa in Kai province.jpg",
-        pal: [["纯贝洛蓝","#143757"],["雾霭浅蓝","#5C8CAA"],["礁岩绿","#4D6D58"],["浪花白","#F2ECE0"]],
-        desc: "初版为纯正“蓝摺绘”的绝世名作。甲斐山谷湍急的富士川畔，渔夫赤足立于探入怒涛的悬崖礁石，与身旁提篮幼童倾力拉拽撒向激流的渔网。普鲁士蓝的浓淡晕染出深山急流与缥缈仙雾。",
-        comp: "双重三角动态共振：左侧礁岩、紧绷渔夫与斜拉网索构成张力十足的动势大三角，与雾中隐现的圣山三角遥相呼应。", geo: "kajikazawa"
-      },
-      {
-        no: 46, ura: true, cat: "sacred", sound: "rain",
-        title: "身延川里不二", jp: "身延川裏不二", en: "Back of Fuji from the Minobu River",
-        loc: "甲斐国身延川（富士山正西背面）", pos: [262, 260], file: "Hokusai46 back-fuji.jpg",
-        pal: [["奇峰绿","#466F55"],["峭岩褐","#95764E"],["溪流蓝","#245377"],["云墨黑","#252422"]],
-        desc: "全套四十六景的压轴终章（里富士代表作）。与常见的优雅对称圆锥不同，从西面身延川山谷仰望的“背面富士”被奇崛嶙峋的峭壁群峰夹峙，宛如南宗中国山水画般峻峭险绝；山路上的香客与马队在云海激流间徐徐前行。",
-        comp: "险峰夹峙的中国山水笔意：近景耸立的峻峭山崖如两扇巨屏紧锁中轴，在云雾缝隙间露出难得一见的富士背影。", geo: "twinRoofs"
-      }
+      { no:1, ura:false, cat:"edo", sound:"zen", colors:["bero","yuki","ochre"], title:"江户日本桥", jp:"江戸日本橋", en:"Nihonbashi Bridge in Edo", loc:"江户日本桥（五街道起点）", pos:[635,212], file:"Nihonbashi bridge in Edo.jpg", pal:[["运河蓝","#23527A"],["土藏白","#EFE9DC"],["瓦灰","#68737A"],["朝霞褐","#B98F63"]], desc:"作为全套开篇之作，日本桥是幕府五街道的起点与商业心脏。前景摩肩接踵的鱼贩与脚夫从画框下缘涌出，运河两岸白墙黑瓦的商贾土藏整齐列队，引出远方的江户城天守阁与富士山。", comp:"阶梯式单点透视：前景人潮压缩于弧形桥面，左右两岸成排仓库构成严整V形走廊，精准导向远方圣山。", geo:"perspective" },
+      { no:2, ura:false, cat:"geometry", sound:"zen", colors:["bero","aka","ochre"], title:"江都骏河町三井见世略图", jp:"江都駿河町三井見世略図", en:"Mitsui Shop in Suruga Street in Edo", loc:"江户骏河町（今日本桥室町）", pos:[626,205], file:"A sketch of the Mitsui shop in Suruga street in Edo.jpg", pal:[["瓦顶蓝","#294F6D"],["商旗赤","#B64935"],["晴空青","#4E82A1"],["屋檐褐","#B79460"]], desc:"画面左右对称矗立着江户第一绸缎商号“越后屋”（今三越百货前身）的高大瓦顶。屋脊上修瓦工匠悠然劳作，两只风筝高悬晴空，正中夹道之间，巍峨富士山恰如商号之徽稳居其间。", comp:"极致对称的倒V夹道构图：左右两座重檐大屋如幕布向两侧拉开，中间三角形留白与富士山轮廓完美嵌合。", geo:"twinRoofs" },
+      { no:3, ura:false, cat:"edo", sound:"zen", colors:["matsu","ochre","asagi"], title:"东都骏台", jp:"東都駿台", en:"Sundai, Edo", loc:"江户骏河台（今御茶水）", pos:[614,200], file:"Hokusai03 suruga-hill.jpg", pal:[["武家蓝","#214B6E"],["松林绿","#3F674D"],["土坡黄","#C6A672"],["雪顶白","#F2ECE0"]], desc:"骏河台因昔日武士聚居而得名，也是江户眺望富士的名胜高台。画中挑担商贩与佩刀武士沿绿树成荫的坡道往来，屋瓦连绵之外，披雪富士山如云端屏风。", comp:"斜坡对角线纵深：右侧茂密树冠与武家屋敷形成稳重体块，左侧开阔视野让远山自然浮现。", geo:"diagonal" },
+      { no:4, ura:false, cat:"geometry", sound:"zen", colors:["asagi","ochre","yuki"], title:"东都浅草本愿寺", jp:"東都浅草本願寺", en:"Asakusa Hongan-ji Temple in the Eastern Capital", loc:"江户浅草（今台东区西浅草）", pos:[650,192], file:"Hokusai04 honganji.jpg", pal:[["大瓦蓝","#274D6D"],["寺木褐","#9C7B52"],["晴空浅蓝","#5A8BA8"],["云带白","#F2ECE1"]], desc:"浅草本愿寺的巍峨本堂巨顶占据画幅右半壁，几名瓦匠正攀附在陡峭屋脊上修缮，天空飘着一只方形风筝。北斋用寺庙屋顶的宏大三角形与远方富士山并置，演绎“人造之山”与“造化之山”的对话。", comp:"双三角形大小呼应：前景巨大寺庙屋脊坡度与远景富士山山脊几乎平行，形成惊人的几何共振。", geo:"doubleTriangle" },
+      { no:5, ura:true, cat:"geometry", sound:"zen", colors:["ochre","sumi","asagi"], title:"本所立川", jp:"本所立川", en:"Timberyard at Honjo Tatekawa", loc:"江户本所立川（北斋故乡一带）", pos:[662,218], file:"Hokusai05 lumber-yard.jpg", pal:[["木料黄","#C39F67"],["墨线黑","#252422"],["晴空蓝","#2E5D82"],["工衣靛","#24445E"]], desc:"收录于墨版“里富士”的几何奇作。本所运河畔的贮木场里，纵横叠放的原木、直立木板与斜架木梯构成错综复杂的几何迷宫；木匠在顶端奋力锯木、抛接板材，而远方富士山恰从木堆缝隙里探出尖顶。", comp:"纵横交错的立体派式画框：密集的横竖斜木料切割出多重几何窗口，将远山巧妙锁在构图黄金焦点。", geo:"gridFrame" },
+      { no:6, ura:false, cat:"geometry", sound:"waves", colors:["bero","asagi","ochre"], title:"深川万年桥下", jp:"深川万年橋下", en:"Under the Mannen Bridge at Fukagawa", loc:"江户深川（小名木川与隅田川汇流处）", pos:[654,232], file:"Fuji seen through the Mannen bridge at Fukagawa.jpg", pal:[["桥影蓝","#1E4668"],["水波青","#5486A2"],["木桥棕","#9E7E53"],["白墙灰","#E5DFD2"]], desc:"北斋将视点压低至水面，仰望高耸如虹的万年桥。桥上行商络绎不绝，桥下钓客安坐水滨，小舟悠然穿行，整片水乡江户与远方富士山尽收半圆形桥拱之下。", comp:"对称拱门 + 西洋焦点透视：高拱木桥划出巨大圆弧画框，两岸水岸向中心灭点汇聚，直指桥洞内的富士山。", geo:"archBridge" },
+      { no:7, ura:false, cat:"edo", sound:"zen", colors:["matsu","ochre","asagi"], title:"五百罗汉寺荣螺堂", jp:"五百らかん寺さざゐどう", en:"Sazai Hall at the Temple of Five Hundred Rakan", loc:"江户本所五百罗汉寺", pos:[672,222], file:"Hokusai07 gohyaku rakan.jpg", pal:[["回廊棕","#9B7C54"],["湿原绿","#53775C"],["湖水蓝","#336486"],["素纸白","#EFE9DC"]], desc:"荣螺堂是一座以螺旋楼梯闻名的三层木塔。观景露台上，男女老少倚栏远眺：有人伸手指山，有人低头赏景，孩童扶栏嬉戏。北斋将观者置于露台背后，与江户市民一同面向辽阔水田与圣山。", comp:"高台俯瞰 + 水平栏杆分割：前景木廊与整齐栏杆稳住下半画幅，人物背影自然牵引观者视线望向地平线。", geo:"horizon" },
+      { no:8, ura:false, cat:"geometry", sound:"zen", colors:["matsu","asagi","yuki"], title:"青山圆座松", jp:"青山円座松", en:"Cushion Pine at Aoyama", loc:"江户青山龙岩寺（今东京港区）", pos:[592,215], file:"Hokusai08 aoyama.jpg", pal:[["古松绿","#386249"],["山坡青","#5B8567"],["雾带蓝","#36678A"],["云霭白","#F3ECE0"]], desc:"龙岩寺内一株枝干盘曲如巨大圆垫的奇松，是江户名木。画面左侧松荫下几位雅士铺席饮酒、品茗赏景，园丁正细心清扫落叶；硕大苍绿的圆座松与远方轻盈飘浮在云带上的富士山构成绝妙体量反差。", comp:"巨树圆弧压阵：巨大水平伸展的伞状松冠稳居画面中左部，以厚重弧线平衡右上角的尖耸雪峰。", geo:"horizon" },
+      { no:9, ura:false, cat:"waves", sound:"waves", colors:["bero","matsu","ochre","yuki"], title:"隐田水车", jp:"隠田の水車", en:"Watermill at Onden", loc:"江户原宿隐田（今表参道附近）", pos:[586,208], file:"Hokusai09 waterwheel.jpg", pal:[["溪流蓝","#1E4A6F"],["水车棕","#9E7B4E"],["稻田绿","#5C7C52"],["水花白","#F1EBE0"]], desc:"今日繁华的表参道在江户时代曾是溪水潺潺的稻田村落。画中大水车伴着飞溅的浪花隆隆转动，农妇在溪边淘米洗菜，牵着系绳小乌龟的顽童与背粮农夫各安其事，生机盎然。", comp:"圆轮动势与斜向水渠：左侧巨型水车与倾泻水流构成强劲旋转张力，与右侧宁静矗立的富士山相映成趣。", geo:"diagonal" },
+      { no:10, ura:false, cat:"edo", sound:"zen", colors:["matsu","ochre","yuki"], title:"下目黑", jp:"下目黒", en:"Below Meguro", loc:"江户下目黑丘陵（今东京目黑区）", pos:[582,228], file:"Hokusai10 shimo-meguro.jpg", pal:[["丘陵绿","#4E7654"],["梯田黄","#C2A972"],["茅屋褐","#8F734E"],["晴山蓝","#326183"]], desc:"描绘江户西南郊外宁静的丘陵村野。起伏的山丘如翠绿波浪层层叠翠，茅屋农舍错落谷底，几位携带猎鹰的武士与提篮农妇正沿田埂闲步，白雪覆盖的富士山恰从两座青翠山丘之间优雅露面。", comp:"双丘夹谷构图：左右两座圆润青丘向下汇合形成柔和V形山谷，完美托举出中央远方的雪白圣山。", geo:"twinRoofs" },
+      { no:11, ura:false, cat:"edo", sound:"zen", colors:["yuki","asagi","aka"], title:"砾川雪之旦", jp:"礫川雪の旦", en:"Snowy Morning at Koishikawa", loc:"江户小石川高台（今东京文京区）", pos:[604,188], file:"Tea house at Koishikawa. The morning after a snowfall.jpg", pal:[["雪晨蓝","#28587E"],["新雪白","#F4EFE6"],["茶屋朱","#B5523D"],["松绿","#3E624C"]], desc:"大雪初霁的江户清晨，小石川高台茶屋二楼暖意融融。几位赏雪客围坐品茗，一名女子伸手指引众人遥望雪后晴空中的富士山，屋瓦积雪皑皑，群鸟振翅掠过微红的晨光。", comp:"斜向茶屋回廊引导：左侧木构屋檐斜切入画，顺着女子指尖延长线穿越雪白江户屋海，直抵雪山。", geo:"koishikawa" },
+      { no:12, ura:false, cat:"waves", sound:"waves", colors:["bero","aka","ochre"], title:"御厩川岸见两国桥夕阳", jp:"御厩川岸より両国橋夕陽見", en:"Sunset across the Ryōgoku Bridge from Onmayagashi", loc:"江户隅田川御厩渡口（今浅草藏前）", pos:[648,202], file:"Hokusai12 ryogoku-bridge.jpg", pal:[["暮水蓝","#1B4163"],["夕照橙","#C98758"],["渡舟棕","#947047"],["波光白","#EFE7D8"]], desc:"黄昏时分，满载商贩、艺伎与挑夫的隅田川渡船正缓缓划向对岸。有人将手巾浸入微凉河水，有人抬头凝望暮色中的两国桥与富士剪影，整幅画面洋溢着江户日落归家的温柔余晖。", comp:"水平多重韵律：前景渡船、中景长桥与远景暮山构成三条平行横带，宽阔河波以细腻蓝白线条拉长暮色时空。", geo:"horizon" },
+      { no:13, ura:false, cat:"edo", sound:"zen", colors:["ochre","aka","sumi"], title:"隅田川关屋里", jp:"隅田川関屋の里", en:"Barrier Town on the Sumida River", loc:"江户东北郊隅田川畔（今足立区千住关屋）", pos:[656,175], file:"Hokusai13 sumida-river.jpg", pal:[["疾马黑","#242321"],["堤道黄","#C8AB74"],["河蓝","#295A80"],["晚霞红","#B85B45"]], desc:"三名快马加鞭的幕府传令骑手沿蜿蜒的长堤飞驰而过，马蹄生风、衣袂翻卷，打破了隅田川畔湿原的宁静。北斋以近乎电影镜头般的横向追拍，捕捉出浮世绘中罕见的极速动感。", comp:"S形堤道动势：弯折的沙堤如长鞭甩过画面，三匹奔马由近及远形成节奏递增的动态序列。", geo:"sCurve" },
+      { no:14, ura:false, cat:"edo", sound:"zen", colors:["matsu","ochre","asagi"], title:"武州千住", jp:"武州千住", en:"Senju, Musashi Province", loc:"武藏国千住（今东京足立区）", pos:[645,165], file:"Hokusai14 musashi-province.jpg", pal:[["水闸褐","#8B6C49"],["荒川蓝","#2D5E82"],["原野绿","#567A59"],["霞云白","#EFE9DC"]], desc:"江户北郊的千住农田间，一名牵马农夫勒住缰绳驻足回望富士山；水闸闸板旁，两名垂钓者静坐水边等待鱼汛。骏马微微昂首，与田园闲适的钓鱼人交织出清朗的郊野小品。", comp:"垂直闸门与水平田野对比：前景挺立的水闸木柱稳固画面左翼，与右侧悠长的远山轮廓形成平衡。", geo:"verticalAxis" },
+      { no:15, ura:true, cat:"edo", sound:"zen", colors:["sumi","matsu","asagi"], title:"从千住花街眺望不二", jp:"従千住花街眺望の不二", en:"Fuji Seen from Senju Pleasure Quarter", loc:"武藏国千住宿花街", pos:[636,158], file:"Hokusai15 gay-quariers.jpg", pal:[["屋宇墨","#262624"],["田畦绿","#5E7E57"],["仪仗蓝","#2B587A"],["晨空淡","#EDE6D6"]], desc:"十幅“里富士”之一。右侧是千住花街二楼的木格窗棂，几位游女凭栏观望楼下经过的大名参勤交代仪仗队——武士扛着火绳枪、步伐井然，田间农夫驻足观看，天际则是澄明雪山。", comp:"斜向行列与窗格偷窥：右方倾斜的游廓立面形成遮挡画框，左下角整齐行进的仪仗队斜贯画面。", geo:"diagonal" },
+      { no:16, ura:false, cat:"waves", sound:"waves", colors:["bero","asagi","ochre"], title:"武阳佃岛", jp:"武陽佃島", en:"Tsukuda Island in Musashi Province", loc:"江户湾佃岛（今中央区佃）", pos:[648,248], file:"Hokusai16 tsukuda-island.jpg", pal:[["湾海蓝","#1A4367"],["货船褐","#9F7C51"],["岛松绿","#466A52"],["晴空浅蓝","#5C8EAA"]], desc:"佃岛是江户湾口著名的渔村小岛。开阔的海面上，满载货物的巨型辨才船张帆停泊，无数运载柴薪与渔获的小舟穿梭往来，岛上白墙黑瓦与住吉神社绿树掩映，远处圣山浮于海天之际。", comp:"宽阔水面的散点透视：前景载货小舟与中景佃岛构成错落岛链，留出广阔的普鲁士蓝海天空间。", geo:"horizon" },
+      { no:17, ura:false, cat:"waves", sound:"waves", colors:["bero","yuki","ochre"], title:"上总海路", jp:"上総ノ海路", en:"At Sea off Kazusa Province", loc:"江户湾上总海域（今千叶县西岸）", pos:[718,295], file:"Hokusai17 kazusa-sea.jpg", pal:[["远洋蓝","#163B5C"],["白帆素","#F2EBE0"],["船木黄","#B9955E"],["天际青","#4E82A1"]], desc:"两艘硕大的千石帆船迎风鼓帆，乘着波涛驶向江户湾。北斋将巨大船帆与桅杆绳索置于前景右侧，令观者透过船舷高挑的曲线，望见遥远海平线彼端如梦似幻的富士山影。", comp:"巨船圆弧取景器：船首高翘的木质弧线与绷紧的索具切割海天，将远方富士稳稳托起在船体曲线之内。", geo:"archBridge" },
+      { no:18, ura:false, cat:"geometry", sound:"waves", colors:["asagi","ochre","aka"], title:"登户浦", jp:"登戸浦", en:"Bay of Nobuto", loc:"下总国登户浦（今千叶市海湾）", pos:[732,232], file:"Hokusai18 nobuto-beach.jpg", pal:[["浅滩蓝","#27587E"],["滩涂黄","#C7AD7B"],["鸟居朱","#AD573D"],["远山青","#4D7D99"]], desc:"退潮后的江户湾浅滩上，渔民们赤足携篮弯腰拾贝，高大的木质鸟居巍然矗立于海滩中央。鸟居横梁与双柱构成了天然的方形神圣画框，将海对岸的富士山端庄框入其中。", comp:"鸟居方形画框：耸立在画面中央偏左的神道鸟居直接担当取景框，赋予远方富士山以神殿般的仪轨感。", geo:"gridFrame" },
+      { no:19, ura:false, cat:"waves", sound:"waves", colors:["bero","matsu","ochre"], title:"常州牛堀", jp:"常州牛堀", en:"Ushibori in Hitachi Province", loc:"常陆国霞浦湖畔牛堀（今茨城县潮来市）", pos:[752,162], file:"Hokusai19 ushibori.jpg", pal:[["湖晨蓝","#183D5E"],["芦苇绿","#527456"],["苫船褐","#9A7A51"],["炊烟白","#F0E9DC"]], desc:"远离富士山百余公里的常陆水乡霞浦，清晨薄雾未散。一艘满载柴草的大货船停泊芦苇丛畔，船夫在船头倾倒淘米水，惊起两只白鹭振翅飞向淡蓝晨空，远方天际隐约可见富士雪冠。", comp:"巨舟对角切入：左下方硕大船体以稳健斜线探入水乡苇塘，两只飞鹭划出灵动的上升视觉轨迹。", geo:"diagonal" },
+      { no:20, ura:true, cat:"edo", sound:"zen", colors:["aka","matsu","yuki","sumi"], title:"东海道品川御殿山不二", jp:"東海道品川御殿山の不二", en:"Fuji from Goten-yama, Shinagawa on the Tōkaidō", loc:"江户品川御殿山（今品川赏樱名所）", pos:[608,250], file:"Goten-yama hill, Shinagawa on the Tōkaidō LCCN2008661010.jpg", pal:[["樱花淡粉","#E6CFC3"],["山丘绿","#4F7754"],["品川海蓝","#26577D"],["衣裳朱","#B84836"]], desc:"十幅“里富士”中最富春日欢愉气象的一幅。盛开的樱花云霞般笼罩着御殿山丘，成群结队的江户游人在花树下起舞、野餐、赏花；越过品川湾的帆影，远方的雪顶富士与眼前烂漫春樱相映成画。", comp:"团块云樱 + 曲径人流：前景盛放樱冠与起伏青坡交织成欢快的波浪节奏，衬托出远方澄净冰清的雪峰。", geo:"sCurve" },
+      { no:21, ura:false, cat:"waves", sound:"waves", colors:["bero","asagi","yuki","ochre"], title:"神奈川冲浪里", jp:"神奈川沖浪裏", en:"The Great Wave off Kanagawa", loc:"相模湾神奈川外海（今横滨本牧近海）", pos:[548,338], file:"Tsunami_by_hokusai_19th_century.jpg", pal:[["贝洛蓝","#143452"],["浅葱蓝","#4D7E9D"],["浪花白","#EFE7D6"],["押送船黄","#C8A977"]], desc:"举世闻名的镇馆巨作。三艘载运鲜鱼赶往江户的押送船在排山倒海的怒涛间穿行，船夫紧伏船身与浪搏命；而在鹰爪般翻卷的泡沫巨弧之下，雪顶富士山岿然不动，演绎永恒与瞬息的史诗对照。", comp:"黄金螺旋浪势 + 大小三角镜像：左侧巨浪以近似对数螺线扑向右下，前景小浪峰恰好成为远方富士山的几何镜像。", geo:"greatWave" },
+      { no:22, ura:false, cat:"waves", sound:"waves", colors:["bero","asagi","yuki"], title:"武州玉川", jp:"武州玉川", en:"Tama River in Musashi Province", loc:"武藏国多摩川（江户西郊清流）", pos:[528,212], file:"Hokusai22 tama-river.jpg", pal:[["清流蓝","#1E4B72"],["浅葱天","#5689A8"],["渡船褐","#9A7B52"],["雾白","#F2ECE0"]], desc:"整套作品中色调最清雅空灵的名品之一。宽阔的玉川如一匹普鲁士蓝的丝绸横贯画面，牵马人沿河岸缓行，渡船载着旅人轻划过水面；浓淡晕染的水波与静穆的雪山共同谱出一曲淡泊俳句。", comp:"极致横幅留白构图：以细腻的波纹蓝带贯穿中景，大面积留白柔化远山边界，尽显东方水墨般的呼吸感。", geo:"horizon" },
+      { no:23, ura:false, cat:"geometry", sound:"zen", colors:["matsu","ochre","asagi"], title:"东海道保土谷", jp:"東海道保土ヶ谷", en:"Hodogaya on the Tōkaidō", loc:"武藏国东海道第四宿保土谷（今横滨市）", pos:[558,280], file:"Hokusai23 hodogaya.jpg", pal:[["松道绿","#507855"],["古道黄","#C8A66C"],["蓝富士","#2A577D"],["晴空淡","#EBE3D2"]], desc:"东海道古松并木荫蔽的驿道上，轿夫抬着竹轿快步穿过，吹尺八的虚无僧、牵马商贩与歇脚旅人各行其道。隔着一排疏密有致的苍松主干，披雪富士山宛如镶嵌在屏风隔扇上的青玉。", comp:"屏风格栅节奏构图：前景一列粗细不一的垂直松干如琴弦切割画面，制造出旅途“步移景异”的电影蒙太奇感。", geo:"hodogaya" },
+      { no:24, ura:false, cat:"waves", sound:"waves", colors:["bero","asagi","yuki","matsu"], title:"相州七里滨", jp:"相州七里ヶ浜", en:"Shichirigahama in Sagami Province", loc:"相模国镰仓七里滨海岸", pos:[520,365], file:"Hokusai24 seven-leagues.jpg", pal:[["纯贝洛蓝","#163B5D"],["云岚白","#F3ECE0"],["岬松绿","#446854"],["浅滩青","#5B8CA8"]], desc:"代表性的纯正“蓝摺绘”杰作。从镰仓七里滨向西远眺，江之岛与苍翠海岬探入湛蓝大海，朵朵饱满的夏日积雨云在富士山背后升腾翻卷。几乎全用贝洛蓝与松绿套印，清凉扑面、宛如海风拂面。", comp:"三段斜向海岬与云团：起伏的海岸岬角斜贯中景，上方蓬松白云与沉静深蓝海面形成明快清透的呼吸感。", geo:"diagonal" },
+      { no:25, ura:false, cat:"waves", sound:"waves", colors:["bero","matsu","ochre"], title:"相州江之岛", jp:"相州江の島", en:"Enoshima in Sagami Province", loc:"相模国江之岛（今神奈川县藤泽市）", pos:[502,372], file:"Hokusai25 enoshima.jpg", pal:[["相模蓝","#1E4A70"],["沙滩黄","#C8AF7E"],["岛松绿","#3F684D"],["宝塔朱","#B44E39"]], desc:"退潮时分，陆地与江之岛之间露出一条蜿蜒沙洲，参拜弁才天的江户香客们成群结队涉浅而过。岛上绿树森森，屋舍与朱红佛塔点缀其间，海面彼端白富士静静伫立。", comp:"沙洲弧线引景：前景游人沿着曲线沙堤走向中景绿岛，自然将视线延伸至左侧远海与富士雪峰。", geo:"sCurve" },
+      { no:26, ura:true, cat:"edo", sound:"zen", colors:["matsu","sumi","ochre"], title:"相州仲原", jp:"相州仲原", en:"Nakahara in Sagami Province", loc:"相模国仲原（今神奈川县平冢市）", pos:[472,342], file:"Hokusai26 nakahara.jpg", pal:[["原野绿","#4E7554"],["田水蓝","#2E5D80"],["土桥褐","#9D7E52"],["墨线黑","#242321"]], desc:"十幅“里富士”中极具温情脉脉的田园风俗画。小河独木桥两侧，赶赴大山参拜的朝圣者、肩扛农具的农夫、背负幼童头顶饭桶的农妇，以及俯身捉鱼的垂钓者齐聚乡野，其乐融融。", comp:"田间群像散点叙事：前景众多人物构成充满活力的农村微剧场，中景舒缓山丘烘托出高耸纯净的富士山。", geo:"horizon" },
+      { no:27, ura:false, cat:"sacred", sound:"zen", colors:["bero","asagi","yuki","matsu"], title:"相州梅泽左", jp:"相州梅沢左", en:"Umezawa in Sagami Province", loc:"相模国梅泽（今神奈川县二宫町一带）", pos:[452,355], file:"Hokusai27 umezawa.jpg", pal:[["仙鹤白","#F4EFE4"],["晨岚蓝","#1E4B70"],["浅葱绿","#507E6F"],["丹顶朱","#B9412E"]], desc:"黎明薄雾笼罩的相模湿地间，数只丹顶鹤在青溪畔低头觅食，另有两只舒展双翼翩然凌空，朝着蓝白相间的雄伟富士山振翅飞去。全画不着一人，满溢吉祥清雅的仙山气息。", comp:"飞鹤动态引导线：左下鹤群呈圆环聚拢，右上腾空双鹤的飞行弧线恰好直指富士山顶。", geo:"diagonal" },
+      { no:28, ura:false, cat:"sacred", sound:"zen", colors:["bero","matsu","ochre"], title:"相州箱根湖水", jp:"相州箱根湖水", en:"Lake Hakone in Sagami Province", loc:"相模国箱根芦之湖（箱根神社远眺）", pos:[425,348], file:"Hokusai28 lake-hakone.jpg", pal:[["湖水蓝","#194266"],["山屏绿","#4B7658"],["云彩黄","#D2B47C"],["神杉深绿","#2E4D3E"]], desc:"箱根芦之湖澄澈如镜，左侧翠绿山岬的茂密古杉丛中隐现箱根神社鸟居与檐角；环湖层峦以柔和的圆弧重叠铺陈，化作一幅典雅青绿山水长卷，衬托出后方洁白圣山。", comp:"圆润青绿叠峰：打破写实棱角，以装饰性极强的波浪圆山层层托举富士山，颇具日本琳派古雅遗风。", geo:"horizon" },
+      { no:29, ura:false, cat:"geometry", sound:"zen", colors:["ochre","matsu","asagi","yuki"], title:"甲州三岛越", jp:"甲州三島越", en:"Mishima Pass in Kai Province", loc:"甲斐与骏河交界笼坂峠古道", pos:[398,298], file:"Hokusai29 mishima-pass.jpg", pal:[["巨杉褐","#7E6747"],["岭雾蓝","#2C5E84"],["山林绿","#4D7359"],["云带白","#EFEAE0"]], desc:"翻越山岭的旅途上，三位旅人兴致勃勃地展开双臂合抱一株参天巨杉，丈量它的惊人围度；树后另一人悠然吞云吐雾。粗壮树干冲破画幅顶端，以极富戏剧性的垂直体量将富士山果断劈分。", comp:"先锋垂直中轴分割：前景巨木如通天石柱纵贯画幅，通过近景巨树与微小人物的悬殊比例放大自然之雄浑。", geo:"mishimaPass" },
+      { no:30, ura:true, cat:"edo", sound:"zen", colors:["matsu","sumi","ochre"], title:"骏州片仓茶园不二", jp:"駿州片倉茶園の不二", en:"Tea Plantation of Katakura in Suruga Province", loc:"骏河国片仓（今静冈县富士市一带）", pos:[338,326], file:"Hokusai30 katakura.jpg", pal:[["茶畦绿","#4B7451"],["山岭蓝","#255377"],["农舍褐","#9B7A50"],["墨线黑","#242321"]], desc:"十幅“里富士”中的劳作风俗名画。清晨的骏河茶园里，头戴斗笠与手巾的采茶女俯身采摘新芽，马夫牵马运茶、农夫涉溪而过、屋前茶农正翻晒新叶，勾勒出一派丰饶繁忙的初夏农景。", comp:"错落坡地叙事：前景曲折茶垄与潺潺溪流分隔出多个劳作场景，最终汇聚向高耸入云的雄伟富士。", geo:"sCurve" },
+      { no:31, ura:true, cat:"sacred", sound:"zen", colors:["ochre","sumi","yuki"], title:"骏州大野新田", jp:"駿州大野新田", en:"Ōno Shinden in Suruga Province", loc:"骏河国浮岛沼大野新田（今富士市）", pos:[345,342], file:"Hokusai31 ono-shinden.jpg", pal:[["芦苇黄","#C4A56B"],["浮岛蓝","#245276"],["白鹭素","#F2ECE0"],["墨山黑","#2D3338"]], desc:"十幅“里富士”中最具静谧抒情气质的佳作。五头满载芦苇草捆的耕牛在农夫牵引下缓步涉过沼泽湿原，背负柴捆的农妇尾随其后；成群白鹭在薄雾弥漫的苇塘间栖息，巨大富士山拔地而起。", comp:"缓行队列与巨岳反差：水平缓缓移动的牛群剪影与垂直拔起、几乎顶破画框的富士山形成庄严静默的对照。", geo:"horizon" },
+      { no:32, ura:false, cat:"sacred", sound:"rain", colors:["sumi","aka","asagi"], title:"山下白雨（黑富士）", jp:"山下白雨", en:"Rainstorm Beneath the Summit", loc:"富士山高海拔近景（三大役之一）", pos:[388,228], file:"Lightnings below the summit.jpg", pal:[["松烟墨","#1C1B1A"],["山赭褐","#6F4E3B"],["青天蓝","#2A587E"],["雷光白","#F3ECD8"]], desc:"与《神奈川冲浪里》《凯风快晴》并称“三大役”。山巅仍沐浴在蓝天白云之下，山腰以下却已是墨云压境、骤雨倾盆，一道凌厉折线闪电劈开漆黑山麓，尽显圣山凌驾风雨之上的巍峨海拔。", comp:"上下双界分割：上层晴空积云象征“天界之静”，下层浓墨与锐利锯齿闪电爆发强烈能量焦点。", geo:"blackFuji" },
+      { no:33, ura:false, cat:"sacred", sound:"zen", colors:["aka","bero","matsu"], title:"凯风快晴（赤富士）", jp:"凱風快晴", en:"Fine Wind, Clear Morning (Red Fuji)", loc:"富士山全景远眺（三大役之一）", pos:[322,224], file:"Red Fuji southern wind clear morning.jpg", pal:[["弁柄赤","#B5462D"],["晴空蓝","#2A5A84"],["麓林绿","#385B45"],["鳞云白","#F2EBDC"]], desc:"夏末秋初柔和南风（凯风）吹拂的清晨，朝阳将通体红褐的火山锥照耀得炽热如火，俗称“赤富士”。全画摒弃一切人物与建筑，以近乎抽象主义的大胆色块，呈现自然神性的纪念碑。", comp:"偏心黄金分割三角：山峰顶点落在画面右侧约66%黄金分割轴上，水平排列的鱼鳞白云带来轻盈韵律。", geo:"redFuji" },
+      { no:34, ura:true, cat:"sacred", sound:"rain", colors:["aka","ochre","sumi"], title:"诸人登山", jp:"諸人登山", en:"Groups of Mountain Climbers", loc:"富士山高海拔火山熔岩壁", pos:[365,245], file:"Hokusai34 climbing-fuji.jpg", pal:[["熔岩赭","#9C6942"],["行者白","#EFE8DA"],["云雾墨","#2D3439"],["峰影蓝","#2B5474"]], desc:"全套唯一一幅身处富士山山体之上、不绘山峰全貌的奇绝构图（里富士之一）。白衣执杖的“富士讲”朝圣信徒们踩着梯子、手脚并用地攀登陡峭火山岩壁，岩穴内已有数位登山客席地歇息。", comp:"陡峭对角岩壁构图：斜跨画幅的嶙峋山坡压迫感十足，登山者顺着之字形小径攀援而上，尽显朝圣艰辛。", geo:"diagonal" },
+      { no:35, ura:false, cat:"waves", sound:"rain", colors:["ochre","yuki","asagi"], title:"骏州江尻", jp:"駿州江尻", en:"Ejiri in Suruga Province", loc:"骏河国东海道江尻宿（今静冈清水区）", pos:[275,368], file:"Ejiri in the Suruga province.jpg", pal:[["风野黄","#C6B284"],["远水蓝","#376787"],["枯木墨","#383631"],["和纸白","#F2ECE0"]], desc:"描绘“看不见的狂风”的千古神品！田埂上的旅人突遭疾风吹袭，弯腰紧按斗笠，怀中宣纸与草帽漫天飞卷，细柳弯折如弓——唯有背景中仅以极简细线勾勒的富士山，在狂风里纹丝不动。", comp:"S形田埂 + 飞纸抛物线：满天飞舞的纸片与斗笠沿右上弧线奔逸而出，赋予静止木版画呼啸而过的风速。", geo:"ejiri" },
+      { no:36, ura:false, cat:"waves", sound:"waves", colors:["bero","yuki","matsu"], title:"东海道江尻田子浦略图", jp:"東海道江尻田子の浦略図", en:"Tago Bay near Ejiri on the Tōkaidō", loc:"骏河湾田子浦（古歌咏富士圣地）", pos:[315,362], file:"Hokusai36 tagonoura.jpg", pal:[["骏河蓝","#173C5E"],["浪沫白","#F2ECE0"],["盐田黄","#C2A46D"],["松原绿","#456C50"]], desc:"自《万叶集》时代起便以眺望富士闻名的田子浦。前景两艘满载桨手的木舟迎着骏河湾翻涌的浪涛奋力划行，对岸三保松原绿荫绵延，盐田农夫忙碌劳作，硕大雪峰在碧海之上熠熠生辉。", comp:"近景浪舟与远岸长卷：前景倾斜的划桨渔舟制造强劲动感，与中景平直舒展的盐滩、松林及富士山形成对比。", geo:"horizon" },
+      { no:37, ura:true, cat:"waves", sound:"waves", colors:["bero","ochre","sumi"], title:"东海道金谷不二", jp:"東海道金谷の不二", en:"Fuji from Kanaya on the Tōkaidō", loc:"远江国大井川畔金谷宿（今静冈岛田市）", pos:[215,378], file:"Hokusai37 kanaya.jpg", pal:[["激流蓝","#1C476B"],["沙洲黄","#C9AE7A"],["人夫赭","#A56F4B"],["浪白","#F2ECE0"]], desc:"十幅“里富士”中的浩大风俗画。幕府时期出于防卫考量，大井川严禁架桥渡船，旅人必须雇用赤膊涉水的“川越人夫”肩扛或抬辇涉过湍急激流。满河攒动的人潮与奔腾碧浪，再现了东海道最奇特的渡河奇观。", comp:"满幅波涛人海构图：大井川汹涌波纹铺满画面三分之二，错落起伏的渡河人群形成充满韵律感的生命长河。", geo:"sCurve" },
+      { no:38, ura:false, cat:"geometry", sound:"zen", colors:["ochre","asagi","matsu"], title:"远江山中", jp:"遠江山中", en:"In the Mountains of Tōtōmi Province", loc:"远江国深山伐木场（今静冈西部）", pos:[172,345], file:"Hokusai38 totomi.jpg", pal:[["巨木褐","#9A774B"],["山雾蓝","#2A587E"],["炊烟白","#F0E9DC"],["林绿","#4B7055"]], desc:"构图大胆得令人屏息的几何奇观。一根庞大的斜架巨木几乎横贯整个画幅，上下两名锯木工正拉着长锯奋力解板，一旁孩童与磨锯匠伴着袅袅升起的篝火炊烟，富士山恰好隐现在支撑巨木的斜支架三角之内。", comp:"巨梁斜切 + 支架三角框景：粗重原木以强悍斜线劈开空间，袅袅白烟软化硬朗直线，将远山锁在木架空隙中。", geo:"diagonal" },
+      { no:39, ura:false, cat:"edo", sound:"zen", colors:["ochre","aka","asagi"], title:"东海道吉田", jp:"東海道吉田", en:"Yoshida on the Tōkaidō", loc:"三河国吉田宿“不二见茶屋”（今丰桥市）", pos:[132,340], file:"Hokusai39 tea-house.jpg", pal:[["茶席黄","#C5A46C"],["窗景蓝","#27577D"],["柱木棕","#8B6B46"],["和服朱","#B6503D"]], desc:"东海道吉田宿著名茶屋“不二见茶屋”的室内风情画。大扇敞开的木格窗外便是雄浑富士山；屋内女客们脱鞋歇脚、凭栏观山，男旅人正捶打疲惫双腿、修补草鞋，墙上还贴着江户剧场与版元永寿堂的趣味广告。", comp:"室内宽幅窗框构图：整间茶屋的梁柱与障子门充当天然画框，室内惬意歇脚的旅人百态与窗外静山形成动人反差。", geo:"gridFrame" },
+      { no:40, ura:false, cat:"geometry", sound:"zen", colors:["ochre","asagi","yuki"], title:"尾州不二见原", jp:"尾州不二見原", en:"Fujimigahara in Owari Province", loc:"尾张国名古屋（距富士约180公里）", pos:[88,298], file:"Fujimi Fuji view field in the Owari province.jpg", pal:[["桶木黄","#B99A63"],["田野蓝","#356585"],["靛墨青","#1F3F57"],["雾霭白","#EAE2D1"]], desc:"现实中几乎难见富士山全貌的尾张原野，北斋却以天马行空的艺术想象，让一位俯身敲打竹箍的制桶匠占据画面中央，将远方微小的三角形富士山稳稳嵌入硕大圆桶之内，堪称现代平面设计之先声。", comp:"圆中套三角神级构图：占满三分之二画幅的巨大木桶圆环充当画中画取景器，圆内偏左下的小三角富士山张力十足。", geo:"fujimigahara" },
+      { no:41, ura:false, cat:"sacred", sound:"zen", colors:["matsu","aka","asagi"], title:"甲州犬目峠", jp:"甲州犬目峠", en:"Inume Pass in Kai Province", loc:"甲斐国甲州街道犬目峠（今山梨上野原市）", pos:[452,205], file:"Hokusai41 inume-pass.jpg", pal:[["山坡绿","#527A54"],["赤褐富士","#9B583C"],["晴空蓝","#295A82"],["云海白","#F3ECE0"]], desc:"甲州街道著名的观富士山口。翠绿柔和的陡坡斜切左下角，两名旅人与两匹驮货马正沿着山脊缓缓下行；山谷间轻柔的白云带横飘而过，将背后赤褐与靛蓝交融的巨岳托浮得宛如蓬莱仙山。", comp:"极简斜坡与巨峰对峙：前景舒缓青坡与背景巍峨山峰形成左右呼应的对角呼应，精妙留白营造出高海拔的澄澈空气。", geo:"diagonal" },
+      { no:42, ura:false, cat:"sacred", sound:"zen", colors:["asagi","yuki","ochre"], title:"甲州三坂水面", jp:"甲州三坂水面", en:"Reflection in Lake Kawaguchi from Misaka Pass", loc:"甲斐国河口湖畔（今富士河口湖町）", pos:[358,178], file:"Hokusai42 fuji-lake.jpg", pal:[["河口蓝","#1E4A70"],["雪倒影白","#F2ECE0"],["夏山褐","#8D6949"],["岸树绿","#4C7253"]], desc:"浮世绘史上最具超现实奇思的名画！湖面上方的富士山是无雪的夏末赤褐山容，而平静河口湖水中的“逆富士”倒影却戴着皑皑冬雪，且倒影山峰故意向右错位偏移——北斋借此在同一瞬融汇夏冬两季。", comp:"错位双镜对称构图：打破光学物理定律，让真实山峰与湖中雪影形成微错位的菱形张力，超越写实直抵诗意真实。", geo:"reflection" },
+      { no:43, ura:true, cat:"sacred", sound:"zen", colors:["aka","sumi","asagi"], title:"甲州伊泽晓", jp:"甲州伊沢暁", en:"Dawn at Isawa in Kai Province", loc:"甲斐国石和宿（今山梨县笛吹市）", pos:[298,165], file:"Hokusai43 izawa.jpg", pal:[["拂晓靛","#1D4468"],["晨霞橘","#C9895B"],["屋檐墨","#252523"],["河雾白","#EEE7D8"]], desc:"十幅“里富士”中极具黎明清冽气息的一幕。天色将明未明，甲州街道石和驿站旅店尚未完全苏醒，早起赶路的旅人、轿夫与牵马人已迎着晨雾整装出发；微红的曙光悄然染亮远方青蓝富士的峰顶。", comp:"低伏屋群与破晓天光：前景斜排的驿站黑瓦屋顶稳住暗部，中景蜿蜒小径与高远晴山开启黎明的纵深感。", geo:"horizon" },
+      { no:44, ura:false, cat:"sacred", sound:"zen", colors:["bero","asagi","matsu"], title:"信州诹访湖", jp:"信州諏訪湖", en:"Lake Suwa in Shinano Province", loc:"信浓国诹访湖（今长野县）", pos:[175,118], file:"Lake Suwa in the Shinano province.jpg", pal:[["深湖蓝","#163B5D"],["夕岚绿","#4D7C72"],["晚霞粉","#D6A78C"],["苍松墨","#253034"]], desc:"信州诹访湖面平阔如镜，前景孤丘上两株遒劲苍松掩映着小小祠堂；湖心扁舟轻荡，对岸浮现高岛城剪影，层峦叠嶂之后，遥远的富士山静卧于暮色微岚间，空灵寂静，宛如禅画。", comp:"三层平行叠景 + 垂松画框：前景苍松垂枝如帘幕轻笼上方，中景平直水岸与逐级淡化的远山拉出悠远意境。", geo:"lakeSuwa" },
+      { no:45, ura:false, cat:"waves", sound:"waves", colors:["bero","asagi","yuki"], title:"甲州石班泽", jp:"甲州石班沢", en:"Kajikazawa in Kai Province", loc:"甲斐国富士川激流（今山梨富士川町）", pos:[278,198], file:"Kajikazawa in Kai province.jpg", pal:[["纯贝洛蓝","#143757"],["雾霭浅蓝","#5C8CAA"],["礁岩绿","#4D6D58"],["浪花白","#F2ECE0"]], desc:"初版为纯正“蓝摺绘”的绝世名作。甲斐山谷湍急的富士川畔，渔夫赤足立于探入怒涛的悬崖礁石，与身旁提篮幼童倾力拉拽撒向激流的渔网。普鲁士蓝的浓淡晕染出深山急流与缥缈仙雾。", comp:"双重三角动态共振：左侧礁岩、紧绷渔夫与斜拉网索构成张力十足的动势大三角，与雾中隐现的圣山三角遥相呼应。", geo:"kajikazawa" },
+      { no:46, ura:true, cat:"sacred", sound:"rain", colors:["matsu","sumi","ochre"], title:"身延川里不二", jp:"身延川裏不二", en:"Back of Fuji from the Minobu River", loc:"甲斐国身延川（富士山正西背面）", pos:[262,260], file:"Hokusai46 back-fuji.jpg", pal:[["奇峰绿","#466F55"],["峭岩褐","#95764E"],["溪流蓝","#245377"],["云墨黑","#252422"]], desc:"全套四十六景的压轴终章（里富士代表作）。与常见的优雅对称圆锥不同，从西面身延川山谷仰望的“背面富士”被奇崛嶙峋的峭壁群峰夹峙，宛如南宗中国山水画般峻峭险绝；山路上的香客与马队在云海激流间徐徐前行。", comp:"险峰夹峙的中国山水笔意：近景耸立的峻峭山崖如两扇巨屏紧锁中轴，在云雾缝隙间露出难得一见的富士背影。", geo:"twinRoofs" }
     ];
 
     /* =====================================================================
-       4. 构图辅助线 SVG 模板生成器（覆盖全部46幅作品）
+       5. 构图辅助线 SVG 模板
        ===================================================================== */
     function buildCompositionSvg(geo) {
       const map = {
-        greatWave: `
-          <path d="M 38 355 C 70 110, 260 22, 345 108 C 405 168, 352 248, 286 226 C 242 212, 248 164, 282 162" fill="none" stroke="#ffcf5c" stroke-width="2.4" stroke-dasharray="7 5"/>
-          <polygon points="418,225 462,286 374,286" fill="rgba(255,95,75,0.22)" stroke="#ff6b57" stroke-width="2.2"/>
-          <polygon points="188,248 256,334 120,334" fill="rgba(255,207,92,0.16)" stroke="#ffcf5c" stroke-width="2" stroke-dasharray="5 4"/>
-          <text x="115" y="92" fill="#ffcf5c" font-size="13" font-weight="600">黄金螺旋浪势</text>
-          <text x="418" y="213" text-anchor="middle" fill="#ff8d7d" font-size="12" font-weight="600">静止圣山三角</text>
-        `,
-        redFuji: `
-          <polygon points="410,64 595,380 40,395" fill="rgba(255,112,88,0.16)" stroke="#ff826b" stroke-width="2.4"/>
-          <line x1="410" y1="0" x2="410" y2="400" stroke="#ffcf5c" stroke-width="1.6" stroke-dasharray="6 5"/>
-          <line x1="20" y1="125" x2="355" y2="125" stroke="rgba(255,255,255,0.55)" stroke-width="1.4" stroke-dasharray="4 4"/>
-          <text x="422" y="42" fill="#ffcf5c" font-size="13" font-weight="600">66% 黄金分割主轴</text>
-        `,
-        blackFuji: `
-          <polygon points="396,52 595,382 62,388" fill="none" stroke="#ffcf5c" stroke-width="2.2" stroke-dasharray="7 5"/>
-          <line x1="0" y1="255" x2="600" y2="255" stroke="#85d7ff" stroke-width="1.8" stroke-dasharray="5 5"/>
-          <polyline points="428,286 452,315 436,334 490,378" fill="none" stroke="#ff5e4d" stroke-width="3.2"/>
-          <text x="26" y="244" fill="#85d7ff" font-size="12" font-weight="600">晴空与雷暴分界线</text>
-        `,
-        fujimigahara: `
-          <circle cx="280" cy="212" r="166" fill="none" stroke="#ffcf5c" stroke-width="2.6" stroke-dasharray="8 5"/>
-          <polygon points="210,275 244,316 176,316" fill="rgba(255,95,75,0.28)" stroke="#ff6b57" stroke-width="2.2"/>
-          <text x="315" y="72" fill="#ffcf5c" font-size="13" font-weight="600">圆桶画中画取景框</text>
-        `,
-        kajikazawa: `
-          <polygon points="184,126 392,368 42,368" fill="rgba(255,207,92,0.16)" stroke="#ffcf5c" stroke-width="2.4" stroke-dasharray="7 5"/>
-          <polygon points="442,96 545,190 340,190" fill="rgba(133,215,255,0.16)" stroke="#85d7ff" stroke-width="2.2"/>
-          <text x="165" y="114" fill="#ffcf5c" font-size="13" font-weight="600">渔夫与渔网动势三角</text>
-        `,
-        archBridge: `
-          <path d="M 18 250 Q 300 42 582 250" fill="none" stroke="#ffcf5c" stroke-width="2.8" stroke-dasharray="8 5"/>
-          <line x1="0" y1="392" x2="296" y2="210" stroke="#85d7ff" stroke-width="1.8" stroke-dasharray="5 5"/>
-          <line x1="600" y1="392" x2="296" y2="210" stroke="#85d7ff" stroke-width="1.8" stroke-dasharray="5 5"/>
-          <circle cx="296" cy="210" r="14" fill="none" stroke="#ff6b57" stroke-width="2.2"/>
-          <text x="300" y="106" text-anchor="middle" fill="#ffcf5c" font-size="13" font-weight="600">弧形结构取景画框</text>
-        `,
-        ejiri: `
-          <path d="M 48 358 Q 210 295 360 322 T 572 288" fill="none" stroke="#85d7ff" stroke-width="2.2" stroke-dasharray="6 5"/>
-          <path d="M 190 250 Q 320 135 510 56" fill="none" stroke="#ffcf5c" stroke-width="2.4" stroke-dasharray="7 4"/>
-          <text x="372" y="88" fill="#ffcf5c" font-size="13" font-weight="600">疾风抛物动势轨迹</text>
-        `,
-        koishikawa: `
-          <line x1="0" y1="68" x2="365" y2="238" stroke="#ffcf5c" stroke-width="2.4" stroke-dasharray="7 5"/>
-          <line x1="168" y1="230" x2="492" y2="168" stroke="#ff6b57" stroke-width="2.2" stroke-dasharray="6 4"/>
-          <circle cx="495" cy="168" r="16" fill="none" stroke="#ff6b57" stroke-width="2"/>
-          <text x="200" y="130" fill="#ffcf5c" font-size="12" font-weight="600">屋檐纵深与视线引导</text>
-        `,
-        mishimaPass: `
-          <rect x="332" y="0" width="66" height="400" fill="rgba(255,207,92,0.16)" stroke="#ffcf5c" stroke-width="2.4" stroke-dasharray="7 5"/>
-          <polygon points="222,124 362,315 72,315" fill="none" stroke="#85d7ff" stroke-width="2.2" stroke-dasharray="5 4"/>
-          <text x="365" y="42" text-anchor="middle" fill="#ffcf5c" font-size="13" font-weight="600">垂直巨木分割轴</text>
-        `,
-        lakeSuwa: `
-          <path d="M 188 18 Q 275 88 425 46" fill="none" stroke="#ffcf5c" stroke-width="2.2" stroke-dasharray="6 4"/>
-          <line x1="0" y1="192" x2="600" y2="192" stroke="#85d7ff" stroke-width="1.6" stroke-dasharray="5 5"/>
-          <line x1="0" y1="278" x2="600" y2="278" stroke="#85d7ff" stroke-width="1.6" stroke-dasharray="5 5"/>
-          <circle cx="300" cy="186" r="18" fill="none" stroke="#ff6b57" stroke-width="2"/>
-          <text x="300" y="156" text-anchor="middle" fill="#ff8d7d" font-size="12" font-weight="600">三层叠景 · 遥望重心</text>
-        `,
-        hodogaya: `
-          <line x1="82" y1="0" x2="90" y2="330" stroke="#ffcf5c" stroke-width="2.2" stroke-dasharray="6 5"/>
-          <line x1="205" y1="0" x2="212" y2="320" stroke="#ffcf5c" stroke-width="2.2" stroke-dasharray="6 5"/>
-          <line x1="342" y1="0" x2="348" y2="310" stroke="#ffcf5c" stroke-width="2.2" stroke-dasharray="6 5"/>
-          <line x1="482" y1="0" x2="478" y2="325" stroke="#ffcf5c" stroke-width="2.2" stroke-dasharray="6 5"/>
-          <text x="285" y="42" text-anchor="middle" fill="#ffcf5c" font-size="13" font-weight="600">并木松干竖向格栅</text>
-        `,
-        reflection: `
-          <line x1="0" y1="238" x2="600" y2="238" stroke="#85d7ff" stroke-width="2" stroke-dasharray="6 5"/>
-          <polygon points="278,66 440,238 110,238" fill="none" stroke="#ffcf5c" stroke-width="2.2"/>
-          <polygon points="335,382 475,238 195,238" fill="rgba(133,215,255,0.16)" stroke="#ff6b57" stroke-width="2.2" stroke-dasharray="6 4"/>
-          <text x="278" y="48" text-anchor="middle" fill="#ffcf5c" font-size="12" font-weight="600">夏山实景</text>
-          <text x="335" y="394" text-anchor="middle" fill="#ff8d7d" font-size="12" font-weight="600">错位冬雪倒影</text>
-        `,
-        perspective: `
-          <line x1="20" y1="285" x2="300" y2="175" stroke="#ffcf5c" stroke-width="2.2" stroke-dasharray="6 5"/>
-          <line x1="580" y1="285" x2="300" y2="175" stroke="#ffcf5c" stroke-width="2.2" stroke-dasharray="6 5"/>
-          <circle cx="300" cy="175" r="18" fill="none" stroke="#ff6b57" stroke-width="2.2"/>
-          <text x="300" y="148" text-anchor="middle" fill="#ffcf5c" font-size="13" font-weight="600">单点焦点透视灭点</text>
-        `,
-        twinRoofs: `
-          <line x1="0" y1="120" x2="265" y2="315" stroke="#ffcf5c" stroke-width="2.4" stroke-dasharray="7 5"/>
-          <line x1="600" y1="120" x2="335" y2="315" stroke="#ffcf5c" stroke-width="2.4" stroke-dasharray="7 5"/>
-          <polygon points="300,140 385,255 215,255" fill="rgba(255,95,75,0.18)" stroke="#ff6b57" stroke-width="2.2"/>
-          <text x="300" y="124" text-anchor="middle" fill="#ff8d7d" font-size="13" font-weight="600">对称夹道 · 居中托峰</text>
-        `,
-        doubleTriangle: `
-          <polygon points="440,56 595,280 220,280" fill="rgba(255,207,92,0.14)" stroke="#ffcf5c" stroke-width="2.4" stroke-dasharray="7 5"/>
-          <polygon points="155,190 250,295 60,295" fill="rgba(255,95,75,0.2)" stroke="#ff6b57" stroke-width="2.2"/>
-          <text x="415" y="44" text-anchor="middle" fill="#ffcf5c" font-size="13" font-weight="600">前景建筑大三角</text>
-          <text x="155" y="176" text-anchor="middle" fill="#ff8d7d" font-size="12" font-weight="600">远山呼应三角</text>
-        `,
-        gridFrame: `
-          <rect x="135" y="55" width="330" height="275" fill="none" stroke="#ffcf5c" stroke-width="2.4" stroke-dasharray="7 5"/>
-          <line x1="245" y1="55" x2="245" y2="330" stroke="rgba(133,215,255,0.55)" stroke-width="1.5" stroke-dasharray="4 4"/>
-          <line x1="355" y1="55" x2="355" y2="330" stroke="rgba(133,215,255,0.55)" stroke-width="1.5" stroke-dasharray="4 4"/>
-          <text x="300" y="42" text-anchor="middle" fill="#ffcf5c" font-size="13" font-weight="600">几何结构画中画取景框</text>
-        `,
-        sCurve: `
-          <path d="M 35 360 C 170 280, 260 355, 365 265 C 445 198, 520 235, 578 165" fill="none" stroke="#ffcf5c" stroke-width="2.6" stroke-dasharray="7 5"/>
-          <circle cx="300" cy="185" r="22" fill="none" stroke="#ff6b57" stroke-width="2"/>
-          <text x="190" y="346" fill="#ffcf5c" font-size="13" font-weight="600">S 形曲线动线引导</text>
-        `,
-        diagonal: `
-          <line x1="20" y1="375" x2="575" y2="48" stroke="#ffcf5c" stroke-width="2.4" stroke-dasharray="7 5"/>
-          <line x1="20" y1="150" x2="580" y2="345" stroke="rgba(133,215,255,0.65)" stroke-width="1.8" stroke-dasharray="5 5"/>
-          <text x="430" y="96" fill="#ffcf5c" font-size="13" font-weight="600">强劲对角线动势</text>
-        `,
-        verticalAxis: `
-          <line x1="205" y1="0" x2="205" y2="400" stroke="#ffcf5c" stroke-width="2.4" stroke-dasharray="7 5"/>
-          <line x1="0" y1="265" x2="600" y2="265" stroke="#85d7ff" stroke-width="1.8" stroke-dasharray="5 5"/>
-          <text x="218" y="44" fill="#ffcf5c" font-size="13" font-weight="600">黄金垂轴与水平平衡</text>
-        `,
-        horizon: `
-          <line x1="0" y1="138" x2="600" y2="138" stroke="rgba(255,207,92,0.75)" stroke-width="1.8" stroke-dasharray="6 5"/>
-          <line x1="0" y1="268" x2="600" y2="268" stroke="rgba(133,215,255,0.8)" stroke-width="1.8" stroke-dasharray="6 5"/>
-          <text x="28" y="128" fill="#ffcf5c" font-size="12" font-weight="600">三分法上界 · 天穹与雪峰</text>
-          <text x="28" y="258" fill="#85d7ff" font-size="12" font-weight="600">三分法下界 · 水岸与人间</text>
-        `
+        greatWave:`<path d="M 38 355 C 70 110, 260 22, 345 108 C 405 168, 352 248, 286 226 C 242 212, 248 164, 282 162" fill="none" stroke="#ffcf5c" stroke-width="2.4" stroke-dasharray="7 5"/><polygon points="418,225 462,286 374,286" fill="rgba(255,95,75,0.22)" stroke="#ff6b57" stroke-width="2.2"/><polygon points="188,248 256,334 120,334" fill="rgba(255,207,92,0.16)" stroke="#ffcf5c" stroke-width="2" stroke-dasharray="5 4"/><text x="115" y="92" fill="#ffcf5c" font-size="13" font-weight="600">黄金螺旋浪势</text><text x="418" y="213" text-anchor="middle" fill="#ff8d7d" font-size="12" font-weight="600">静止圣山三角</text>`,
+        redFuji:`<polygon points="410,64 595,380 40,395" fill="rgba(255,112,88,0.16)" stroke="#ff826b" stroke-width="2.4"/><line x1="410" y1="0" x2="410" y2="400" stroke="#ffcf5c" stroke-width="1.6" stroke-dasharray="6 5"/><line x1="20" y1="125" x2="355" y2="125" stroke="rgba(255,255,255,0.55)" stroke-width="1.4" stroke-dasharray="4 4"/><text x="422" y="42" fill="#ffcf5c" font-size="13" font-weight="600">66% 黄金分割主轴</text>`,
+        blackFuji:`<polygon points="396,52 595,382 62,388" fill="none" stroke="#ffcf5c" stroke-width="2.2" stroke-dasharray="7 5"/><line x1="0" y1="255" x2="600" y2="255" stroke="#85d7ff" stroke-width="1.8" stroke-dasharray="5 5"/><polyline points="428,286 452,315 436,334 490,378" fill="none" stroke="#ff5e4d" stroke-width="3.2"/><text x="26" y="244" fill="#85d7ff" font-size="12" font-weight="600">晴空与雷暴分界线</text>`,
+        fujimigahara:`<circle cx="280" cy="212" r="166" fill="none" stroke="#ffcf5c" stroke-width="2.6" stroke-dasharray="8 5"/><polygon points="210,275 244,316 176,316" fill="rgba(255,95,75,0.28)" stroke="#ff6b57" stroke-width="2.2"/><text x="315" y="72" fill="#ffcf5c" font-size="13" font-weight="600">圆桶画中画取景框</text>`,
+        kajikazawa:`<polygon points="184,126 392,368 42,368" fill="rgba(255,207,92,0.16)" stroke="#ffcf5c" stroke-width="2.4" stroke-dasharray="7 5"/><polygon points="442,96 545,190 340,190" fill="rgba(133,215,255,0.16)" stroke="#85d7ff" stroke-width="2.2"/><text x="165" y="114" fill="#ffcf5c" font-size="13" font-weight="600">渔夫与渔网动势三角</text>`,
+        archBridge:`<path d="M 18 250 Q 300 42 582 250" fill="none" stroke="#ffcf5c" stroke-width="2.8" stroke-dasharray="8 5"/><line x1="0" y1="392" x2="296" y2="210" stroke="#85d7ff" stroke-width="1.8" stroke-dasharray="5 5"/><line x1="600" y1="392" x2="296" y2="210" stroke="#85d7ff" stroke-width="1.8" stroke-dasharray="5 5"/><circle cx="296" cy="210" r="14" fill="none" stroke="#ff6b57" stroke-width="2.2"/><text x="300" y="106" text-anchor="middle" fill="#ffcf5c" font-size="13" font-weight="600">弧形结构取景画框</text>`,
+        ejiri:`<path d="M 48 358 Q 210 295 360 322 T 572 288" fill="none" stroke="#85d7ff" stroke-width="2.2" stroke-dasharray="6 5"/><path d="M 190 250 Q 320 135 510 56" fill="none" stroke="#ffcf5c" stroke-width="2.4" stroke-dasharray="7 4"/><text x="372" y="88" fill="#ffcf5c" font-size="13" font-weight="600">疾风抛物动势轨迹</text>`,
+        koishikawa:`<line x1="0" y1="68" x2="365" y2="238" stroke="#ffcf5c" stroke-width="2.4" stroke-dasharray="7 5"/><line x1="168" y1="230" x2="492" y2="168" stroke="#ff6b57" stroke-width="2.2" stroke-dasharray="6 4"/><circle cx="495" cy="168" r="16" fill="none" stroke="#ff6b57" stroke-width="2"/><text x="200" y="130" fill="#ffcf5c" font-size="12" font-weight="600">屋檐纵深与视线引导</text>`,
+        mishimaPass:`<rect x="332" y="0" width="66" height="400" fill="rgba(255,207,92,0.16)" stroke="#ffcf5c" stroke-width="2.4" stroke-dasharray="7 5"/><polygon points="222,124 362,315 72,315" fill="none" stroke="#85d7ff" stroke-width="2.2" stroke-dasharray="5 4"/><text x="365" y="42" text-anchor="middle" fill="#ffcf5c" font-size="13" font-weight="600">垂直巨木分割轴</text>`,
+        lakeSuwa:`<path d="M 188 18 Q 275 88 425 46" fill="none" stroke="#ffcf5c" stroke-width="2.2" stroke-dasharray="6 4"/><line x1="0" y1="192" x2="600" y2="192" stroke="#85d7ff" stroke-width="1.6" stroke-dasharray="5 5"/><line x1="0" y1="278" x2="600" y2="278" stroke="#85d7ff" stroke-width="1.6" stroke-dasharray="5 5"/><circle cx="300" cy="186" r="18" fill="none" stroke="#ff6b57" stroke-width="2"/><text x="300" y="156" text-anchor="middle" fill="#ff8d7d" font-size="12" font-weight="600">三层叠景 · 遥望重心</text>`,
+        hodogaya:`<line x1="82" y1="0" x2="90" y2="330" stroke="#ffcf5c" stroke-width="2.2" stroke-dasharray="6 5"/><line x1="205" y1="0" x2="212" y2="320" stroke="#ffcf5c" stroke-width="2.2" stroke-dasharray="6 5"/><line x1="342" y1="0" x2="348" y2="310" stroke="#ffcf5c" stroke-width="2.2" stroke-dasharray="6 5"/><line x1="482" y1="0" x2="478" y2="325" stroke="#ffcf5c" stroke-width="2.2" stroke-dasharray="6 5"/><text x="285" y="42" text-anchor="middle" fill="#ffcf5c" font-size="13" font-weight="600">并木松干竖向格栅</text>`,
+        reflection:`<line x1="0" y1="238" x2="600" y2="238" stroke="#85d7ff" stroke-width="2" stroke-dasharray="6 5"/><polygon points="278,66 440,238 110,238" fill="none" stroke="#ffcf5c" stroke-width="2.2"/><polygon points="335,382 475,238 195,238" fill="rgba(133,215,255,0.16)" stroke="#ff6b57" stroke-width="2.2" stroke-dasharray="6 4"/><text x="278" y="48" text-anchor="middle" fill="#ffcf5c" font-size="12" font-weight="600">夏山实景</text><text x="335" y="394" text-anchor="middle" fill="#ff8d7d" font-size="12" font-weight="600">错位冬雪倒影</text>`,
+        perspective:`<line x1="20" y1="285" x2="300" y2="175" stroke="#ffcf5c" stroke-width="2.2" stroke-dasharray="6 5"/><line x1="580" y1="285" x2="300" y2="175" stroke="#ffcf5c" stroke-width="2.2" stroke-dasharray="6 5"/><circle cx="300" cy="175" r="18" fill="none" stroke="#ff6b57" stroke-width="2.2"/><text x="300" y="148" text-anchor="middle" fill="#ffcf5c" font-size="13" font-weight="600">单点焦点透视灭点</text>`,
+        twinRoofs:`<line x1="0" y1="120" x2="265" y2="315" stroke="#ffcf5c" stroke-width="2.4" stroke-dasharray="7 5"/><line x1="600" y1="120" x2="335" y2="315" stroke="#ffcf5c" stroke-width="2.4" stroke-dasharray="7 5"/><polygon points="300,140 385,255 215,255" fill="rgba(255,95,75,0.18)" stroke="#ff6b57" stroke-width="2.2"/><text x="300" y="124" text-anchor="middle" fill="#ff8d7d" font-size="13" font-weight="600">对称夹道 · 居中托峰</text>`,
+        doubleTriangle:`<polygon points="440,56 595,280 220,280" fill="rgba(255,207,92,0.14)" stroke="#ffcf5c" stroke-width="2.4" stroke-dasharray="7 5"/><polygon points="155,190 250,295 60,295" fill="rgba(255,95,75,0.2)" stroke="#ff6b57" stroke-width="2.2"/><text x="415" y="44" text-anchor="middle" fill="#ffcf5c" font-size="13" font-weight="600">前景建筑大三角</text><text x="155" y="176" text-anchor="middle" fill="#ff8d7d" font-size="12" font-weight="600">远山呼应三角</text>`,
+        gridFrame:`<rect x="135" y="55" width="330" height="275" fill="none" stroke="#ffcf5c" stroke-width="2.4" stroke-dasharray="7 5"/><line x1="245" y1="55" x2="245" y2="330" stroke="rgba(133,215,255,0.55)" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="355" y1="55" x2="355" y2="330" stroke="rgba(133,215,255,0.55)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="300" y="42" text-anchor="middle" fill="#ffcf5c" font-size="13" font-weight="600">几何结构画中画取景框</text>`,
+        sCurve:`<path d="M 35 360 C 170 280, 260 355, 365 265 C 445 198, 520 235, 578 165" fill="none" stroke="#ffcf5c" stroke-width="2.6" stroke-dasharray="7 5"/><circle cx="300" cy="185" r="22" fill="none" stroke="#ff6b57" stroke-width="2"/><text x="190" y="346" fill="#ffcf5c" font-size="13" font-weight="600">S 形曲线动线引导</text>`,
+        diagonal:`<line x1="20" y1="375" x2="575" y2="48" stroke="#ffcf5c" stroke-width="2.4" stroke-dasharray="7 5"/><line x1="20" y1="150" x2="580" y2="345" stroke="rgba(133,215,255,0.65)" stroke-width="1.8" stroke-dasharray="5 5"/><text x="430" y="96" fill="#ffcf5c" font-size="13" font-weight="600">强劲对角线动势</text>`,
+        verticalAxis:`<line x1="205" y1="0" x2="205" y2="400" stroke="#ffcf5c" stroke-width="2.4" stroke-dasharray="7 5"/><line x1="0" y1="265" x2="600" y2="265" stroke="#85d7ff" stroke-width="1.8" stroke-dasharray="5 5"/><text x="218" y="44" fill="#ffcf5c" font-size="13" font-weight="600">黄金垂轴与水平平衡</text>`,
+        horizon:`<line x1="0" y1="138" x2="600" y2="138" stroke="rgba(255,207,92,0.75)" stroke-width="1.8" stroke-dasharray="6 5"/><line x1="0" y1="268" x2="600" y2="268" stroke="rgba(133,215,255,0.8)" stroke-width="1.8" stroke-dasharray="6 5"/><text x="28" y="128" fill="#ffcf5c" font-size="12" font-weight="600">三分法上界 · 天穹与雪峰</text><text x="28" y="258" fill="#85d7ff" font-size="12" font-weight="600">三分法下界 · 水岸与人间</text>`
       };
       return map[geo] || map.horizon;
     }
 
-    const CHAPTER_NAMES = {
-      waves: "沧海与行舟",
-      sacred: "圣山四时颜",
-      geometry: "构图与画框",
-      edo: "江户与东海道"
-    };
-
-    const SCENE_NAMES = {
-      waves: "🌊 神奈川潮声",
-      zen: "🎋 松风与尺八",
-      rain: "🌧️ 山下白雨",
-      off: "展厅声景"
-    };
+    const CHAPTER_NAMES = { waves:"沧海与行舟", sacred:"圣山四时颜", geometry:"构图与画框", edo:"江户与东海道" };
+    const SCENE_NAMES = { waves:"🌊 神奈川潮声", zen:"🎋 松风与尺八", rain:"🌧️ 山下白雨", off:"展厅声景" };
 
     function getImgUrl(filename, width = 700) {
       return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(filename)}?width=${width}`;
     }
-
     function fallbackSvgDataUri(title) {
-      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'>
-        <rect width='600' height='400' fill='#163854'/>
-        <polygon points='300,130 470,340 130,340' fill='#28577c'/>
-        <polygon points='300,130 355,200 320,192 300,210 280,192 245,200' fill='#f4efe6'/>
-        <text x='300' y='372' text-anchor='middle' fill='#f4efe6' font-family='serif' font-size='20' letter-spacing='5'>${title}</text>
-      </svg>`;
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'><rect width='600' height='400' fill='#163854'/><polygon points='300,130 470,340 130,340' fill='#28577c'/><polygon points='300,130 355,200 320,192 300,210 280,192 245,200' fill='#f4efe6'/><text x='300' y='372' text-anchor='middle' fill='#f4efe6' font-family='serif' font-size='20' letter-spacing='5'>${title}</text></svg>`;
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
 
     /* =====================================================================
-       5. 声景控制 UI 绑定
+       6. 声景控制 & 暗室模式
        ===================================================================== */
     const audioTrigger = document.getElementById("audioTrigger");
     const audioPopover = document.getElementById("audioPopover");
@@ -1798,15 +1588,9 @@
       audioTrigger.classList.toggle("active", playing);
       audioBtnLabel.textContent = playing ? SCENE_NAMES[scene].replace(/^[^\s]+\s/, "") : "展厅声景";
       audioStateText.textContent = playing ? `播放中 · ${SCENE_NAMES[scene]}` : "未开启";
-      sceneList.querySelectorAll(".scene-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.scene === scene);
-      });
+      sceneList.querySelectorAll(".scene-btn").forEach(b => b.classList.toggle("active", b.dataset.scene === scene));
     }
-
-    function switchScene(scene) {
-      soundEngine.play(scene);
-      updateAudioUI(scene);
-    }
+    function switchScene(scene) { soundEngine.play(scene); updateAudioUI(scene); }
 
     audioTrigger.addEventListener("click", e => {
       e.stopPropagation();
@@ -1814,47 +1598,33 @@
       audioPopover.classList.toggle("open", willOpen);
       audioTrigger.setAttribute("aria-expanded", String(willOpen));
     });
-
     document.addEventListener("click", e => {
       if (!audioPopover.contains(e.target) && e.target !== audioTrigger) {
         audioPopover.classList.remove("open");
         audioTrigger.setAttribute("aria-expanded", "false");
       }
     });
-
     sceneList.addEventListener("click", e => {
       const btn = e.target.closest(".scene-btn");
-      if (!btn) return;
-      switchScene(btn.dataset.scene);
+      if (btn) switchScene(btn.dataset.scene);
     });
-
     volumeSlider.addEventListener("input", e => {
       const v = Number(e.target.value);
       volumeVal.textContent = `${v}%`;
       soundEngine.setVolume(v / 100);
     });
 
-    document.getElementById("startAmbientHero").addEventListener("click", () => {
-      switchScene(soundEngine.currentScene === "off" ? "waves" : "off");
-    });
-
-    /* =====================================================================
-       6. 暗室观展模式切换
-       ===================================================================== */
     const themeToggle = document.getElementById("themeToggle");
     const themeIcon = document.getElementById("themeIcon");
     const themeLabel = document.getElementById("themeLabel");
-
     themeToggle.addEventListener("click", () => {
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
       if (isDark) {
         document.documentElement.removeAttribute("data-theme");
-        themeIcon.textContent = "☾";
-        themeLabel.textContent = "暗室";
+        themeIcon.textContent = "☾"; themeLabel.textContent = "暗室";
       } else {
         document.documentElement.setAttribute("data-theme", "dark");
-        themeIcon.textContent = "☀";
-        themeLabel.textContent = "和纸";
+        themeIcon.textContent = "☀"; themeLabel.textContent = "和纸";
       }
     });
 
@@ -1885,20 +1655,18 @@
         <div class="pigment-works">代表展品：${workBtns}</div>
       `;
 
-      pigmentSwatchesEl.querySelectorAll(".pigment-btn").forEach(btn => {
-        btn.addEventListener("click", () => renderPigments(btn.dataset.id));
-      });
-      pigmentDetailEl.querySelectorAll("[data-open-no]").forEach(btn => {
-        btn.addEventListener("click", () => openLightbox(Number(btn.dataset.openNo)));
-      });
+      pigmentSwatchesEl.querySelectorAll(".pigment-btn").forEach(btn => btn.addEventListener("click", () => renderPigments(btn.dataset.id)));
+      pigmentDetailEl.querySelectorAll("[data-open-no]").forEach(btn => btn.addEventListener("click", () => openLightbox(Number(btn.dataset.openNo))));
     }
 
     /* =====================================================================
-       8. 全 46 景展厅画廊渲染、筛选与观展足迹
+       8. 全 46 景展厅画廊（和色寻画 + 步入画中筛选 + 网格/横卷）
        ===================================================================== */
     const artworkGrid = document.getElementById("artworkGrid");
     const chapterTabs = document.getElementById("chapterTabs");
     const editionPills = document.getElementById("editionPills");
+    const colorRibbon = document.getElementById("colorRibbon");
+    const wairoNote = document.getElementById("wairoNote");
     const searchInput = document.getElementById("searchInput");
     const gridViewBtn = document.getElementById("gridViewBtn");
     const scrollViewBtn = document.getElementById("scrollViewBtn");
@@ -1908,6 +1676,7 @@
 
     let currentChapter = "all";
     let currentEdition = "all";
+    let currentColor = "all";
     let currentQuery = "";
     const visitedSet = new Set(JSON.parse(localStorage.getItem("fugaku_visited_46") || "[]"));
 
@@ -1915,7 +1684,6 @@
       visitedCountEl.textContent = visitedSet.size;
       progressBarFill.style.width = `${(visitedSet.size / ARTWORKS.length) * 100}%`;
     }
-
     function markVisited(no) {
       visitedSet.add(no);
       try { localStorage.setItem("fugaku_visited_46", JSON.stringify([...visitedSet])); } catch (_) {}
@@ -1928,7 +1696,10 @@
       const q = currentQuery.trim().toLowerCase();
       const list = ARTWORKS.filter(art => {
         const matchChapter = currentChapter === "all" || art.cat === currentChapter;
-        const matchEdition = currentEdition === "all" || (currentEdition === "ura" ? art.ura : !art.ura);
+        const matchEdition = currentEdition === "all" ||
+          (currentEdition === "tour" ? Boolean(HOTSPOTS[art.no]) :
+           currentEdition === "ura" ? art.ura : !art.ura);
+        const matchColor = currentColor === "all" || art.colors.includes(currentColor);
         const matchQuery = !q ||
           art.title.toLowerCase().includes(q) ||
           art.jp.toLowerCase().includes(q) ||
@@ -1936,50 +1707,62 @@
           art.loc.toLowerCase().includes(q) ||
           art.desc.toLowerCase().includes(q) ||
           String(art.no).padStart(2, "0").includes(q);
-        return matchChapter && matchEdition && matchQuery;
+        return matchChapter && matchEdition && matchColor && matchQuery;
       });
 
       if (list.length === 0) {
-        artworkGrid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--ink-muted);">未检索到符合条件的景致，请清空关键词或切换筛选条件。</div>`;
+        artworkGrid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--ink-muted);">此色彩与展厅组合下暂未检索到作品，试试切换「全色」或清空关键词。</div>`;
         return;
       }
 
-      artworkGrid.innerHTML = list.map(art => `
-        <article class="art-card ${visitedSet.has(art.no) ? "visited" : ""}" data-no="${art.no}" tabindex="0" role="button" aria-label="鉴赏 ${art.title}">
-          <div class="art-thumb">
-            <img
-              src="${getImgUrl(art.file, 640)}"
-              alt="葛饰北斋《富岳三十六景·${art.title}》"
-              loading="lazy"
-              referrerpolicy="no-referrer"
-              onerror="this.onerror=null;this.src='${fallbackSvgDataUri(art.title)}';"
-            />
-            <span class="art-cartouche">${art.title.slice(0, 6)}</span>
-          </div>
-          <div class="art-meta-top">
-            <span>No.${String(art.no).padStart(2, "0")} · ${CHAPTER_NAMES[art.cat]}</span>
-            <span class="art-badge ${art.ura ? "ura" : ""}">${art.ura ? "里富士" : "表富士"}</span>
-          </div>
-          <h3 class="art-title">${art.title}</h3>
-          <div class="art-jp-title">${art.jp}</div>
-          <p class="art-excerpt">${art.desc}</p>
-          <div class="art-card-footer">
-            <div class="mini-palette">
-              ${art.pal.map(([name, hex]) => `<span class="mini-dot" style="background:${hex}" title="${name}"></span>`).join("")}
+      artworkGrid.innerHTML = list.map(art => {
+        const hasTour = Boolean(HOTSPOTS[art.no]);
+        return `
+          <article class="art-card ${visitedSet.has(art.no) ? "visited" : ""}" data-no="${art.no}" tabindex="0" role="button" aria-label="鉴赏 ${art.title}">
+            <div class="art-thumb">
+              <img
+                src="${getImgUrl(art.file, 640)}"
+                alt="葛饰北斋《富岳三十六景·${art.title}》"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                onerror="this.onerror=null;this.src='${fallbackSvgDataUri(art.title)}';"
+              />
+              ${hasTour ? `<span class="tour-pill-tag">✦ 步入画中 · ${HOTSPOTS[art.no].length}处寻幽</span>` : ""}
+              <span class="art-cartouche">${art.title.slice(0, 6)}</span>
             </div>
-            <span class="inspect-link">细赏与构图解析 →</span>
-          </div>
-        </article>
-      `).join("");
+            <div class="art-meta-top">
+              <span>No.${String(art.no).padStart(2, "0")} · ${CHAPTER_NAMES[art.cat]}</span>
+              <span class="art-badge ${art.ura ? "ura" : ""}">${art.ura ? "里富士" : "表富士"}</span>
+            </div>
+            <h3 class="art-title">${art.title}</h3>
+            <div class="art-jp-title">${art.jp}</div>
+            <p class="art-excerpt">${art.desc}</p>
+            <div class="art-card-footer">
+              <div class="mini-palette">
+                ${art.pal.map(([name, hex]) => `<span class="mini-dot" style="background:${hex}" title="${name}"></span>`).join("")}
+              </div>
+              <span class="inspect-link">${hasTour ? "步入画中漫游 →" : "细赏与构图 →"}</span>
+            </div>
+          </article>
+        `;
+      }).join("");
 
       artworkGrid.querySelectorAll(".art-card").forEach(card => {
-        const open = () => openLightbox(Number(card.dataset.no));
+        const open = () => openLightbox(Number(card.dataset.no), false);
         card.addEventListener("click", open);
-        card.addEventListener("keydown", e => {
-          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
-        });
+        card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
       });
     }
+
+    colorRibbon.addEventListener("click", e => {
+      const btn = e.target.closest(".wairo-btn");
+      if (!btn) return;
+      colorRibbon.querySelectorAll(".wairo-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentColor = btn.dataset.color;
+      wairoNote.textContent = WAIRO_NOTES[currentColor] || WAIRO_NOTES.all;
+      renderGallery();
+    });
 
     editionPills.addEventListener("click", e => {
       const btn = e.target.closest(".edition-pill");
@@ -1999,37 +1782,25 @@
       renderGallery();
     });
 
-    searchInput.addEventListener("input", e => {
-      currentQuery = e.target.value;
-      renderGallery();
-    });
+    searchInput.addEventListener("input", e => { currentQuery = e.target.value; renderGallery(); });
 
     gridViewBtn.addEventListener("click", () => {
-      artworkGrid.classList.remove("scroll-mode");
-      scrollHint.classList.remove("visible");
-      gridViewBtn.classList.add("active");
-      scrollViewBtn.classList.remove("active");
+      artworkGrid.classList.remove("scroll-mode"); scrollHint.classList.remove("visible");
+      gridViewBtn.classList.add("active"); scrollViewBtn.classList.remove("active");
     });
-
     scrollViewBtn.addEventListener("click", () => {
-      artworkGrid.classList.add("scroll-mode");
-      scrollHint.classList.add("visible");
-      scrollViewBtn.classList.add("active");
-      gridViewBtn.classList.remove("active");
+      artworkGrid.classList.add("scroll-mode"); scrollHint.classList.add("visible");
+      scrollViewBtn.classList.add("active"); gridViewBtn.classList.remove("active");
     });
-
     document.getElementById("scrollLeftBtn").addEventListener("click", () => artworkGrid.scrollBy({ left: -440, behavior: "smooth" }));
     document.getElementById("scrollRightBtn").addEventListener("click", () => artworkGrid.scrollBy({ left: 440, behavior: "smooth" }));
     artworkGrid.addEventListener("wheel", e => {
       if (!artworkGrid.classList.contains("scroll-mode")) return;
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-        e.preventDefault();
-        artworkGrid.scrollLeft += e.deltaY * 1.15;
-      }
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); artworkGrid.scrollLeft += e.deltaY * 1.15; }
     }, { passive: false });
 
     /* =====================================================================
-       9. 环山观景方位图（全部 46 坐标）
+       9. 环山观景方位图（全46坐标）
        ===================================================================== */
     const mapPinsLayer = document.getElementById("mapPinsLayer");
     const mapPreviewCard = document.getElementById("mapPreviewCard");
@@ -2039,22 +1810,20 @@
       mapPinsLayer.querySelectorAll(".map-pin").forEach(pin => {
         const isAct = Number(pin.dataset.no) === art.no;
         pin.classList.toggle("active", isAct);
-        if (isAct) mapPinsLayer.appendChild(pin); // 置顶当前活跃标点
+        if (isAct) mapPinsLayer.appendChild(pin);
       });
-
+      const hasTour = Boolean(HOTSPOTS[art.no]);
       mapPreviewCard.innerHTML = `
-        <img
-          src="${getImgUrl(art.file, 680)}"
-          alt="${art.title}"
-          referrerpolicy="no-referrer"
-          onerror="this.onerror=null;this.src='${fallbackSvgDataUri(art.title)}';"
-        />
+        <img src="${getImgUrl(art.file, 680)}" alt="${art.title}" referrerpolicy="no-referrer"
+             onerror="this.onerror=null;this.src='${fallbackSvgDataUri(art.title)}';" />
         <span class="map-dir-tag">No.${String(art.no).padStart(2, "0")} · ${art.ura ? "里富士" : "表富士"} · ${art.loc}</span>
         <h3>${art.title}</h3>
         <p>${art.desc}</p>
-        <button class="btn-primary" type="button" style="width:100%;justify-content:center;" id="mapOpenModalBtn">进入高精鉴赏室 →</button>
+        <button class="btn-primary" type="button" style="width:100%;justify-content:center;" id="mapOpenModalBtn">
+          ${hasTour ? "👁️ 步入画中微镜头导览 →" : "进入高精鉴赏室 →"}
+        </button>
       `;
-      document.getElementById("mapOpenModalBtn").addEventListener("click", () => openLightbox(art.no));
+      document.getElementById("mapOpenModalBtn").addEventListener("click", () => openLightbox(art.no, hasTour));
     }
 
     function initMap() {
@@ -2062,31 +1831,15 @@
       ARTWORKS.forEach(art => {
         const [x, y] = art.pos;
         const g = document.createElementNS(svgNS, "g");
-        g.setAttribute("class", "map-pin");
-        g.setAttribute("data-no", art.no);
-
+        g.setAttribute("class", "map-pin"); g.setAttribute("data-no", art.no);
         const color = art.ura ? "#b83b2a" : "#163854";
 
         const ring = document.createElementNS(svgNS, "circle");
-        ring.setAttribute("class", "pin-ring");
-        ring.setAttribute("cx", x);
-        ring.setAttribute("cy", y);
-        ring.setAttribute("r", "11");
-        ring.setAttribute("fill", color);
-
+        ring.setAttribute("class", "pin-ring"); ring.setAttribute("cx", x); ring.setAttribute("cy", y); ring.setAttribute("r", "11"); ring.setAttribute("fill", color);
         const dot = document.createElementNS(svgNS, "circle");
-        dot.setAttribute("cx", x);
-        dot.setAttribute("cy", y);
-        dot.setAttribute("r", "4.3");
-        dot.setAttribute("fill", color);
-        dot.setAttribute("stroke", "#faf6ee");
-        dot.setAttribute("stroke-width", "1.3");
-
+        dot.setAttribute("cx", x); dot.setAttribute("cy", y); dot.setAttribute("r", "4.3"); dot.setAttribute("fill", color); dot.setAttribute("stroke", "#faf6ee"); dot.setAttribute("stroke-width", "1.3");
         const label = document.createElementNS(svgNS, "text");
-        label.setAttribute("class", "pin-label");
-        label.setAttribute("x", x);
-        label.setAttribute("y", y - 10);
-        label.setAttribute("text-anchor", "middle");
+        label.setAttribute("class", "pin-label"); label.setAttribute("x", x); label.setAttribute("y", y - 10); label.setAttribute("text-anchor", "middle");
         label.textContent = `${String(art.no).padStart(2, "0")} ${art.title}`;
 
         g.append(ring, dot, label);
@@ -2094,16 +1847,24 @@
         g.addEventListener("click", () => selectMapPin(art.no));
         mapPinsLayer.appendChild(g);
       });
-
       selectMapPin(21);
     }
 
     /* =====================================================================
-       10. 高精鉴赏室灯箱（缩放 / 拖拽 / 构图解析 / 自动声景联动）
+       10. 高精鉴赏室 + 「步入画中」微镜头导览 + 预加载 + 触屏切画
        ===================================================================== */
     const lightbox = document.getElementById("lightbox");
     const lbImage = document.getElementById("lbImage");
     const compositionSvg = document.getElementById("compositionSvg");
+    const hotspotsLayer = document.getElementById("hotspotsLayer");
+    const tourCaptionCard = document.getElementById("tourCaptionCard");
+    const tourCardTitle = document.getElementById("tourCardTitle");
+    const tourCardText = document.getElementById("tourCardText");
+    const tourToggleBtn = document.getElementById("tourToggleBtn");
+    const tourAutoBtn = document.getElementById("tourAutoBtn");
+    const lbTourSection = document.getElementById("lbTourSection");
+    const lbTourList = document.getElementById("lbTourList");
+
     const stageViewport = document.getElementById("stageViewport");
     const stageCanvas = document.getElementById("stageCanvas");
     const zoomInBtn = document.getElementById("zoomInBtn");
@@ -2112,34 +1873,108 @@
     const compositionToggleBtn = document.getElementById("compositionToggleBtn");
 
     let activeArtIndex = 0;
-    let zoomLevel = 1;
-    let panX = 0;
-    let panY = 0;
-    let isDragging = false;
-    let dragStartX = 0;
-    let dragStartY = 0;
+    let zoomLevel = 1, panX = 0, panY = 0;
+    let isDragging = false, dragStartX = 0, dragStartY = 0;
+    let swipeStartX = 0, swipeStartY = 0;
     let showComposition = false;
+    let tourMode = false;
+    let activeSpotIndex = -1;
+    let autoTourTimer = null;
 
-    function applyTransform() {
+    function applyTransform(cinematic = false) {
+      stageCanvas.classList.toggle("fast-transition", !cinematic);
+      stageCanvas.style.setProperty("--inv-scale", (1 / Math.max(1, zoomLevel)).toFixed(3));
       stageCanvas.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomLevel})`;
       zoomResetBtn.textContent = `${Math.round(zoomLevel * 100)}%`;
       zoomResetBtn.classList.toggle("active", zoomLevel === 1);
     }
 
-    function resetStage() {
-      zoomLevel = 1;
-      panX = 0;
-      panY = 0;
-      applyTransform();
+    function stopAutoTour() {
+      if (autoTourTimer) { clearInterval(autoTourTimer); autoTourTimer = null; }
+      tourAutoBtn.classList.remove("active");
+      tourAutoBtn.textContent = "▶ 自动漫游";
     }
 
-    function renderLightboxContent(index) {
+    function resetStage(cinematic = false) {
+      zoomLevel = 1; panX = 0; panY = 0;
+      activeSpotIndex = -1;
+      tourCaptionCard.classList.remove("visible");
+      hotspotsLayer.querySelectorAll(".hotspot-pin").forEach(p => p.classList.remove("active"));
+      lbTourList.querySelectorAll(".lb-tour-chip").forEach(c => c.classList.remove("active"));
+      applyTransform(cinematic);
+    }
+
+    function setTourMode(enabled) {
+      const spots = HOTSPOTS[ARTWORKS[activeArtIndex].no];
+      tourMode = Boolean(enabled && spots && spots.length);
+      hotspotsLayer.classList.toggle("visible", tourMode);
+      tourToggleBtn.classList.toggle("active", tourMode);
+      tourToggleBtn.textContent = tourMode ? "👁️ 退出画中漫游" : "👁️ 步入画中";
+      if (!tourMode) {
+        stopAutoTour();
+        resetStage(true);
+      }
+    }
+
+    function focusHotspot(spotIdx) {
+      const spots = HOTSPOTS[ARTWORKS[activeArtIndex].no];
+      if (!spots || !spots.length) return;
+
+      if (!tourMode) setTourMode(true);
+      activeSpotIndex = (spotIdx + spots.length) % spots.length;
+      const spot = spots[activeSpotIndex];
+
+      // 根据当前渲染图片宽高，精准推近并居中聚焦到该细节
+      const imgW = lbImage.clientWidth || 560;
+      const imgH = lbImage.clientHeight || 380;
+      const dx = (spot.x / 100 - 0.5) * imgW;
+      const dy = (spot.y / 100 - 0.5) * imgH;
+
+      zoomLevel = spot.zoom || 2.3;
+      panX = -dx * zoomLevel;
+      panY = -dy * zoomLevel - 28; // 略微上移，给底部诗意解说浮窗留出舒适视野
+      applyTransform(true);
+
+      hotspotsLayer.querySelectorAll(".hotspot-pin").forEach((el, i) => el.classList.toggle("active", i === activeSpotIndex));
+      lbTourList.querySelectorAll(".lb-tour-chip").forEach((el, i) => el.classList.toggle("active", i === activeSpotIndex));
+
+      tourCardTitle.textContent = `${CN_NUMS[activeSpotIndex] || (activeSpotIndex + 1)} · ${spot.title}（${activeSpotIndex + 1}/${spots.length}）`;
+      tourCardText.textContent = spot.text;
+      tourCaptionCard.classList.add("visible");
+    }
+
+    function toggleAutoTour() {
+      const spots = HOTSPOTS[ARTWORKS[activeArtIndex].no];
+      if (!spots || !spots.length) return;
+      if (autoTourTimer) {
+        stopAutoTour();
+        return;
+      }
+      tourAutoBtn.classList.add("active");
+      tourAutoBtn.textContent = "❚❚ 暂停漫游";
+      focusHotspot(activeSpotIndex < 0 ? 0 : activeSpotIndex + 1);
+      autoTourTimer = setInterval(() => {
+        focusHotspot(activeSpotIndex + 1);
+      }, 5200);
+    }
+
+    function preloadNeighbors(idx) {
+      [idx - 1, idx + 1].forEach(i => {
+        const a = ARTWORKS[(i + ARTWORKS.length) % ARTWORKS.length];
+        const pre = new Image();
+        pre.referrerPolicy = "no-referrer";
+        pre.src = getImgUrl(a.file, 1400);
+      });
+    }
+
+    function renderLightboxContent(index, autoStartTour = false) {
+      stopAutoTour();
       activeArtIndex = (index + ARTWORKS.length) % ARTWORKS.length;
       const art = ARTWORKS[activeArtIndex];
+      const spots = HOTSPOTS[art.no] || null;
 
       markVisited(art.no);
 
-      // 若用户已开启音效且勾选“随展品自动切换声景”，则平滑切至匹配声景
       if (soundEngine.currentScene !== "off" && autoSceneCheck.checked && soundEngine.currentScene !== art.sound) {
         switchScene(art.sound);
       }
@@ -2157,22 +1992,60 @@
       document.getElementById("lbDescription").textContent = art.desc;
       document.getElementById("lbCompositionNote").textContent = art.comp;
       document.getElementById("lbCounter").textContent = `${String(activeArtIndex + 1).padStart(2, "0")} / ${ARTWORKS.length}`;
+      document.getElementById("lbPalette").innerHTML = art.pal.map(([name, hex]) => `<span class="lb-palette-chip"><i style="background:${hex};"></i>${name}</span>`).join("");
 
-      document.getElementById("lbPalette").innerHTML = art.pal.map(([name, hex]) => `
-        <span class="lb-palette-chip"><i style="background:${hex};"></i>${name}</span>
-      `).join("");
+      // 渲染「步入画中」微标注点
+      hotspotsLayer.innerHTML = "";
+      lbTourList.innerHTML = "";
+      if (spots) {
+        tourToggleBtn.style.display = "inline-flex";
+        lbTourSection.style.display = "block";
+        spots.forEach((s, idx) => {
+          const pin = document.createElement("button");
+          pin.type = "button";
+          pin.className = "hotspot-pin";
+          pin.style.left = `${s.x}%`;
+          pin.style.top = `${s.y}%`;
+          pin.title = s.title;
+          pin.textContent = CN_NUMS[idx] || (idx + 1);
+          pin.addEventListener("click", e => { e.stopPropagation(); stopAutoTour(); focusHotspot(idx); });
+          hotspotsLayer.appendChild(pin);
 
-      resetStage();
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "lb-tour-chip";
+          chip.textContent = `${CN_NUMS[idx] || (idx + 1)} · ${s.title}`;
+          chip.addEventListener("click", () => { stopAutoTour(); focusHotspot(idx); });
+          lbTourList.appendChild(chip);
+        });
+      } else {
+        tourToggleBtn.style.display = "none";
+        lbTourSection.style.display = "none";
+      }
+
+      setTourMode(false);
+      resetStage(false);
+      preloadNeighbors(activeArtIndex);
+
+      if (autoStartTour && spots) {
+        const launch = () => {
+          setTourMode(true);
+          setTimeout(() => focusHotspot(0), 180);
+        };
+        if (lbImage.complete && lbImage.naturalWidth) launch();
+        else lbImage.addEventListener("load", launch, { once: true });
+      }
     }
 
-    function openLightbox(no) {
+    function openLightbox(no, autoStartTour = false) {
       const idx = ARTWORKS.findIndex(a => a.no === no);
-      renderLightboxContent(idx >= 0 ? idx : 0);
       lightbox.classList.add("open");
       document.body.style.overflow = "hidden";
+      renderLightboxContent(idx >= 0 ? idx : 0, autoStartTour);
     }
 
     function closeLightbox() {
+      stopAutoTour();
       lightbox.classList.remove("open");
       document.body.style.overflow = "";
     }
@@ -2182,50 +2055,70 @@
     document.getElementById("lbPrevBtn").addEventListener("click", () => renderLightboxContent(activeArtIndex - 1));
     document.getElementById("lbNextBtn").addEventListener("click", () => renderLightboxContent(activeArtIndex + 1));
 
-    zoomInBtn.addEventListener("click", () => { zoomLevel = Math.min(3, +(zoomLevel + 0.5).toFixed(2)); applyTransform(); });
+    tourToggleBtn.addEventListener("click", () => {
+      if (tourMode) setTourMode(false);
+      else { setTourMode(true); focusHotspot(0); }
+    });
+    document.getElementById("tourPrevSpotBtn").addEventListener("click", () => { stopAutoTour(); focusHotspot(activeSpotIndex - 1); });
+    document.getElementById("tourNextSpotBtn").addEventListener("click", () => { stopAutoTour(); focusHotspot(activeSpotIndex + 1); });
+    tourAutoBtn.addEventListener("click", toggleAutoTour);
+    document.getElementById("tourExitBtn").addEventListener("click", () => { stopAutoTour(); resetStage(true); });
+
+    zoomInBtn.addEventListener("click", () => { stopAutoTour(); zoomLevel = Math.min(3, +(zoomLevel + 0.5).toFixed(2)); applyTransform(false); });
     zoomOutBtn.addEventListener("click", () => {
+      stopAutoTour();
       zoomLevel = Math.max(1, +(zoomLevel - 0.5).toFixed(2));
       if (zoomLevel === 1) { panX = 0; panY = 0; }
-      applyTransform();
+      applyTransform(false);
     });
-    zoomResetBtn.addEventListener("click", resetStage);
+    zoomResetBtn.addEventListener("click", () => { stopAutoTour(); resetStage(false); });
 
     compositionToggleBtn.addEventListener("click", () => {
       showComposition = !showComposition;
       compositionSvg.classList.toggle("visible", showComposition);
       compositionToggleBtn.classList.toggle("active", showComposition);
-      compositionToggleBtn.textContent = showComposition ? "📐 隐藏构图解析" : "📐 开启构图解析";
+      compositionToggleBtn.textContent = showComposition ? "📐 隐藏构图" : "📐 构图解析";
     });
 
+    // 鼠标拖拽平移 & 移动端1倍视图左右滑动切画
     stageViewport.addEventListener("pointerdown", e => {
+      if (e.target.closest(".tour-caption-card") || e.target.closest(".hotspot-pin")) return;
+      swipeStartX = e.clientX; swipeStartY = e.clientY;
       if (zoomLevel <= 1) return;
+      stopAutoTour();
       isDragging = true;
-      dragStartX = e.clientX - panX;
-      dragStartY = e.clientY - panY;
+      dragStartX = e.clientX - panX; dragStartY = e.clientY - panY;
       stageViewport.classList.add("dragging");
       stageCanvas.classList.add("no-transition");
       stageViewport.setPointerCapture(e.pointerId);
     });
     stageViewport.addEventListener("pointermove", e => {
       if (!isDragging) return;
-      const limit = 260 * zoomLevel;
+      const limit = 280 * zoomLevel;
       panX = Math.max(-limit, Math.min(limit, e.clientX - dragStartX));
       panY = Math.max(-limit, Math.min(limit, e.clientY - dragStartY));
-      applyTransform();
+      applyTransform(false);
     });
-    const endDrag = () => {
+    const endDrag = e => {
+      if (!isDragging && zoomLevel === 1 && e && e.clientX !== undefined && !e.target.closest(".tour-caption-card")) {
+        const dx = e.clientX - swipeStartX, dy = e.clientY - swipeStartY;
+        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          renderLightboxContent(activeArtIndex + (dx < 0 ? 1 : -1));
+        }
+      }
       isDragging = false;
       stageViewport.classList.remove("dragging");
       stageCanvas.classList.remove("no-transition");
     };
     stageViewport.addEventListener("pointerup", endDrag);
-    stageViewport.addEventListener("pointercancel", endDrag);
+    stageViewport.addEventListener("pointercancel", () => { isDragging = false; stageViewport.classList.remove("dragging"); stageCanvas.classList.remove("no-transition"); });
 
     stageViewport.addEventListener("wheel", e => {
       e.preventDefault();
+      stopAutoTour();
       zoomLevel = Math.max(1, Math.min(3, +(zoomLevel + (e.deltaY < 0 ? 0.25 : -0.25)).toFixed(2)));
       if (zoomLevel === 1) { panX = 0; panY = 0; }
-      applyTransform();
+      applyTransform(false);
     }, { passive: false });
 
     document.addEventListener("keydown", e => {
@@ -2235,7 +2128,9 @@
       if (e.key === "ArrowRight") renderLightboxContent(activeArtIndex + 1);
     });
 
-    document.getElementById("heroMount").addEventListener("click", () => openLightbox(21));
+    // 序幕镇馆之作直接开启「步入画中」微镜头体验
+    document.getElementById("heroMount").addEventListener("click", () => openLightbox(21, true));
+    document.getElementById("openHeroTour").addEventListener("click", () => openLightbox(21, true));
 
     /* ---------- 初始化 ---------- */
     updateAudioUI("off");
